@@ -118,3 +118,6 @@ packages:
 
   ruamel.yaml:
     licenseURL: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/LICENSE
+
+  sphinx-autodoc-typehints:
+    licenseURL: https://GitHub.com/agronholm/sphinx-autodoc-typehints/blob/main/LICENSE

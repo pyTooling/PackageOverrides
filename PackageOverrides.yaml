@@ -82,3 +82,13 @@ packages:
       "Neither the name of the matplotlib project nor the names of its contributors may be used to endorse ...".
   cycler:
     licenseURL: https://GitHub.com/matplotlib/cycler/blob/main/LICENSE
+
+  "jinja2 >=3.0.3, <=3.1.6":
+    license:       BSD-3-Clause
+    justification: >-
+      3.1.4 and later publish only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at
+      once; up to 3.1.3 they publish 'BSD-3-Clause' themselves. LICENSE.rst (LICENSE.txt from 3.1.4) carries the third
+      condition, "Neither the name of the copyright holder nor the names of its contributors may be used to endorse
+      ...".
+  jinja2:
+    licenseURL: https://GitHub.com/pallets/jinja/blob/main/LICENSE.txt

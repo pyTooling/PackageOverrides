@@ -1,3 +1,9 @@
+[![Sourcecode on GitHub](https://img.shields.io/badge/pyTooling-PackageOverrides-63bf7f?longCache=true&style=flat-square&logo=GitHub)](https://GitHub.com/pyTooling/PackageOverrides)
+[![License](https://img.shields.io/badge/license-Apache%202.0-97ca00?longCache=true&style=flat-square&logo=Apache)](LICENSE.md)
+[![Latest tag](https://img.shields.io/github/v/tag/pyTooling/PackageOverrides?longCache=true&style=flat-square&logo=GitHub&label=latest%20tag)](https://GitHub.com/pyTooling/PackageOverrides/tags)
+[![Last release](https://img.shields.io/github/release-date/pyTooling/PackageOverrides?longCache=true&style=flat-square&logo=GitHub&label=last%20release)](https://GitHub.com/pyTooling/PackageOverrides/releases/latest)
+[![Pipeline](https://img.shields.io/github/actions/workflow/status/pyTooling/PackageOverrides/Pipeline.yml?branch=main&longCache=true&style=flat-square&label=pipeline&logo=GitHub%20Actions&logoColor=FFFFFF)](https://GitHub.com/pyTooling/PackageOverrides/actions/workflows/Pipeline.yml)
+
 # PackageOverrides
 
 Override package's URLs, licenses, etc. because the package's legal information on PyPI.org is misleading or wrong.

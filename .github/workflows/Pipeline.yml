@@ -43,17 +43,18 @@ jobs:
         if: needs.Prepare.outputs.is_release_commit == 'true' || needs.Prepare.outputs.is_release_tag == 'true'
         run: |
           expected="${{ needs.Prepare.outputs.version }}"
-          expected="${expected#v}"
-          stated="$(python -c 'from pathlib import Path; from pyTooling.Dependency.Python import LicenseOverrides; print(LicenseOverrides.FromFile(Path("PackageOverrides.yaml")).Release or "")')"
-          if [[ $? -ne 0 ]]; then
-            printf -- '::error title=%s::%s\n' "FileNotRead" "'PackageOverrides.yaml' couldn't be read."
-            exit 1
-          elif [[ "${stated}" != "${expected}" ]]; then
+          # Compared as calendar versions: '2026.12.06' and '2026.12.6' are the same release.
+          stated="$(python -c 'import sys; from pathlib import Path; from pyTooling.Dependency.Python import LicenseOverrides; from pyTooling.Versioning import CalendarVersion; release = LicenseOverrides.FromFile(Path("PackageOverrides.yaml")).Release; print(release or ""); sys.exit(0 if release is not None and release == CalendarVersion.Parse(sys.argv[1]) else 2)' "${expected}")"
+          retCode=$?
+          if [[ ${retCode} -eq 2 ]]; then
             printf -- '::error title=%s::%s\n' "ReleaseMismatch" "'PackageOverrides.yaml' states release '${stated}', the release pull-request is '${expected}'."
+            exit 1
+          elif [[ ${retCode} -ne 0 ]]; then
+            printf -- '::error title=%s::%s\n' "FileNotRead" "'PackageOverrides.yaml' couldn't be read, or '${expected}' isn't a calendar version."
             exit 1
           fi
 
-          printf -- "Release '%s' matches the release pull-request.\n" "${stated}"
+          printf -- "Release '%s' matches the release pull-request '%s'.\n" "${stated}" "${expected}"
 
       - name: ✅ Verify every statement against PyPI
         run: python tools/VerifyPackageOverrides.py --cache .cache/VerifyPackageOverrides PackageOverrides.yaml

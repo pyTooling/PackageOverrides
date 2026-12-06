@@ -57,11 +57,11 @@ it: nothing is stated for a release nobody checked.
 
 ## Releases
 
-The statements are released as a collection, with a calendar version `YYYY.MM.N`: year, month, and the number of the
-release within that month, counting from 0 - `2026.12.0` is the first release of December 2026.
+The statements are released as a collection, named by the release date as a calendar version `YYYY.MM.DD`, written
+without leading zeros - `2026.12.6` is the release of 6 December 2026, one release per day at most.
 
-* A release pull-request from `dev` to `main` is titled `vYYYY.MM.N` and sets `release` in `PackageOverrides.yaml`
-  to `YYYY.MM.N`; the pipeline fails a release whose `release` differs.
+* A release pull-request from `dev` to `main` is titled `vYYYY.MM.DD` and sets `release` in `PackageOverrides.yaml`
+  to `YYYY.MM.DD`; the pipeline fails a release whose `release` differs.
 * Merged, the pipeline tags it and publishes the release page with `PackageOverrides.yaml` attached - the file
   pyTooling fetches.
 * `format` is the structure of the file (pyTooling's schema), unrelated to the release.

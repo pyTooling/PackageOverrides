@@ -50,8 +50,9 @@ A statement naming one license is also matched against that license's SPDX match
 
 Coverage: a release's license is the statement covering it, else what the index publishes. A vendored license the
 release's license doesn't name fails; a release neither the index nor a statement resolves - a build warns for it too -,
-a vendored license file no template identifies, and a LICENSE file not matching the template of the single license the
-index resolves are reported as warnings, for a human to read.
+a vendored license file no template identifies, a component in a wheel's vendor directory (``_vendor/packaging``)
+without a license file of its own, and a LICENSE file not matching the template of the single license the index
+resolves are reported as warnings, for a human to read.
 
 Exit code 0: every statement is verified, every vendored license named. Exit code 1: otherwise.
 
@@ -91,6 +92,9 @@ VENDORED_LICENSE_FILE = re_compile(r"^(LICEN[CS]E|COPYING)([-._][\w.-]+)?$", IGN
 
 NOT_INSTALLED = frozenset(("tests", "test", "testing", "docs", "doc", "examples"))
 """Directories of an sdist that aren't installed: a license file there belongs to a test fixture or the documentation."""
+
+VENDOR_DIRECTORIES = frozenset(("vendor", "vendored", "_vendor", "_vendored", "third_party", "_third_party"))
+"""Directories holding vendored components, one sub-directory or module each."""
 
 EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
 """A license identifier in an SPDX expression; the operators ``AND``, ``OR`` and ``WITH`` are dropped by the caller."""
@@ -147,6 +151,7 @@ class ReleaseReport:
 	Vendored:     dict[str, Nullable[str]] = field(default_factory=dict)   #: Vendored license file -> SPDX license, if known.
 	InWheel:      frozenset[str] = field(default_factory=frozenset)        #: Vendored license files the wheel ships.
 	SharedLibs:   frozenset[str] = field(default_factory=frozenset)        #: Directories of shared libraries the wheel bundles.
+	Unlicensed:   frozenset[str] = field(default_factory=frozenset)        #: Vendored components without a license file in the wheel.
 
 	@property
 	def Fingerprint(self) -> tuple[Nullable[str], frozenset[str]]:
@@ -257,6 +262,41 @@ def findVendoredLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 			files[name] = content.decode("utf-8", "replace")
 
 	return files
+
+
+def findUnlicensedComponents(members: dict[str, bytes]) -> frozenset[str]:
+	"""
+	Return the components in a wheel's vendor directories without a license file of their own.
+
+	A component is a sub-directory (``_vendor/packaging``) or a module (``_vendor/six.py``) of a vendor directory. Its
+	license file is below its directory, or in its ``.dist-info`` beside it (``_vendor/packaging-24.2.dist-info``).
+
+	:param members: The wheel's members.
+	:returns:       Component paths as :func:`componentPath` returns them, without a suffix.
+	"""
+	components = set()
+	licensed =   set()
+	for name in members:
+		parts = PurePosixPath(name).parts
+		for index, part in enumerate(parts[1:-1], start=1):
+			if part.lower() in VENDOR_DIRECTORIES and NOT_INSTALLED.isdisjoint(directory.lower() for directory in parts[:index]):
+				component = parts[index + 1]
+				if component.endswith(".dist-info"):
+					component = component.split("-")[0].split(".")[0]
+				elif index + 2 == len(parts):
+					if not component.endswith((".py", ".so", ".pyd")) or component == "__init__.py":
+						break
+
+					component = component.split(".")[0]
+
+				path = "/".join((*parts[1:index + 1], component.replace("-", "_").lower()))
+				if VENDORED_LICENSE_FILE.match(parts[-1]) and index + 2 < len(parts):
+					licensed.add(path)
+				else:
+					components.add(path)
+				break
+
+	return frozenset(components - licensed)
 
 
 def componentPath(name: str) -> str:
@@ -560,6 +600,7 @@ class Verifier:
 				inWheel.add(componentPath(path))
 
 			report.SharedLibs = frozenset(name.split("/")[0] for name in members if name.split("/")[0].endswith(".libs"))
+			report.Unlicensed = findUnlicensedComponents(members)
 
 		report.Vendored = {path: self.IdentifyLicense(text) for path, text in vendored.items()}
 		report.InWheel =  frozenset(inWheel)
@@ -612,8 +653,8 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 
 	A release's license is the statement covering it, else what the index publishes. Failures, reported as GitHub
 	Actions error annotations: a vendored license the release's license doesn't name. Warnings, as warning annotations:
-	a release resolved by neither, a vendored license file no template identifies, a LICENSE file not matching the
-	template of the single license the index resolves.
+	a release resolved by neither, a vendored license file no template identifies, a vendored component without a
+	license file, a LICENSE file not matching the template of the single license the index resolves.
 
 	:param verifier: Reads the templates.
 	:param name:     Name of the package.
@@ -655,6 +696,17 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 				f"::warning title=SharedLibraries::{name} {report.Version}: the wheel bundles shared libraries ('{directory}'), "
 				f"their licenses aren't checked."
 			)
+
+	unlicensed: dict[str, list[str]] = {}
+	for report in reports:
+		for component in report.Unlicensed:
+			unlicensed.setdefault(component, []).append(str(report.Version))
+
+	for component, versions in unlicensed.items():
+		print(
+			f"::warning title=VendoredWithoutLicense::{name}: '{component}' in the wheel ships no license file of its own in "
+			f"{', '.join(versions)} - read by a human."
+		)
 
 	unmatched = [
 		str(report.Version) for report in byIndex

@@ -325,6 +325,8 @@ def matchesTemplate(pattern: Nullable[Pattern[str]], licenseText: str) -> bool:
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
 	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", licenseText)
+	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
+	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
 	normalized = " ".join(re_sub(r"(?m)^\s*[*-]\s+", "", normalized).split())
 	if (match := pattern.search(normalized)) is None:
 		return False

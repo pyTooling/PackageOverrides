@@ -328,8 +328,13 @@ def compileTemplate(templateXML: bytes) -> Nullable[tuple[Pattern[str], str]]:
 		return None
 
 	body =    "".join(templatePattern(child) for child in text)
-	# Anchored: up to 600 characters may precede the license (a title, copyright lines), not another license.
-	pattern = re_compile(r"(?s).{0,600}?(?:" + re_sub(r"(?:\\\s|\s)+", " ?", body) + ")", IGNORECASE)
+	# Anchored at both ends: up to 600 characters may precede the license (a title, copyright lines), not another
+	# license; nothing may follow it, except a reformatted appendix of the Apache License (how to apply it, no terms) -
+	# a Markdown heading without the template's period.
+	pattern = re_compile(
+		r"(?s).{0,600}?(?:" + re_sub(r"(?:\\\s|\s)+", " ?", body) + r")(?: ?appendix: how to apply the apache license.*)? ?$",
+		IGNORECASE
+	)
 	runs =    [" ".join(run.split()) for piece in requiredPhrases(text) for run in re_split(r"[^A-Za-z0-9\s]", piece)]
 	return pattern, max(runs, key=len, default="").lower()
 
@@ -363,13 +368,8 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 	normalized = " ".join(re_sub(r"(?m)^\s*[*-]\s+", "", normalized).split())
 	if phrase not in " ".join(re_sub(r"[^A-Za-z0-9\s]", " ", normalized).split()).lower():
 		return False
-	elif (match := pattern.match(normalized)) is None:
-		return False
 
-	# The appendix of the Apache License - how to apply it, no terms - is optional; a reformatted one (a Markdown heading
-	# without the template's period) remains after the match.
-	trailing = normalized[match.end():].strip()
-	return trailing == "" or trailing.lower().startswith("appendix: how to apply the apache license")
+	return pattern.match(normalized) is not None
 
 
 def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:

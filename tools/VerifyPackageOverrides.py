@@ -49,7 +49,8 @@ A statement naming one license is also matched against that license's SPDX match
 (``A AND B``) is read by a human. Archives are read in memory; nothing is extracted.
 
 Coverage: a release's license is the statement covering it, else what the index publishes. A vendored license the
-release's license doesn't name fails; a release neither the index nor a statement resolves - a build warns for it too -,
+release's license doesn't name fails - a critical warning only for a release without a license file of its own, which no
+statement can cover; a release neither the index nor a statement resolves - a build warns for it too -,
 a vendored license file no template identifies, a component in a wheel's vendor directory (``_vendor/packaging``)
 without a license file of its own, and a LICENSE file not matching the template of the single license the index
 resolves are reported as warnings, for a human to read.
@@ -697,8 +698,9 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 
 	A release's license is the statement covering it, else what the index publishes. Failures, reported as GitHub
 	Actions error annotations: a vendored license the release's license doesn't name. Warnings, as warning annotations:
-	a release resolved by neither, a vendored license file no template identifies, a vendored component without a
-	license file, a LICENSE file not matching the template of the single license the index resolves.
+	the same for a release without a license file of its own (``CriticalVendoredLicense``: no statement can cover it), a
+	release resolved by neither, a vendored license file no template identifies, a vendored component without a license
+	file, a LICENSE file not matching the template of the single license the index resolves.
 
 	:param verifier: Reads the templates.
 	:param name:     Name of the package.
@@ -731,6 +733,12 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 					)
 			elif identifier is None:
 				print(f"::warning title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel matches no SPDX template known.")
+			elif identifier not in named and report.LicenseText is None:
+				# Without a license file of its own, no statement can cover the release: a human reads it.
+				print(
+					f"::warning title=CriticalVendoredLicense::{name} {report.Version}: '{path}' in the wheel is {identifier}, not named "
+					f"by '{resolved}' - the release ships no license file of its own, so no statement covers it. Read by a human."
+				)
 			elif identifier not in named:
 				print(f"::error title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel is {identifier}, not named by '{resolved}'.")
 				covered = False

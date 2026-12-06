@@ -39,3 +39,5 @@ analysedAt: 2026-12-06T12:00:00+00:00
 
 # One issue and one pull-request per package: each entry is added by its own pull-request.
 packages:
+  aiohttp:
+    licenseURL: https://GitHub.com/aio-libs/aiohttp/blob/master/LICENSE.txt

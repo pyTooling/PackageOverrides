@@ -313,16 +313,30 @@ def componentPath(name: str) -> str:
 	return "/".join(parts[1:] if len(parts) > 1 and parts[0] == "licenses" else parts)
 
 
-def normalizeQuotes(text: str) -> str:
+def normalizeEquivalents(text: str) -> str:
 	"""
-	Replace every kind of quotation mark by ``"``: SPDX's matching guidelines consider them equivalent.
+	Unify the characters SPDX's matching guidelines consider equivalent.
 
-	TeX-style quotes (two backticks, two apostrophes) count, as do typographic and single ones.
+	Every kind of quotation mark becomes ``"`` - TeX-style (two backticks, two apostrophes), typographic and single ones -
+	and the copyright symbol (U+00A9) becomes ``(c)``.
 
 	:param text: A license text, or a template's literal text.
-	:returns:    The text with one kind of quotation mark.
+	:returns:    The text with one form of each.
 	"""
-	return re_sub("``|''|[\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text)
+	return re_sub("``|''|[\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text).replace("\u00a9", "(c)")
+
+
+def templateText(text: str) -> str:
+	"""
+	Translate a template's literal text into a regular expression, normalized like a license text.
+
+	Equivalent characters are unified (:func:`normalizeEquivalents`); separator lines (``-------``) are dropped, as they are
+	from a license text.
+
+	:param text: Literal text of the template.
+	:returns:    The escaped text.
+	"""
+	return re_escape(re_sub(r"[-=_*~]{3,}", "", normalizeEquivalents(text)))
 
 
 def templatePattern(element: Element) -> str:
@@ -342,18 +356,19 @@ def templatePattern(element: Element) -> str:
 		# The text following an alternative ends it at its first occurrence: atomic, else a failing match tries every
 		# alternative at every later occurrence - exponentially (PSF-2.0 has 20 alternatives). An alternative ending the
 		# template has no such text and keeps backtracking up to the template's end.
-		if (tail := normalizeQuotes(element.tail or "")).strip() != "":
-			return f"(?>(?:{bounded}){re_escape(tail)})"
+		# SPDX matches word by word: a template writing 'Copyright (c)<alt>' matches 'Copyright (c) 2001'.
+		if (tail := element.tail or "").strip() != "":
+			return f" ?(?>(?:{bounded}){templateText(tail)})"
 
-		pattern = f"(?:{bounded})"
+		pattern = f" ?(?:{bounded})"
 	elif tag == "bullet":
 		pattern = r"(?:\S{1,6})?"
 	else:
-		pattern = re_escape(normalizeQuotes(element.text or "")) + "".join(templatePattern(child) for child in element)
+		pattern = templateText(element.text or "") + "".join(templatePattern(child) for child in element)
 		if tag in ("optional", "copyrightText", "titleText"):
 			pattern = f"(?:{pattern})?"
 
-	return pattern + re_escape(normalizeQuotes(element.tail or ""))
+	return pattern + templateText(element.tail or "")
 
 
 def requiredPhrases(element: Element) -> list[str]:
@@ -415,7 +430,7 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
-	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", normalizeQuotes(licenseText))
+	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", normalizeEquivalents(licenseText))
 	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
 	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
 	# Markup isn't part of a license text (LICENSE.md): links become their text, emphasis and heading marks are dropped.

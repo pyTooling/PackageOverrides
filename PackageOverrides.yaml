@@ -64,3 +64,9 @@ packages:
       makes it BSD-3-Clause. 0.7.14 ships no license file.
   alabaster:
     licenseURL: https://GitHub.com/sphinx-doc/alabaster/blob/master/LICENSE.rst
+
+  autoapi:
+    repository:    https://GitHub.com/kuralabs/autoapi
+    justification: >-
+      'project_urls' points at the documentation only, so the repository has to be stated.
+    licenseURL:    https://GitHub.com/kuralabs/autoapi/blob/main/LICENSE

@@ -130,3 +130,12 @@ packages:
 
   sphinx-rtd-theme:
     licenseURL: https://GitHub.com/readthedocs/sphinx_rtd_theme/blob/master/LICENSE
+
+  "sphinxcontrib-applehelp >=1.0.2, <=2.0.0":
+    license:       BSD-2-Clause
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENCE.rst (LICENSE
+      before 2.0.0) carries the same two-condition text as Sphinx itself, which declares BSD-2-Clause. 1.0.4 publishes
+      'BSD-2-Clause' itself.
+  sphinxcontrib-applehelp:
+    licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-applehelp/blob/master/LICENCE.rst

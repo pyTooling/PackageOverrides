@@ -156,3 +156,12 @@ packages:
       before 2.0.0) carries the same two-condition text as Sphinx itself, which declares BSD-2-Clause.
   sphinxcontrib-devhelp:
     licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-devhelp/blob/master/LICENCE.rst
+
+  "sphinxcontrib-htmlhelp >=2.0.0, <=2.1.0":
+    license:       BSD-2-Clause
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENCE.rst (LICENSE
+      before 2.0.0) carries the same two-condition text as Sphinx itself, which declares BSD-2-Clause. 2.0.1 publishes
+      'BSD-2-Clause' itself.
+  sphinxcontrib-htmlhelp:
+    licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-htmlhelp/blob/master/LICENCE.rst

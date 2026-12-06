@@ -100,3 +100,6 @@ packages:
       MIT License.
   mypy-extensions:
     licenseURL: https://GitHub.com/python/mypy_extensions/blob/master/LICENSE
+
+  pytest:
+    licenseURL: https://GitHub.com/pytest-dev/pytest/blob/main/LICENSE

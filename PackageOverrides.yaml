@@ -73,3 +73,12 @@ packages:
 
   coverage:
     licenseURL: https://GitHub.com/coveragepy/coveragepy/blob/main/LICENSE.txt
+
+  "cycler >=0.11.0, <=0.12.1":
+    license:       BSD-3-Clause
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. 0.12 adds a
+      'license' field quoting the start of LICENSE, which isn't an identifier. LICENSE carries the third condition,
+      "Neither the name of the matplotlib project nor the names of its contributors may be used to endorse ...".
+  cycler:
+    licenseURL: https://GitHub.com/matplotlib/cycler/blob/main/LICENSE

@@ -92,3 +92,11 @@ packages:
       ...".
   jinja2:
     licenseURL: https://GitHub.com/pallets/jinja/blob/main/LICENSE.txt
+
+  "mypy-extensions >=0.4.3, <=1.1.0":
+    license:       MIT
+    justification: >-
+      1.1.0 publishes no license information; 0.4.3 to 1.0.0 publish 'MIT' themselves, and so does 1.2.0. LICENSE is the
+      MIT License.
+  mypy-extensions:
+    licenseURL: https://GitHub.com/python/mypy_extensions/blob/master/LICENSE

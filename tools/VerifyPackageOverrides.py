@@ -431,6 +431,14 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
 	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", normalizeEquivalents(licenseText))
+	# CPython's LICENSE (Python-2.0.1) opens with the history of Python's releases and ends the CNRI agreement with the
+	# label of its former click-through button; SPDX's template has neither, and neither holds terms.
+	normalized = re_sub(
+		r"(?ms)^\s*A\. HISTORY OF THE SOFTWARE\s*$.*?^\s*B\. TERMS AND CONDITIONS FOR ACCESSING OR OTHERWISE USING PYTHON\s*$",
+		"",
+		normalized
+	)
+	normalized = re_sub(r"(?m)^\s*ACCEPT\s*$", "", normalized)
 	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
 	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
 	# Markup isn't part of a license text (LICENSE.md): links become their text, emphasis and heading marks are dropped.

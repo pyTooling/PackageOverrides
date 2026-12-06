@@ -101,7 +101,7 @@ EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
 
 DECLARATIONS = {
 	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*([^\s*#]+)"),
-	"0BSD":     re_compile(r"\b0BSD\b|Zero[- ]Clause BSD|BSD Zero[- ]Clause", IGNORECASE),
+	"0BSD":     re_compile(r"(?<!['\"])\b0BSD\b(?!['\"])|Zero[- ]Clause BSD|BSD Zero[- ]Clause", IGNORECASE),
 	"Apache":   re_compile(r"Apache License,? Version", IGNORECASE),
 	"GPL":      re_compile(r"GNU General Public License", IGNORECASE),
 	"LGPL":     re_compile(r"GNU (Lesser|Library) General Public License", IGNORECASE),
@@ -230,15 +230,18 @@ def readArchive(content: bytes, fileName: str) -> dict[str, bytes]:
 
 def findLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 	"""
-	Return the license files of an archive: at the top level of an sdist, or in a wheel's ``.dist-info``.
+	Return the license files of an archive: at the top level of an sdist, or in a wheel's own ``.dist-info``.
+
+	A ``.dist-info`` deeper in the archive belongs to vendored code (``setuptools/_vendor/autocommand-2.2.2.dist-info``)
+	or to a build environment packed by mistake (``.tox/``).
 
 	:param members: The archive's members.
 	:returns:       Text per member path.
 	"""
 	files = {}
 	for name, content in members.items():
-		path = PurePosixPath(name)
-		inDistInfo = any(part.endswith(".dist-info") for part in path.parts)
+		path =       PurePosixPath(name)
+		inDistInfo = path.parts[0].endswith(".dist-info")
 		if LICENSE_FILE.match(path.name) and (len(path.parts) == 2 or inDistInfo):
 			files[name] = content.decode("utf-8", "replace")
 
@@ -623,10 +626,10 @@ class Verifier:
 		for distribution in sdists[:1] + wheels[:1]:
 			members = self._Archive(packageName, distribution)
 			if len(licenseFiles := findLicenseFiles(members)) > 0:
-				preferred = [name for name in licenseFiles if PurePosixPath(name).name == licenseFileName]
-				report.LicenseFile = (preferred or sorted(licenseFiles))[0]
+				preferred =          [name for name in licenseFiles if PurePosixPath(name).name == licenseFileName]
+				report.LicenseFile = sorted(preferred or licenseFiles, key=lambda name: (name.count("/"), name))[0]
 				report.LicenseText = licenseFiles[report.LicenseFile]
-				report.TextHash = sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
+				report.TextHash =    sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
 				break
 
 		vendored: dict[str, str] = {}

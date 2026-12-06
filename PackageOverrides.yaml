@@ -139,3 +139,12 @@ packages:
       'BSD-2-Clause' itself.
   sphinxcontrib-applehelp:
     licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-applehelp/blob/master/LICENCE.rst
+
+  "sphinxcontrib-autoprogram >=0.1.7, <=0.1.9":
+    license:       BSD-2-Clause-Views
+    justification: >-
+      'license: 2-Clause BSD' is a name, not an identifier, and the classifier 'BSD License' names several licenses.
+      LICENSE carries the two-condition text followed by the FreeBSD project's sentence on views and conclusions, which
+      is SPDX's BSD-2-Clause-Views (it matches that template, not BSD-2-Clause's).
+  sphinxcontrib-autoprogram:
+    licenseURL: https://GitHub.com/sphinx-contrib/autoprogram/blob/master/LICENSE

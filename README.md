@@ -82,6 +82,7 @@ five years: a release's license is the statement covering it, else what the inde
 | A vendored license file (below the archive's top level) whose license isn't named | failure |
 | A release neither a statement covers nor the index resolves                       | warning |
 | A vendored license file no SPDX template identifies                               | warning |
+| A component in a wheel's vendor directory without a license file of its own       | warning |
 | A LICENSE file not matching the template of the single license the index resolves | warning |
 
 Exit code 0: every statement is verified and every vendored license named; warnings are for a human to read. The

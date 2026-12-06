@@ -223,3 +223,16 @@ packages:
       LICENSE.BSD match SPDX's Apache-2.0 and BSD-2-Clause templates). 0.46 and later no longer vendor it.
   wheel:
     licenseURL: https://GitHub.com/pypa/wheel/blob/main/LICENSE.txt
+
+  "sphinxcontrib-jquery >=1.0.0, <=2.0.0":
+    license:       0BSD
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENCE is the BSD
+      Zero Clause Licence: permission "with or without fee", no conditions. 3.0.0 and 4.0 ship no license file.
+  "sphinxcontrib-jquery ==4.1":
+    license:       0BSD
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENCE is the BSD
+      Zero Clause Licence: permission "with or without fee", no conditions. 3.0.0 and 4.0 ship no license file.
+  sphinxcontrib-jquery:
+    licenseURL: https://GitHub.com/sphinx-contrib/jquery/blob/master/LICENCE

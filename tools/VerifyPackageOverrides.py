@@ -313,6 +313,18 @@ def componentPath(name: str) -> str:
 	return "/".join(parts[1:] if len(parts) > 1 and parts[0] == "licenses" else parts)
 
 
+def normalizeQuotes(text: str) -> str:
+	"""
+	Replace every kind of quotation mark by ``"``: SPDX's matching guidelines consider them equivalent.
+
+	TeX-style quotes (two backticks, two apostrophes) count, as do typographic and single ones.
+
+	:param text: A license text, or a template's literal text.
+	:returns:    The text with one kind of quotation mark.
+	"""
+	return re_sub("``|''|[\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text)
+
+
 def templatePattern(element: Element) -> str:
 	"""
 	Translate an element of an SPDX license template into a regular expression.
@@ -331,11 +343,11 @@ def templatePattern(element: Element) -> str:
 	elif tag == "bullet":
 		pattern = r"(?:\S{1,6})?"
 	else:
-		pattern = re_escape(element.text or "") + "".join(templatePattern(child) for child in element)
+		pattern = re_escape(normalizeQuotes(element.text or "")) + "".join(templatePattern(child) for child in element)
 		if tag in ("optional", "copyrightText", "titleText"):
 			pattern = f"(?:{pattern})?"
 
-	return pattern + re_escape(element.tail or "")
+	return pattern + re_escape(normalizeQuotes(element.tail or ""))
 
 
 def requiredPhrases(element: Element) -> list[str]:
@@ -370,11 +382,9 @@ def compileTemplate(templateXML: bytes) -> Nullable[tuple[Pattern[str], str]]:
 	body =    "".join(templatePattern(child) for child in text)
 	# Anchored at both ends: up to 600 characters may precede the license (a title, copyright lines), not another
 	# license; nothing may follow it, except a reformatted appendix of the Apache License (how to apply it, no terms) -
-	# a Markdown heading without the template's period.
-	pattern = re_compile(
-		r"(?s).{0,600}?(?:" + re_sub(r"(?:\\\s|\s)+", " ?", body) + r")(?: ?appendix: how to apply the apache license.*)? ?$",
-		IGNORECASE
-	)
+	# a Markdown heading without the template's period - or another notice of the same license (incorporated code).
+	notice =  r".{0,600}?(?:" + re_sub(r"(?:\\\s|\s)+", " ?", body) + r")"
+	pattern = re_compile(r"(?s)" + notice + r"(?: ?" + notice + r")*(?: ?appendix: how to apply the apache license.*)? ?$", IGNORECASE)
 	runs =    [" ".join(run.split()) for piece in requiredPhrases(text) for run in re_split(r"[^A-Za-z0-9\s]", piece)]
 	return pattern, max(runs, key=len, default="").lower()
 
@@ -384,7 +394,8 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 	Check whether a license text matches a compiled SPDX matching template up to its end.
 
 	Up to 600 characters before the match are allowed (a title, copyright lines), not another license before it; text
-	after it is not allowed, as it would add terms.
+	after it is not allowed, as it would add terms - except further notices of the same license, each with up to 600
+	characters before it (a LICENSE file naming the license of incorporated code).
 
 	:param template:    The compiled template and its required phrase (:func:`compileTemplate`).
 	:param licenseText: The license text.
@@ -397,7 +408,7 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
-	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", licenseText)
+	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", normalizeQuotes(licenseText))
 	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
 	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
 	# Markup isn't part of a license text (LICENSE.md): links become their text, emphasis and heading marks are dropped.

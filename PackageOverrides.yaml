@@ -193,3 +193,17 @@ packages:
 
   twine:
     licenseURL: https://GitHub.com/pypa/twine/blob/main/LICENSE
+
+  "sphinxcontrib-mermaid >=0.7.1, <=1.2.3":
+    license:       BSD-2-Clause
+    justification: >-
+      The index publishes the free-text 'license: BSD' and the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause
+      at once. LICENSE.rst carries the two-condition text of BSD-2-Clause and matches SPDX's template.
+  "sphinxcontrib-mermaid >=2.0.0, <=2.0.2":
+    license:       BSD-2-Clause
+    justification: >-
+      The index publishes 'license: BSD' and the classifier 'BSD License', as before. LICENSE, reformatted and with its quotes escaped
+      ('\"AS IS\"'), carries the same two-condition text of BSD-2-Clause. 2.0.3 and later publish 'license_expression: BSD-2-Clause'
+      themselves.
+  sphinxcontrib-mermaid:
+    licenseURL: https://GitHub.com/mgaitan/sphinxcontrib-mermaid/blob/master/LICENSE

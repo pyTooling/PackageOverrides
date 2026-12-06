@@ -24,37 +24,42 @@ jobs:
       - name: 🐍 Setup Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.14'
+          python-version: '3.15'
 
       - name: 🔧 Install dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: ☑️ Check the file against pyTooling's schema
+        shell: python
         run: |
-          schemaFile="$(python -c 'from pyTooling import Resources; from pyTooling.Common import getResourceFile; from pyTooling.Dependency.Python import LicenseOverrides as O; print(getResourceFile(Resources, O.SCHEMA_FILES[O.SCHEMA_VERSION_LATEST]))')"
-          if [[ $? -ne 0 || ! -f "${schemaFile}" ]]; then
-            printf -- '::error title=%s::%s\n' "SchemaNotFound" "pyTooling ships no schema of its latest override file structure."
-            exit 1
-          fi
+          from datetime                    import date
+          from json                        import loads
+          from pathlib                     import Path
+          from sys                         import exit as sys_exit
 
-          check-jsonschema --schemafile "${schemaFile}" PackageOverrides.yaml
+          from jsonschema                  import Draft202012Validator, FormatChecker
+          from ruamel.yaml                 import YAML
+
+          from pyTooling                   import Resources
+          from pyTooling.Common            import readResourceFile
+          from pyTooling.Dependency.Python import LicenseOverrides
+
+          schemaFile = LicenseOverrides.SCHEMA_FILES[LicenseOverrides.SCHEMA_VERSION_LATEST]
+          validator =  Draft202012Validator(loads(readResourceFile(Resources, schemaFile)), format_checker=FormatChecker())
+          document =   YAML(typ="safe").load(Path("PackageOverrides.yaml"))
+
+          # YAML reads an unquoted timestamp as a 'datetime' (a 'date' without time); the schema describes the text.
+          analysedAt = document.get("analysedAt", None)
+          document["analysedAt"] = analysedAt.isoformat() if isinstance(analysedAt, date) else analysedAt
+
+          violations = [f"{'/'.join(str(part) for part in error.path) or '(document)'}: {error.message}" for error in validator.iter_errors(document)]
+          for violation in violations: print(f"::error title=SchemaViolation::{violation}")
+          print(f"'PackageOverrides.yaml' against schema '{schemaFile}': {len(violations)} violation(s).")
+          sys_exit(1 if len(violations) > 0 else 0)
 
       - name: 🏷️ Check the release against the release pull-request
         if: needs.Prepare.outputs.is_release_commit == 'true' || needs.Prepare.outputs.is_release_tag == 'true'
-        run: |
-          expected="${{ needs.Prepare.outputs.version }}"
-          # Compared as calendar versions: '2026.12.06' and '2026.12.6' are the same release.
-          stated="$(python -c 'import sys; from pathlib import Path; from pyTooling.Dependency.Python import LicenseOverrides; from pyTooling.Versioning import CalendarVersion; release = LicenseOverrides.FromFile(Path("PackageOverrides.yaml")).Release; print(release or ""); sys.exit(0 if release is not None and release == CalendarVersion.Parse(sys.argv[1]) else 2)' "${expected}")"
-          retCode=$?
-          if [[ ${retCode} -eq 2 ]]; then
-            printf -- '::error title=%s::%s\n' "ReleaseMismatch" "'PackageOverrides.yaml' states release '${stated}', the release pull-request is '${expected}'."
-            exit 1
-          elif [[ ${retCode} -ne 0 ]]; then
-            printf -- '::error title=%s::%s\n' "FileNotRead" "'PackageOverrides.yaml' couldn't be read, or '${expected}' isn't a calendar version."
-            exit 1
-          fi
-
-          printf -- "Release '%s' matches the release pull-request '%s'.\n" "${stated}" "${expected}"
+        run: python tools/CheckReleaseVersion.py PackageOverrides.yaml "${{ needs.Prepare.outputs.version }}"
 
       - name: ✅ Verify every statement against PyPI
         run: python tools/VerifyPackageOverrides.py --cache .cache/VerifyPackageOverrides PackageOverrides.yaml

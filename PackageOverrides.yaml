@@ -182,3 +182,11 @@ packages:
       before 2.0.0) carries the same two-condition text as Sphinx itself, which declares BSD-2-Clause.
   sphinxcontrib-qthelp:
     licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-qthelp/blob/master/LICENCE.rst
+
+  "sphinxcontrib-serializinghtml >=1.1.5, <=2.0.0":
+    license:       BSD-2-Clause
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENCE.rst (LICENSE
+      before 2.0.0) carries the same two-condition text as Sphinx itself, which declares BSD-2-Clause.
+  sphinxcontrib-serializinghtml:
+    licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-serializinghtml/blob/master/LICENCE.rst

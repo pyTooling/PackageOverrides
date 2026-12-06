@@ -115,3 +115,6 @@ packages:
 
   pyVHDLModel:
     licenseURL: https://GitHub.com/VHDL/pyVHDLModel/blob/main/LICENSE.md
+
+  ruamel.yaml:
+    licenseURL: https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/LICENSE

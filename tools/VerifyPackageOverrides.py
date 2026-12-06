@@ -66,7 +66,7 @@ from datetime                    import datetime, timedelta, timezone
 from hashlib                     import sha256
 from io                          import BytesIO
 from pathlib                     import Path, PurePosixPath
-from re                          import compile as re_compile, escape as re_escape, sub as re_sub, IGNORECASE, Pattern
+from re                          import compile as re_compile, escape as re_escape, split as re_split, sub as re_sub, IGNORECASE, Pattern
 from sys                         import exit as sys_exit
 from tarfile                     import open as tarfile_open
 from tempfile                    import gettempdir
@@ -285,7 +285,9 @@ def templatePattern(element: Element) -> str:
 	"""
 	tag = element.tag.removeprefix(SPDX_NAMESPACE)
 	if tag == "alt":
-		pattern = f"(?:{element.get('match')})"
+		# '.+' runs to the end of a long text and backtracks; several of them multiply. A name or a version is short.
+		bounded = re_sub(r"(?<!\\)\.([+*])", lambda match: ".{1,300}?" if match.group(1) == "+" else ".{0,300}?", element.get("match") or "")
+		pattern = f"(?:{bounded})"
 	elif tag == "bullet":
 		pattern = r"(?:\S{1,6})?"
 	else:
@@ -296,32 +298,62 @@ def templatePattern(element: Element) -> str:
 	return pattern + re_escape(element.tail or "")
 
 
-def compileTemplate(templateXML: bytes) -> Nullable[Pattern[str]]:
+def requiredPhrases(element: Element) -> list[str]:
 	"""
-	Compile an SPDX matching template into a regular expression.
+	Return the text an SPDX template requires: outside ``<alt>``, ``<optional>``, ``<copyrightText>``, ``<titleText>``.
+
+	:param element: The template element.
+	:returns:       The required text pieces of the element, its children and the text following it.
+	"""
+	tag = element.tag.removeprefix(SPDX_NAMESPACE)
+	pieces = [] if tag in ("alt", "optional", "copyrightText", "titleText", "bullet") else [element.text or ""]
+	if tag not in ("alt", "optional", "copyrightText", "titleText", "bullet"):
+		for child in element:
+			pieces.extend(requiredPhrases(child))
+
+	return pieces + [element.tail or ""]
+
+
+def compileTemplate(templateXML: bytes) -> Nullable[tuple[Pattern[str], str]]:
+	"""
+	Compile an SPDX matching template into a regular expression and the longest phrase it requires.
+
+	The phrase (letters, digits and spaces) is checked before the regular expression runs: a text lacking it can't
+	match, and a regular expression with many optional parts backtracks for long on a text it doesn't match.
 
 	:param templateXML: The template, as published in ``spdx/license-list-XML``.
-	:returns:           The regular expression, or ``None`` if the source has no license text.
+	:returns:           The regular expression and the phrase, or ``None`` if the source has no license text.
 	"""
 	if (text := xml_fromstring(templateXML).find(f".//{SPDX_NAMESPACE}text")) is None:
 		return None
 
-	body = "".join(templatePattern(child) for child in text)
-	return re_compile(re_sub(r"(?:\\\s|\s)+", r"\\s*", body), IGNORECASE)
+	body =    "".join(templatePattern(child) for child in text)
+	# Anchored at both ends: up to 600 characters may precede the license (a title, copyright lines), not another
+	# license; nothing may follow it, except a reformatted appendix of the Apache License (how to apply it, no terms) -
+	# a Markdown heading without the template's period.
+	pattern = re_compile(
+		r"(?s).{0,600}?(?:" + re_sub(r"(?:\\\s|\s)+", " ?", body) + r")(?: ?appendix: how to apply the apache license.*)? ?$",
+		IGNORECASE
+	)
+	runs =    [" ".join(run.split()) for piece in requiredPhrases(text) for run in re_split(r"[^A-Za-z0-9\s]", piece)]
+	return pattern, max(runs, key=len, default="").lower()
 
 
-def matchesTemplate(pattern: Nullable[Pattern[str]], licenseText: str) -> bool:
+def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: str) -> bool:
 	"""
 	Check whether a license text matches a compiled SPDX matching template up to its end.
 
-	Text before the match is allowed (a title, copyright lines); text after it is not, as it would add terms.
+	Up to 600 characters before the match are allowed (a title, copyright lines), not another license before it; text
+	after it is not allowed, as it would add terms.
 
-	:param pattern:     The compiled template (:func:`compileTemplate`).
+	:param template:    The compiled template and its required phrase (:func:`compileTemplate`).
 	:param licenseText: The license text.
 	:returns:           ``True``, if the text matches.
 	"""
-	if pattern is None:
+	if template is None:
 		return False
+
+	pattern, phrase = template
 
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
@@ -334,13 +366,10 @@ def matchesTemplate(pattern: Nullable[Pattern[str]], licenseText: str) -> bool:
 	normalized = re_sub(r"(\*{1,2}|`)(?=\S)|(?<=\S)(\*{1,2}|`)", "", normalized)
 	normalized = re_sub(r"\\([\\`*_{}\[\]()#+\-.!\"'])", r"\1", normalized)
 	normalized = " ".join(re_sub(r"(?m)^\s*[*-]\s+", "", normalized).split())
-	if (match := pattern.search(normalized)) is None:
+	if phrase not in " ".join(re_sub(r"[^A-Za-z0-9\s]", " ", normalized).split()).lower():
 		return False
 
-	# The appendix of the Apache License - how to apply it, no terms - is optional; a reformatted one (a Markdown heading
-	# without the template's period) remains after the match.
-	trailing = normalized[match.end():].strip()
-	return trailing == "" or trailing.lower().startswith("appendix: how to apply the apache license")
+	return pattern.match(normalized) is not None
 
 
 def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:
@@ -368,7 +397,7 @@ class Verifier:
 
 	_session:  Session                                  #: HTTP session for PyPI.
 	_cache:    Path                                     #: Directory of downloaded archives.
-	_patterns: dict[str, Nullable[Pattern[str]]]        #: Compiled SPDX templates per license identifier.
+	_patterns: dict[str, Nullable[tuple[Pattern[str], str]]]  #: Compiled SPDX templates per license identifier.
 	_known:    dict[str, Nullable[str]]                 #: Identified license per hash of a license text.
 
 	def __init__(self, cache: Path) -> None:
@@ -429,12 +458,12 @@ class Verifier:
 
 		return path.read_bytes()
 
-	def TemplatePattern(self, identifier: str) -> Nullable[Pattern[str]]:
+	def TemplatePattern(self, identifier: str) -> Nullable[tuple[Pattern[str], str]]:
 		"""
 		Return an SPDX license's compiled matching template, compiled once.
 
 		:param identifier: The SPDX license identifier.
-		:returns:          The compiled template, or ``None`` if SPDX publishes no template for it.
+		:returns:          The compiled template and its required phrase, or ``None`` if SPDX publishes no template.
 		"""
 		if identifier not in self._patterns:
 			try:

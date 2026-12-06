@@ -112,3 +112,6 @@ packages:
 
   pyTooling.Sphinx:
     licenseURL: https://GitHub.com/pyTooling/pyTooling.Sphinx/blob/main/LICENSE.md
+
+  pyVHDLModel:
+    licenseURL: https://GitHub.com/VHDL/pyVHDLModel/blob/main/LICENSE.md

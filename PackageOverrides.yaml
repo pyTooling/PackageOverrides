@@ -49,3 +49,18 @@ packages:
       appendix written with '{}' instead of SPDX's '[]'.
   aiohttp:
     licenseURL: https://GitHub.com/aio-libs/aiohttp/blob/master/LICENSE.txt
+
+  "alabaster >=0.7.12, <=0.7.13":
+    license:       BSD-3-Clause
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENSE.rst carries
+      three conditions; the third, "The names of the contributors may not be used to endorse or promote products ...",
+      makes it BSD-3-Clause. 0.7.14 ships no license file.
+  "alabaster >=0.7.15, <=1.0.0":
+    license:       BSD-3-Clause
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once. LICENSE.rst carries
+      three conditions; the third, "The names of the contributors may not be used to endorse or promote products ...",
+      makes it BSD-3-Clause. 0.7.14 ships no license file.
+  alabaster:
+    licenseURL: https://GitHub.com/sphinx-doc/alabaster/blob/master/LICENSE.rst

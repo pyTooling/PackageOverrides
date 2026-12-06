@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://pyTooling.GitHub.io/pyTooling/Schemas/PackageOverrides-v0.1.schema.json
+# yaml-language-server: $schema=https://pyTooling.GitHub.io/pyTooling/Schemas/PackageOverrides-v0.2.schema.json
 # ======================================================================================================================================== #
 # Package information a package index can't answer for, shared by every repository rendering a 'dependency-table'.                         #
 #                                                                                                                                          #
@@ -25,9 +25,13 @@
 #                                                                                                                                          #
 # SPDX-License-Identifier: Apache-2.0                                                                                                      #
 # ======================================================================================================================================== #
-# Structure of this file, checked against 'LicenseOverrides.SCHEMA_VERSION_LATEST'. Quoted, so YAML keeps it a string:
-# unquoted it is a float, and a float loses a trailing zero.
-version: "0.1"
+# Structure of this file, one of pyTooling's 'LicenseOverrides.SCHEMA_FILES'. Quoted, so YAML keeps it a string: unquoted it is a float,
+# and a float loses a trailing zero.
+format: "0.2"
+
+# Release of these statements, a calendar version 'YYYY.MM.N'. Set by each release pull-request to its version; the pipeline fails a
+# release whose 'release' differs.
+# release: "2026.12.0"
 
 # When these statements were last checked against the projects themselves. A package index answers for itself
 # every time it is asked; this file is as old as whoever last looked.

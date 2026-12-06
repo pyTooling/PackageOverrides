@@ -236,3 +236,6 @@ packages:
       Zero Clause Licence: permission "with or without fee", no conditions. 3.0.0 and 4.0 ship no license file.
   sphinxcontrib-jquery:
     licenseURL: https://GitHub.com/sphinx-contrib/jquery/blob/master/LICENCE
+
+  typing-extensions:
+    licenseURL: https://GitHub.com/python/typing_extensions/blob/main/LICENSE

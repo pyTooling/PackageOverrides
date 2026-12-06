@@ -89,6 +89,9 @@ LICENSE_FILE = re_compile(r"^(LICEN[CS]E|COPYING)(\.\w+)?$", IGNORECASE)
 VENDORED_LICENSE_FILE = re_compile(r"^(LICEN[CS]E|COPYING)([-._][\w.-]+)?$", IGNORECASE)
 """Name of a license file below an archive's top level, such as ``LICENSE-MIT`` - a vendored component's license."""
 
+NOT_INSTALLED = frozenset(("tests", "test", "testing", "docs", "doc", "examples"))
+"""Directories of an sdist that aren't installed: a license file there belongs to a test fixture or the documentation."""
+
 EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
 """A license identifier in an SPDX expression; the operators ``AND``, ``OR`` and ``WITH`` are dropped by the caller."""
 
@@ -141,6 +144,8 @@ class ReleaseReport:
 	Statement:    Nullable[str] = None                                     #: License the override file states for it.
 	LicenseText:  Nullable[str] = None                                     #: Text of the LICENSE file read.
 	Vendored:     dict[str, Nullable[str]] = field(default_factory=dict)   #: Vendored license file -> SPDX license, if known.
+	InWheel:      frozenset[str] = field(default_factory=frozenset)        #: Vendored license files the wheel ships.
+	SharedLibs:   frozenset[str] = field(default_factory=frozenset)        #: Directories of shared libraries the wheel bundles.
 
 	@property
 	def Fingerprint(self) -> tuple[Nullable[str], frozenset[str]]:
@@ -247,10 +252,24 @@ def findVendoredLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 	for name, content in members.items():
 		path =  PurePosixPath(name)
 		depth = len(path.parts) - (1 if len(path.parts) > 2 and path.parts[1] == "licenses" else 0)
-		if VENDORED_LICENSE_FILE.match(path.name) and depth > 2:
+		if VENDORED_LICENSE_FILE.match(path.name) and depth > 2 and NOT_INSTALLED.isdisjoint(part.lower() for part in path.parts):
 			files[name] = content.decode("utf-8", "replace")
 
 	return files
+
+
+def componentPath(name: str) -> str:
+	"""
+	Return a vendored license file's path relative to the package, the same for an sdist and a wheel.
+
+	``aiohttp-3.14.5/vendor/llhttp/LICENSE`` and ``aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE`` are
+	both ``vendor/llhttp/LICENSE``.
+
+	:param name: The archive member's path.
+	:returns:    The path below the archive's top level (and a wheel's ``licenses`` directory).
+	"""
+	parts = PurePosixPath(name).parts[1:]
+	return "/".join(parts[1:] if len(parts) > 1 and parts[0] == "licenses" else parts)
 
 
 def templatePattern(element: Element) -> str:
@@ -466,6 +485,11 @@ class Verifier:
 
 		sdists = [file for file in document["urls"] if file["packagetype"] == "sdist"]
 		wheels = [file for file in document["urls"] if file["filename"].endswith(".whl")]
+		# The wheel most installations get: a Linux x86-64 binary wheel, else a pure one, else any.
+		wheels.sort(key=lambda file: (
+			"manylinux" not in file["filename"] or "x86_64" not in file["filename"],
+			not file["filename"].endswith("none-any.whl")
+		))
 
 		for distribution in sdists[:1] + wheels[:1]:
 			members = self._Archive(packageName, distribution)
@@ -474,8 +498,23 @@ class Verifier:
 				report.LicenseFile = (preferred or sorted(licenseFiles))[0]
 				report.LicenseText = licenseFiles[report.LicenseFile]
 				report.TextHash = sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
-				report.Vendored = {path: self.IdentifyLicense(text) for path, text in findVendoredLicenseFiles(members).items()}
 				break
+
+		vendored: dict[str, str] = {}
+		for distribution in sdists[:1]:
+			vendored.update((componentPath(path), text) for path, text in findVendoredLicenseFiles(self._Archive(packageName, distribution)).items())
+
+		inWheel: set[str] = set()
+		for distribution in wheels[:1]:
+			members = self._Archive(packageName, distribution)
+			for path, text in findVendoredLicenseFiles(members).items():
+				vendored[componentPath(path)] = text
+				inWheel.add(componentPath(path))
+
+			report.SharedLibs = frozenset(name.split("/")[0] for name in members if name.split("/")[0].endswith(".libs"))
+
+		report.Vendored = {path: self.IdentifyLicense(text) for path, text in vendored.items()}
+		report.InWheel =  frozenset(inWheel)
 
 		for distribution in wheels[:1] or sdists[:1]:
 			report.Declarations = findSourceDeclarations(self._Archive(packageName, distribution))
@@ -547,11 +586,23 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 		resolved = report.Statement if report.Statement is not None else report.Published
 		named =    {token for token in EXPRESSION_TOKEN.findall(resolved or "") if token not in ("AND", "OR", "WITH")}
 		for path, identifier in report.Vendored.items():
-			if identifier is None:
-				print(f"::warning title=VendoredLicense::{name} {report.Version}: '{path}' matches no SPDX template known.")
+			if path not in report.InWheel:
+				if identifier is None or identifier not in named:
+					print(
+						f"::warning title=VendoredSource::{name} {report.Version}: '{path}' ({identifier or 'no SPDX template'}) is in the "
+						f"sdist only - compiled in or not installed? Read by a human."
+					)
+			elif identifier is None:
+				print(f"::warning title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel matches no SPDX template known.")
 			elif identifier not in named:
-				print(f"::error title=VendoredLicense::{name} {report.Version}: '{path}' is {identifier}, not named by '{resolved}'.")
+				print(f"::error title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel is {identifier}, not named by '{resolved}'.")
 				covered = False
+
+		for directory in sorted(report.SharedLibs):
+			print(
+				f"::warning title=SharedLibraries::{name} {report.Version}: the wheel bundles shared libraries ('{directory}'), "
+				f"their licenses aren't checked."
+			)
 
 	unmatched = [
 		str(report.Version) for report in byIndex

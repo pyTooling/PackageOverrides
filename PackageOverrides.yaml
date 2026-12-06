@@ -109,3 +109,6 @@ packages:
 
   pyTooling:
     licenseURL: https://GitHub.com/pyTooling/pyTooling/blob/main/LICENSE.md
+
+  pyTooling.Sphinx:
+    licenseURL: https://GitHub.com/pyTooling/pyTooling.Sphinx/blob/main/LICENSE.md

@@ -236,3 +236,25 @@ packages:
       Zero Clause Licence: permission "with or without fee", no conditions. 3.0.0 and 4.0 ship no license file.
   sphinxcontrib-jquery:
     licenseURL: https://GitHub.com/sphinx-contrib/jquery/blob/master/LICENCE
+
+  "typing-extensions >=4.0.1, <=4.3.0":
+    license:       Python-2.0.1
+    justification: >-
+      The index publishes PSF-2.0 (the classifier 'Python Software Foundation License', from 4.13.0 'license_expression: PSF-2.0'), but
+      LICENSE is CPython's: the PSF, BeOpen, CNRI (for Python 1.6.1) and CWI agreements, SPDX's Python-2.0.1, after the history of Python's
+      releases. Two keys up to 4.6.2: 4.4.0 updated the history and the copyright years.
+  "typing-extensions >=4.4.0, <=4.6.2":
+    license:       Python-2.0.1
+    justification: >-
+      The index publishes PSF-2.0 (the classifier 'Python Software Foundation License', from 4.13.0 'license_expression: PSF-2.0'), but
+      LICENSE is CPython's: the PSF, BeOpen, CNRI (for Python 1.6.1) and CWI agreements, SPDX's Python-2.0.1, after the history of Python's
+      releases. 4.6.3 adds the license of code in the Python documentation.
+  "typing-extensions >=4.6.3, <=4.16.0":
+    license:       Python-2.0.1 AND 0BSD
+    justification: >-
+      The index publishes PSF-2.0 (the classifier 'Python Software Foundation License', from 4.13.0 'license_expression: PSF-2.0'), but
+      LICENSE is CPython's: the PSF, BeOpen, CNRI (for Python 1.6.1) and CWI agreements, SPDX's Python-2.0.1, after the history of Python's
+      releases. From 4.6.3 it adds that examples, recipes and other code in the Python documentation are dual licensed under the PSF License
+      and the Zero-Clause BSD license; 0BSD has no conditions, so naming it with AND adds no obligation.
+  typing-extensions:
+    licenseURL: https://GitHub.com/python/typing_extensions/blob/main/LICENSE

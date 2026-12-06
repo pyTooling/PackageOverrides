@@ -103,3 +103,6 @@ packages:
 
   pytest:
     licenseURL: https://GitHub.com/pytest-dev/pytest/blob/main/LICENSE
+
+  pytest-cov:
+    licenseURL: https://GitHub.com/pytest-dev/pytest-cov/blob/master/LICENSE

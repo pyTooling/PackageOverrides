@@ -432,5 +432,9 @@ packages:
       a free-text 'license: BSD', which is no less ambiguous. LICENSE.txt of 0.4.4 to 0.4.6 carries the three conditions
       of BSD-3-Clause, the third worded "Neither the name of the copyright holders, nor those of its contributors may be
       used to endorse ..." - a wording SPDX's BSD-3-Clause template doesn't accept.
+    finding:       >-
+      colorama intends the BSD 3-Clause License, but its LICENSE.txt rewords the third clause ("nor those of its
+      contributors" instead of "nor the names of its contributors"). Strictly, the text is therefore not the
+      BSD-3-Clause license as listed by SPDX and approved by OSI and the FSF, although its terms read the same.
   colorama:
     licenseURL: https://GitHub.com/tartley/colorama/blob/master/LICENSE.txt

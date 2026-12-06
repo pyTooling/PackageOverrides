@@ -327,11 +327,18 @@ def matchesTemplate(pattern: Nullable[Pattern[str]], licenseText: str) -> bool:
 	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", licenseText)
 	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
 	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
+	# Markup isn't part of a license text (LICENSE.md): links become their text, emphasis and heading marks are dropped.
+	normalized = re_sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", normalized)
+	normalized = re_sub(r"(?m)^\s*#+\s+", "", normalized)
+	normalized = re_sub(r"(\*{1,2}|`)(?=\S)|(?<=\S)(\*{1,2}|`)", "", normalized)
 	normalized = " ".join(re_sub(r"(?m)^\s*[*-]\s+", "", normalized).split())
 	if (match := pattern.search(normalized)) is None:
 		return False
 
-	return normalized[match.end():].strip() == ""
+	# The appendix of the Apache License - how to apply it, no terms - is optional; a reformatted one (a Markdown heading
+	# without the template's period) remains after the match.
+	trailing = normalized[match.end():].strip()
+	return trailing == "" or trailing.lower().startswith("appendix: how to apply the apache license")
 
 
 def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:

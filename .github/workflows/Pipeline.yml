@@ -61,7 +61,14 @@ jobs:
         if: needs.Prepare.outputs.is_release_commit == 'true' || needs.Prepare.outputs.is_release_tag == 'true'
         run: python tools/CheckReleaseVersion.py PackageOverrides.yaml "${{ needs.Prepare.outputs.version }}"
 
-      - name: ✅ Verify every statement against PyPI
+      - name: 📥 Restore the archives downloaded before
+        uses: actions/cache@v6
+        with:
+          path: .cache/VerifyPackageOverrides
+          key: VerifyPackageOverrides-${{ hashFiles('PackageOverrides.yaml') }}
+          restore-keys: VerifyPackageOverrides-
+
+      - name: ✅ Verify every statement and the coverage against PyPI
         run: python tools/VerifyPackageOverrides.py --cache .cache/VerifyPackageOverrides PackageOverrides.yaml
 
       - name: 📤 Upload 'PackageOverrides' artifact

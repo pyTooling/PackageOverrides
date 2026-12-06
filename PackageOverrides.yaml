@@ -190,3 +190,6 @@ packages:
       before 2.0.0) carries the same two-condition text as Sphinx itself, which declares BSD-2-Clause.
   sphinxcontrib-serializinghtml:
     licenseURL: https://GitHub.com/sphinx-doc/sphinxcontrib-serializinghtml/blob/master/LICENCE.rst
+
+  twine:
+    licenseURL: https://GitHub.com/pypa/twine/blob/main/LICENSE

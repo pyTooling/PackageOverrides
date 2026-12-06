@@ -57,8 +57,8 @@ it: nothing is stated for a release nobody checked.
 
 ## Releases
 
-The statements are released as a collection, named by the release date as a calendar version `YYYY.MM.DD`, written
-without leading zeros - `2026.12.6` is the release of 6 December 2026, one release per day at most.
+The statements are released as a collection, named by the release date as a calendar version `YYYY.MM.DD` -
+`2026.12.06` is the release of 6 December 2026, one release per day at most.
 
 * A release pull-request from `dev` to `main` is titled `vYYYY.MM.DD` and sets `release` in `PackageOverrides.yaml`
   to `YYYY.MM.DD`; the pipeline fails a release whose `release` differs (`tools/CheckReleaseVersion.py`).

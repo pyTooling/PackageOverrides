@@ -339,6 +339,12 @@ def templatePattern(element: Element) -> str:
 	if tag == "alt":
 		# '.+' runs to the end of a long text and backtracks; several of them multiply. A name or a version is short.
 		bounded = re_sub(r"(?<!\\)\.([+*])", lambda match: ".{1,300}?" if match.group(1) == "+" else ".{0,300}?", element.get("match") or "")
+		# The text following an alternative ends it at its first occurrence: atomic, else a failing match tries every
+		# alternative at every later occurrence - exponentially (PSF-2.0 has 20 alternatives). An alternative ending the
+		# template has no such text and keeps backtracking up to the template's end.
+		if (tail := normalizeQuotes(element.tail or "")).strip() != "":
+			return f"(?>(?:{bounded}){re_escape(tail)})"
+
 		pattern = f"(?:{bounded})"
 	elif tag == "bullet":
 		pattern = r"(?:\S{1,6})?"
@@ -384,7 +390,8 @@ def compileTemplate(templateXML: bytes) -> Nullable[tuple[Pattern[str], str]]:
 	# license; nothing may follow it, except a reformatted appendix of the Apache License (how to apply it, no terms) -
 	# a Markdown heading without the template's period - or another notice of the same license (incorporated code).
 	notice =  r".{0,600}?(?:" + re_sub(r"(?:\\\s|\s)+", " ?", body) + r")"
-	pattern = re_compile(r"(?s)" + notice + r"(?: ?" + notice + r")*(?: ?appendix: how to apply the apache license.*)? ?$", IGNORECASE)
+	# A notice followed by another one is atomic: re-splitting it for each try of the next one multiplies the tries.
+	pattern = re_compile(r"(?s)(?:(?>" + notice + r") ?)*" + notice + r"(?: ?appendix: how to apply the apache license.*)? ?$", IGNORECASE)
 	runs =    [" ".join(run.split()) for piece in requiredPhrases(text) for run in re_split(r"[^A-Za-z0-9\s]", piece)]
 	return pattern, max(runs, key=len, default="").lower()
 

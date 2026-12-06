@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://pyTooling.GitHub.io/pyTooling/Schemas/PackageOverrides-v0.2.schema.json
+# ======================================================================================================================================== #
+# Package information a package index can't answer for, shared by every repository rendering a 'dependency-table'.                         #
+#                                                                                                                                          #
+# Read by pyTooling's 'LicenseOverrides.FromSharedFile': the file attached to this repository's latest release, or the copy pyTooling      #
+# ships (this repository as a Git submodule), if the fetch fails. A repository's own override file is combined after it and states only    #
+# the packages specific to that repository; its entry for a package key replaces the one stated here.                                      #
+#                                                                                                                                          #
+# 'license:' entries answer the warning a build emits for every package whose license it couldn't resolve. Each was read from the          #
+# project's own LICENSE file and source files, not guessed at. Its 'justification:' says what the package index publishes and what the     #
+# project's LICENSE says; every 'license:' and 'repository:' here has one.                                                                 #
+#                                                                                                                                          #
+# 'licenseURL:' answers a different question. Without one, a license links to where the license itself is published - apache.org,          #
+# opensource.org, spdx.org - which says what the license is but not that this project adopted it. The project's own LICENSE file says      #
+# both, so it wins where it is known.                                                                                                      #
+#                                                                                                                                          #
+# A 'license:' key states exactly the releases 'tools/VerifyPackageOverrides.py' verified: the releases in use during the five years       #
+# before 'analysedAt' (uploaded in them, or the last one before), each with the same LICENSE text (copyright lines aside) and the same     #
+# license declarations in its source files as the newest one, and the statement names every license declared; a statement naming one       #
+# license matches that license's SPDX template. A release that can't be verified - no license file - splits the range. A newer release     #
+# isn't covered until the file is verified again, so a build warns for it. 'licenseURL:' and 'repository:' don't depend on the version and #
+# stay under the bare name.                                                                                                                #
+#                                                                                                                                          #
+# These statements are information compiled with care, not legal advice.                                                                   #
+#                                                                                                                                          #
+# SPDX-License-Identifier: Apache-2.0                                                                                                      #
+# ======================================================================================================================================== #
+# Structure of this file, one of pyTooling's 'LicenseOverrides.SCHEMA_FILES'. Quoted, so YAML keeps it a string: unquoted it is a float,
+# and a float loses a trailing zero.
+format: "0.2"
+
+# Release of these statements, named by its date as a calendar version 'YYYY.MM.DD' without leading zeros. Set by each release
+# pull-request to its version; the pipeline fails a release whose 'release' differs.
+# release: "2026.12.6"
+
+# When these statements were last checked against the projects themselves. A package index answers for itself
+# every time it is asked; this file is as old as whoever last looked.
+analysedAt: 2026-12-06T12:00:00+00:00
+
+# One issue and one pull-request per package: each entry is added by its own pull-request.
+packages:

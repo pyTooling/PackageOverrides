@@ -1,32 +1,32 @@
-# ==================================================================================================================== #
-#             _____           _ _                                                                                      #
-#  _ __  _   |_   _|__   ___ | (_)_ __   __ _                                                                          #
-# | '_ \| | | || |/ _ \ / _ \| | | '_ \ / _` |                                                                         #
-# | |_) | |_| || | (_) | (_) | | | | | | (_| |                                                                         #
-# | .__/ \__, ||_|\___/ \___/|_|_|_| |_|\__, |                                                                         #
-# |_|    |___/                          |___/                                                                          #
-# ==================================================================================================================== #
-# Authors:                                                                                                             #
-#   Patrick Lehmann                                                                                                    #
-#                                                                                                                      #
-# License:                                                                                                             #
-# ==================================================================================================================== #
-# Copyright 2026-2026 Patrick Lehmann - Boetzingen, Germany                                                            #
-#                                                                                                                      #
-# Licensed under the Apache License, Version 2.0 (the "License");                                                      #
-# you may not use this file except in compliance with the License.                                                     #
-# You may obtain a copy of the License at                                                                              #
-#                                                                                                                      #
-#   http://www.apache.org/licenses/LICENSE-2.0                                                                         #
-#                                                                                                                      #
-# Unless required by applicable law or agreed to in writing, software                                                  #
-# distributed under the License is distributed on an "AS IS" BASIS,                                                    #
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.                                             #
-# See the License for the specific language governing permissions and                                                  #
-# limitations under the License.                                                                                       #
-#                                                                                                                      #
-# SPDX-License-Identifier: Apache-2.0                                                                                  #
-# ==================================================================================================================== #
+# ======================================================================================================================================== #
+#             _____           _ _               ____            _                     ___                      _     _                     #
+#  _ __  _   |_   _|__   ___ | (_)_ __   __ _  |  _ \ __ _  ___| | ____ _  __ _  ___ / _ \__   _____ _ __ _ __(_) __| | ___  ___           #
+# | '_ \| | | || |/ _ \ / _ \| | | '_ \ / _` | | |_) / _` |/ __| |/ / _` |/ _` |/ _ \ | | \ \ / / _ \ '__| '__| |/ _` |/ _ \/ __|          #
+# | |_) | |_| || | (_) | (_) | | | | | | (_| |_|  __/ (_| | (__|   < (_| | (_| |  __/ |_| |\ V /  __/ |  | |  | | (_| |  __/\__ \          #
+# | .__/ \__, ||_|\___/ \___/|_|_|_| |_|\__, (_)_|   \__,_|\___|_|\_\__,_|\__, |\___|\___/  \_/ \___|_|  |_|  |_|\__,_|\___||___/          #
+# |_|    |___/                          |___/                             |___/                                                            #
+# ======================================================================================================================================== #
+# Authors:                                                                                                                                 #
+#   Patrick Lehmann                                                                                                                        #
+#                                                                                                                                          #
+# License:                                                                                                                                 #
+# ======================================================================================================================================== #
+# Copyright 2026-2026 Patrick Lehmann - Boetzingen, Germany                                                                                #
+#                                                                                                                                          #
+# Licensed under the Apache License, Version 2.0 (the "License");                                                                          #
+# you may not use this file except in compliance with the License.                                                                         #
+# You may obtain a copy of the License at                                                                                                  #
+#                                                                                                                                          #
+#   http://www.apache.org/licenses/LICENSE-2.0                                                                                             #
+#                                                                                                                                          #
+# Unless required by applicable law or agreed to in writing, software                                                                      #
+# distributed under the License is distributed on an "AS IS" BASIS,                                                                        #
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.                                                                 #
+# See the License for the specific language governing permissions and                                                                      #
+# limitations under the License.                                                                                                           #
+#                                                                                                                                          #
+# SPDX-License-Identifier: Apache-2.0                                                                                                      #
+# ======================================================================================================================================== #
 #
 """
 Verify the license statements of a package override file, release by release.
@@ -138,7 +138,7 @@ class ReleaseReport:
 		return self.TextHash, self.Declarations
 
 
-def NormalizeLicenseText(text: str) -> str:
+def normalizeLicenseText(text: str) -> str:
 	"""
 	Normalize a license text for comparison: copyright lines dropped, whitespace collapsed.
 
@@ -151,7 +151,7 @@ def NormalizeLicenseText(text: str) -> str:
 	return " ".join(" ".join(lines).split())
 
 
-def ResolvePublishedLicense(info: dict[str, Any]) -> Nullable[str]:
+def resolvePublishedLicense(info: dict[str, Any]) -> Nullable[str]:
 	"""
 	Resolve what a release's metadata publishes, in the order the dependency resolver uses without an override.
 
@@ -180,7 +180,7 @@ def ResolvePublishedLicense(info: dict[str, Any]) -> Nullable[str]:
 	return None
 
 
-def ReadArchive(content: bytes, fileName: str) -> dict[str, bytes]:
+def readArchive(content: bytes, fileName: str) -> dict[str, bytes]:
 	"""
 	Read an sdist or a wheel in memory.
 
@@ -203,7 +203,7 @@ def ReadArchive(content: bytes, fileName: str) -> dict[str, bytes]:
 	return members
 
 
-def LicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
+def findLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 	"""
 	Return the license files of an archive: at the top level of an sdist, or in a wheel's ``.dist-info``.
 
@@ -220,7 +220,7 @@ def LicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 	return files
 
 
-def TemplatePattern(element: Element) -> str:
+def templatePattern(element: Element) -> str:
 	"""
 	Translate an element of an SPDX license template into a regular expression.
 
@@ -236,14 +236,14 @@ def TemplatePattern(element: Element) -> str:
 	elif tag == "bullet":
 		pattern = r"(?:\S{1,6})?"
 	else:
-		pattern = re_escape(element.text or "") + "".join(TemplatePattern(child) for child in element)
+		pattern = re_escape(element.text or "") + "".join(templatePattern(child) for child in element)
 		if tag in ("optional", "copyrightText", "titleText"):
 			pattern = f"(?:{pattern})?"
 
 	return pattern + re_escape(element.tail or "")
 
 
-def MatchesTemplate(templateXML: bytes, licenseText: str) -> bool:
+def matchesTemplate(templateXML: bytes, licenseText: str) -> bool:
 	"""
 	Check whether a license text matches an SPDX matching template up to its end.
 
@@ -257,7 +257,7 @@ def MatchesTemplate(templateXML: bytes, licenseText: str) -> bool:
 	if text is None:
 		return False
 
-	body = "".join(TemplatePattern(child) for child in text)
+	body = "".join(templatePattern(child) for child in text)
 	pattern: Pattern[str] = re_compile(re_sub(r"(?:\\\s|\s)+", r"\\s*", body), IGNORECASE)
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
@@ -269,7 +269,7 @@ def MatchesTemplate(templateXML: bytes, licenseText: str) -> bool:
 	return normalized[match.end():].strip() == ""
 
 
-def SourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:
+def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:
 	"""
 	Return the license declarations found in an archive's source files.
 
@@ -332,7 +332,7 @@ class Verifier:
 			with path.open("wb") as file:
 				file.write(response.content)
 
-		return ReadArchive(path.read_bytes(), distribution["filename"])
+		return readArchive(path.read_bytes(), distribution["filename"])
 
 	def Template(self, identifier: str) -> bytes:
 		"""
@@ -388,26 +388,26 @@ class Verifier:
 		:returns:               What was read.
 		"""
 		document = self._JSON(f"https://pypi.org/pypi/{packageName}/{version}/json")
-		report = ReleaseReport(version, uploaded, ResolvePublishedLicense(document["info"]))
+		report = ReleaseReport(version, uploaded, resolvePublishedLicense(document["info"]))
 
 		sdists = [file for file in document["urls"] if file["packagetype"] == "sdist"]
 		wheels = [file for file in document["urls"] if file["filename"].endswith(".whl")]
 
 		for distribution in sdists[:1] + wheels[:1]:
-			if len(licenseFiles := LicenseFiles(self._Archive(packageName, distribution))) > 0:
+			if len(licenseFiles := findLicenseFiles(self._Archive(packageName, distribution))) > 0:
 				preferred = [name for name in licenseFiles if PurePosixPath(name).name == licenseFileName]
 				report.LicenseFile = (preferred or sorted(licenseFiles))[0]
 				report.LicenseText = licenseFiles[report.LicenseFile]
-				report.TextHash = sha256(NormalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
+				report.TextHash = sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
 				break
 
 		for distribution in wheels[:1] or sdists[:1]:
-			report.Declarations = SourceDeclarations(self._Archive(packageName, distribution))
+			report.Declarations = findSourceDeclarations(self._Archive(packageName, distribution))
 
 		return report
 
 
-def Verify(overrideFile: Path, windowStart: datetime, cache: Path) -> bool:
+def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -> bool:
 	"""
 	Verify every license statement of an override file and print a report per package.
 
@@ -432,13 +432,13 @@ def Verify(overrideFile: Path, windowStart: datetime, cache: Path) -> bool:
 			report.Statement = overrides.LicenseOf(name, SemanticVersion.Parse(str(version)))
 			reports.append(report)
 
-		verified &= PrintPackage(name, reports)
-		verified &= PrintTemplateMatches(verifier, reports)
+		verified &= printPackage(name, reports)
+		verified &= printTemplateMatches(verifier, reports)
 
 	return verified
 
 
-def PrintTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -> bool:
+def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -> bool:
 	"""
 	Match each statement naming one license against its SPDX template, with the newest release it covers.
 
@@ -455,7 +455,7 @@ def PrintTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -
 	for statement, report in newest.items():
 		if SINGLE_LICENSE.match(statement) is None:
 			print(f"   template {statement}: compound statement - read by a human")
-		elif MatchesTemplate(verifier.Template(statement), report.LicenseText):
+		elif matchesTemplate(verifier.Template(statement), report.LicenseText):
 			print(f"   template {statement}: matches {report.LicenseFile} of {report.Version}")
 		else:
 			print(f"   template {statement}: DOESN'T MATCH {report.LicenseFile} of {report.Version}")
@@ -464,7 +464,7 @@ def PrintTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -
 	return matched
 
 
-def UnstatedDeclarations(statement: str, declarations: Iterable[str]) -> list[str]:
+def findUnstatedDeclarations(statement: str, declarations: Iterable[str]) -> list[str]:
 	"""
 	Return the declarations found in the source files that a statement doesn't name.
 
@@ -483,7 +483,7 @@ def UnstatedDeclarations(statement: str, declarations: Iterable[str]) -> list[st
 	return sorted(unstated)
 
 
-def PrintPackage(name: str, reports: Iterable[ReleaseReport]) -> bool:
+def printPackage(name: str, reports: Iterable[ReleaseReport]) -> bool:
 	"""
 	Print one package's releases and check its statements.
 
@@ -510,7 +510,7 @@ def PrintPackage(name: str, reports: Iterable[ReleaseReport]) -> bool:
 		elif report.Fingerprint != references[report.Statement]:
 			verdict =  "DIFFERS"
 			verified = False
-		elif len(unstated := UnstatedDeclarations(report.Statement, report.Declarations)) > 0:
+		elif len(unstated := findUnstatedDeclarations(report.Statement, report.Declarations)) > 0:
 			verdict =  f"UNSTATED {', '.join(unstated)}"
 			verified = False
 		else:
@@ -525,7 +525,7 @@ def PrintPackage(name: str, reports: Iterable[ReleaseReport]) -> bool:
 	return verified
 
 
-def Main() -> None:
+def main() -> None:
 	"""Parse the command line and verify the override file."""
 	parser = ArgumentParser(description="Verify the license statements of a package override file against PyPI.")
 	parser.add_argument("overrideFile", type=Path, help="The package override file (YAML).")
@@ -539,8 +539,8 @@ def Main() -> None:
 	arguments = parser.parse_args()
 
 	windowStart = datetime.now(timezone.utc) - timedelta(days=365 * arguments.years)
-	sys_exit(0 if Verify(arguments.overrideFile, windowStart, arguments.cache) else 1)
+	sys_exit(0 if verifyOverrideFile(arguments.overrideFile, windowStart, arguments.cache) else 1)
 
 
 if __name__ == "__main__":
-	Main()
+	main()

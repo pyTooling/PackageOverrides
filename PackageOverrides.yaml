@@ -375,3 +375,52 @@ packages:
       MIT. packaging is dual licensed (its LICENSE).
   setuptools:
     licenseURL: https://GitHub.com/pypa/setuptools/blob/main/LICENSE
+
+  "docutils >=0.22, <=0.23.1":
+    license:       0BSD AND BSD-2-Clause AND BSD-3-Clause
+    justification: >-
+      Three License classifiers at once (BSD, GPL, Public Domain) and no 'license' field. COPYING: the majority of files
+      are public domain and need no identifier; 'smartquotes.py' is BSD-2-Clause, based on SmartyPants' BSD-3-Clause;
+      'math2html.py' and 'math.css' were GPL-3.0-or-later (eLyXer), relicensed by their author as BSD-2-Clause; the one
+      GPL file left, 'tools/editors/emacs/rst.el', isn't in the wheel. 'docutils/utils/_roman_numerals.py' declares 0BSD
+      in its header, which COPYING.rst doesn't list.
+  "docutils ==0.18.1":
+    license:       BSD-2-Clause AND BSD-3-Clause AND Python-2.0.1
+    justification: >-
+      The index publishes 'license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)' and four License classifiers at once (BSD,
+      GPL, Python Software Foundation, Public Domain). COPYING.txt: the majority of files are public domain and need no identifier;
+      'smartquotes.py' is BSD-2-Clause, based on SmartyPants' 'revised' BSD-3-Clause; 'latex2mathml.py', 'math2html.py', 'math.css' and
+      further files are BSD-2-Clause; 'docutils/utils/roman.py' (in the wheel) is under the 'Python 2.1.1 license'
+      (licenses/python-2-1-1.txt): the PSF, BeOpen, CNRI and CWI agreements for Python 2.1.1 - the terms of SPDX's Python-2.0.1, with other
+      headings and 'Python 2.1.1 software' for 'this software ("Python")'; 'tools/editors/emacs/rst.el' (GPL-3.0-or-later) isn't in the
+      wheel. One key per COPYING.txt text.
+  "docutils ==0.19":
+    license:       BSD-2-Clause AND BSD-3-Clause AND Python-2.0.1
+    justification: >-
+      The index publishes 'license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)' and four License classifiers at once (BSD,
+      GPL, Python Software Foundation, Public Domain). COPYING.txt: the majority of files are public domain and need no identifier;
+      'smartquotes.py' is BSD-2-Clause, based on SmartyPants' 'revised' BSD-3-Clause; 'latex2mathml.py', 'math2html.py', 'math.css' and
+      further files are BSD-2-Clause; 'docutils/utils/roman.py' (in the wheel) is under the 'Python 2.1.1 license'
+      (licenses/python-2-1-1.txt): the PSF, BeOpen, CNRI and CWI agreements for Python 2.1.1 - the terms of SPDX's Python-2.0.1, with other
+      headings and 'Python 2.1.1 software' for 'this software ("Python")'; 'tools/editors/emacs/rst.el' (GPL-3.0-or-later) isn't in the
+      wheel. One key per COPYING.txt text.
+  "docutils >=0.20, <=0.20.1":
+    license:       BSD-2-Clause AND BSD-3-Clause AND Python-2.0.1
+    justification: >-
+      The index publishes 'license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)' and four License classifiers at once (BSD,
+      GPL, Python Software Foundation, Public Domain). COPYING.txt: the majority of files are public domain and need no identifier;
+      'smartquotes.py' is BSD-2-Clause, based on SmartyPants' 'revised' BSD-3-Clause; 'latex2mathml.py', 'math2html.py', 'math.css' and
+      further files are BSD-2-Clause; 'docutils/utils/roman.py' (in the wheel) is under the 'Python 2.1.1 license'
+      (licenses/python-2-1-1.txt): the PSF, BeOpen, CNRI and CWI agreements for Python 2.1.1 - the terms of SPDX's Python-2.0.1, with other
+      headings and 'Python 2.1.1 software' for 'this software ("Python")'; 'tools/editors/emacs/rst.el' (GPL-3.0-or-later) isn't in the
+      wheel. One key per COPYING.txt text.
+  "docutils >=0.21, <=0.21.2":
+    license:       BSD-2-Clause AND BSD-3-Clause AND ZPL-2.1
+    justification: >-
+      Four License classifiers at once (BSD, GPL, Python Software Foundation, Public Domain) and no 'license' field. COPYING: the majority
+      of files are public domain and need no identifier; 'smartquotes.py' is BSD-2-Clause, based on SmartyPants' BSD-3-Clause;
+      'math2html.py' and 'math.css' were GPL-3.0-or-later (eLyXer), relicensed by their author as BSD-2-Clause; the one GPL file left,
+      'tools/editors/emacs/rst.el', isn't in the wheel. 'docutils/utils/roman.py' (in the wheel) is under the Zope Public License 2.1, as
+      COPYING.txt lists.
+  docutils:
+    licenseURL: https://docutils.sourceforge.io/COPYING.html

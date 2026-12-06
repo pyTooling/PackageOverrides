@@ -1,3 +1,73 @@
 # PackageOverrides
 
 Override package's URLs, licenses, etc. because the package's legal information on PyPI.org is misleading or wrong.
+
+[`PackageOverrides.yaml`](PackageOverrides.yaml) states, per package, what a package index can't answer for: a license
+the published metadata doesn't name unambiguously, the URL of the project's own LICENSE file, and a repository the
+metadata doesn't point at. pyTooling reads it to render dependency tables with correct licenses.
+
+> [!IMPORTANT]
+> These statements are information compiled with care from the packages' metadata, LICENSE files and source files.
+> They are no legal advice: check the licenses of what you distribute yourself.
+
+
+## Usage
+
+[pyTooling](https://github.com/pyTooling/pyTooling) (`pyTooling.Dependency.Python`) reads the file:
+
+* `LicenseOverrides.FromSharedFile()` fetches the file attached to this repository's
+  [latest release](https://github.com/pyTooling/PackageOverrides/releases/latest). If the fetch fails, it reads the
+  copy pyTooling ships - this repository is a Git submodule of pyTooling.
+* `LicenseOverrides.Combine()` combines it with a repository's own override file, which states only the packages
+  specific to that repository.
+
+The file's structure is described by pyTooling's JSON schema
+[PackageOverrides v0.1](https://pyTooling.GitHub.io/pyTooling/Schemas/PackageOverrides-v0.1.html).
+
+
+## What a statement covers
+
+| Field           | Says                                                           | Covers                        |
+| --------------- | -------------------------------------------------------------- | ----------------------------- |
+| `license`       | The SPDX license expression of the package.                    | Exactly the verified releases |
+| `justification` | Why it is stated by hand.                                      | The entry it belongs to       |
+| `licenseURL`    | The project's own LICENSE file.                                | Every release (bare name)     |
+| `repository`    | The project's repository, if the metadata doesn't point at it. | Every release (bare name)     |
+
+A `license` key states exactly the releases [`tools/VerifyPackageOverrides.py`](tools/VerifyPackageOverrides.py)
+verified:
+
+* the releases in use during the five years before `analysedAt` - uploaded in them, or the last one before,
+* each with the same LICENSE text (copyright lines aside) and the same license declarations in its source files as
+  the newest one,
+* the statement names every license declared in the source files, and
+* a statement naming one license matches that license's
+  [SPDX matching template](https://github.com/spdx/license-list-XML).
+
+A key is written `"<package> >=<oldest>, <=<newest>"`. A release that can't be verified - it ships no license file -
+splits the range into two keys. A newer release isn't covered until the file is verified again, so a build warns for
+it: nothing is stated for a release nobody checked.
+
+
+## Verifying
+
+```bash
+python -m pip install -r requirements.txt
+python tools/VerifyPackageOverrides.py PackageOverrides.yaml
+```
+
+Exit code 0: every statement is verified. The pipeline runs it on every push and every Sunday, when covered packages
+may have published new releases.
+
+
+## Contributing
+
+* One issue per package: what the package index publishes, and why that is wrong or ambiguous.
+* One pull-request per package, solving that issue: the entry with its `justification`, verified by the tool.
+
+
+## License
+
+This repository is licensed under the [Apache License 2.0](LICENSE.md).
+
+SPDX-License-Identifier: Apache-2.0

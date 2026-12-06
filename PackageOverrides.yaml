@@ -127,3 +127,6 @@ packages:
 
   sphinx-design:
     licenseURL: https://GitHub.com/executablebooks/sphinx-design/blob/main/LICENSE
+
+  sphinx-rtd-theme:
+    licenseURL: https://GitHub.com/readthedocs/sphinx_rtd_theme/blob/master/LICENSE

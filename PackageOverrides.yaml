@@ -121,3 +121,6 @@ packages:
 
   sphinx-autodoc-typehints:
     licenseURL: https://GitHub.com/agronholm/sphinx-autodoc-typehints/blob/main/LICENSE
+
+  sphinx-copybutton:
+    licenseURL: https://GitHub.com/executablebooks/sphinx-copybutton/blob/master/LICENSE

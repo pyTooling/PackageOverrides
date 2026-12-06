@@ -49,7 +49,8 @@ A statement naming one license is also matched against that license's SPDX match
 (``A AND B``) is read by a human. Archives are read in memory; nothing is extracted.
 
 Coverage: a release's license is the statement covering it, else what the index publishes. A vendored license the
-release's license doesn't name fails; a release neither the index nor a statement resolves - a build warns for it too -,
+release's license doesn't name fails - a critical warning only for a release without a license file of its own, which no
+statement can cover; a release neither the index nor a statement resolves - a build warns for it too -,
 a vendored license file no template identifies, a component in a wheel's vendor directory (``_vendor/packaging``)
 without a license file of its own, and a LICENSE file not matching the template of the single license the index
 resolves are reported as warnings, for a human to read.
@@ -101,7 +102,7 @@ EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
 
 DECLARATIONS = {
 	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*([^\s*#]+)"),
-	"0BSD":     re_compile(r"\b0BSD\b|Zero[- ]Clause BSD|BSD Zero[- ]Clause", IGNORECASE),
+	"0BSD":     re_compile(r"(?<!['\"])\b0BSD\b(?!['\"])|Zero[- ]Clause BSD|BSD Zero[- ]Clause", IGNORECASE),
 	"Apache":   re_compile(r"Apache License,? Version", IGNORECASE),
 	"GPL":      re_compile(r"GNU General Public License", IGNORECASE),
 	"LGPL":     re_compile(r"GNU (Lesser|Library) General Public License", IGNORECASE),
@@ -230,15 +231,18 @@ def readArchive(content: bytes, fileName: str) -> dict[str, bytes]:
 
 def findLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 	"""
-	Return the license files of an archive: at the top level of an sdist, or in a wheel's ``.dist-info``.
+	Return the license files of an archive: at the top level of an sdist, or in a wheel's own ``.dist-info``.
+
+	A ``.dist-info`` deeper in the archive belongs to vendored code (``setuptools/_vendor/autocommand-2.2.2.dist-info``)
+	or to a build environment packed by mistake (``.tox/``).
 
 	:param members: The archive's members.
 	:returns:       Text per member path.
 	"""
 	files = {}
 	for name, content in members.items():
-		path = PurePosixPath(name)
-		inDistInfo = any(part.endswith(".dist-info") for part in path.parts)
+		path =       PurePosixPath(name)
+		inDistInfo = path.parts[0].endswith(".dist-info")
 		if LICENSE_FILE.match(path.name) and (len(path.parts) == 2 or inDistInfo):
 			files[name] = content.decode("utf-8", "replace")
 
@@ -623,10 +627,10 @@ class Verifier:
 		for distribution in sdists[:1] + wheels[:1]:
 			members = self._Archive(packageName, distribution)
 			if len(licenseFiles := findLicenseFiles(members)) > 0:
-				preferred = [name for name in licenseFiles if PurePosixPath(name).name == licenseFileName]
-				report.LicenseFile = (preferred or sorted(licenseFiles))[0]
+				preferred =          [name for name in licenseFiles if PurePosixPath(name).name == licenseFileName]
+				report.LicenseFile = sorted(preferred or licenseFiles, key=lambda name: (name.count("/"), name))[0]
 				report.LicenseText = licenseFiles[report.LicenseFile]
-				report.TextHash = sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
+				report.TextHash =    sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
 				break
 
 		vendored: dict[str, str] = {}
@@ -694,8 +698,9 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 
 	A release's license is the statement covering it, else what the index publishes. Failures, reported as GitHub
 	Actions error annotations: a vendored license the release's license doesn't name. Warnings, as warning annotations:
-	a release resolved by neither, a vendored license file no template identifies, a vendored component without a
-	license file, a LICENSE file not matching the template of the single license the index resolves.
+	the same for a release without a license file of its own (``CriticalVendoredLicense``: no statement can cover it), a
+	release resolved by neither, a vendored license file no template identifies, a vendored component without a license
+	file, a LICENSE file not matching the template of the single license the index resolves.
 
 	:param verifier: Reads the templates.
 	:param name:     Name of the package.
@@ -728,6 +733,12 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 					)
 			elif identifier is None:
 				print(f"::warning title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel matches no SPDX template known.")
+			elif identifier not in named and report.LicenseText is None:
+				# Without a license file of its own, no statement can cover the release: a human reads it.
+				print(
+					f"::warning title=CriticalVendoredLicense::{name} {report.Version}: '{path}' in the wheel is {identifier}, not named "
+					f"by '{resolved}' - the release ships no license file of its own, so no statement covers it. Read by a human."
+				)
 			elif identifier not in named:
 				print(f"::error title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel is {identifier}, not named by '{resolved}'.")
 				covered = False

@@ -74,8 +74,19 @@ python -m pip install -r requirements.txt
 python tools/VerifyPackageOverrides.py PackageOverrides.yaml
 ```
 
-Exit code 0: every statement is verified. The pipeline runs it on every push and every Sunday, when covered packages
-may have published new releases.
+Besides the statements, the tool checks the **coverage** of every package the file names, release by release over the
+five years: a release's license is the statement covering it, else what the index publishes.
+
+| Finding                                                                           | Result  |
+| --------------------------------------------------------------------------------- | ------- |
+| A vendored license file (below the archive's top level) whose license isn't named | failure |
+| A release neither a statement covers nor the index resolves                       | warning |
+| A vendored license file no SPDX template identifies                               | warning |
+| A LICENSE file not matching the template of the single license the index resolves | warning |
+
+Exit code 0: every statement is verified and every vendored license named; warnings are for a human to read. The
+pipeline runs it on every push and every Sunday, when covered packages may have published new releases. Downloaded
+archives are cached between runs - a release's files never change on PyPI.
 
 
 ## Contributing

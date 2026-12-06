@@ -29,16 +29,18 @@
 # ======================================================================================================================================== #
 #
 """
-Verify the license statements of a package override file, release by release.
+Verify the license statements of a package override file, and its coverage, release by release.
 
-For every package with a ``license:`` statement, each final release in use during the window - uploaded in it, or the
-last one before it - is read from PyPI:
+For every package the file names, each final release in use during the window - uploaded in it, or the last one before
+it - is read from PyPI:
 
 * what the package index publishes, resolved in the order :class:`~pyTooling.Dependency.Python.LicenseOverrides`'
   consumer uses (``license_expression``, ``license``, a classifier meaning exactly one license),
 * the LICENSE file of the release's sdist (else its wheel), normalized: copyright lines dropped, whitespace collapsed,
 * the license declarations in the source files of the wheel (else the sdist), e.g. an ``SPDX-License-Identifier``
-  or a license named in a module header - a file under another license than the LICENSE file names.
+  or a license named in a module header - a file under another license than the LICENSE file names,
+* the license files below the archive's top level - a vendored component's license, like ``vendor/llhttp/LICENSE`` -
+  identified by the SPDX matching templates of the licenses pyTooling knows.
 
 A statement is verified, if every release its key covers has the same normalized LICENSE text and the same
 declarations as the newest release it covers, and the statement names every license declared in the source files.
@@ -46,7 +48,12 @@ A statement naming one license is also matched against that license's SPDX match
 (``spdx/license-list-XML``): the newest covered release's LICENSE text must match it to its end. A compound statement
 (``A AND B``) is read by a human. Archives are read in memory; nothing is extracted.
 
-Exit code 0: every statement is verified. Exit code 1: a statement covers a release that differs or can't be read.
+Coverage: a release's license is the statement covering it, else what the index publishes. A vendored license the
+release's license doesn't name fails; a release neither the index nor a statement resolves - a build warns for it too -,
+a vendored license file no template identifies, and a LICENSE file not matching the template of the single license the
+index resolves are reported as warnings, for a human to read.
+
+Exit code 0: every statement is verified, every vendored license named. Exit code 1: otherwise.
 
 Usage::
 
@@ -68,16 +75,25 @@ from xml.etree.ElementTree       import Element, fromstring as xml_fromstring
 from zipfile                     import ZipFile
 
 from packaging.version           import InvalidVersion, Version
-from requests                    import Session
+from requests                    import HTTPError, Session
 from ruamel.yaml                 import YAML
 
 from pyTooling.Dependency.Python import LicenseOverrides
-from pyTooling.Licensing         import LicenseExpression, LicenseExpressionError, LICENSES_BY_CLASSIFIER
+from pyTooling.Licensing         import LicenseExpression, LicenseExpressionError, LICENSES_BY_CLASSIFIER, SPDX_INDEX
 from pyTooling.Versioning        import SemanticVersion
 
 
 LICENSE_FILE = re_compile(r"^(LICEN[CS]E|COPYING)(\.\w+)?$", IGNORECASE)
 """Name of a license file at an archive's top level or in a wheel's ``.dist-info``."""
+
+VENDORED_LICENSE_FILE = re_compile(r"^(LICEN[CS]E|COPYING)([-._][\w.-]+)?$", IGNORECASE)
+"""Name of a license file below an archive's top level, such as ``LICENSE-MIT`` - a vendored component's license."""
+
+NOT_INSTALLED = frozenset(("tests", "test", "testing", "docs", "doc", "examples"))
+"""Directories of an sdist that aren't installed: a license file there belongs to a test fixture or the documentation."""
+
+EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
+"""A license identifier in an SPDX expression; the operators ``AND``, ``OR`` and ``WITH`` are dropped by the caller."""
 
 DECLARATIONS = {
 	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*([^\s*#]+)"),
@@ -127,6 +143,9 @@ class ReleaseReport:
 	Declarations: frozenset[str] = field(default_factory=frozenset)        #: License declarations in source files.
 	Statement:    Nullable[str] = None                                     #: License the override file states for it.
 	LicenseText:  Nullable[str] = None                                     #: Text of the LICENSE file read.
+	Vendored:     dict[str, Nullable[str]] = field(default_factory=dict)   #: Vendored license file -> SPDX license, if known.
+	InWheel:      frozenset[str] = field(default_factory=frozenset)        #: Vendored license files the wheel ships.
+	SharedLibs:   frozenset[str] = field(default_factory=frozenset)        #: Directories of shared libraries the wheel bundles.
 
 	@property
 	def Fingerprint(self) -> tuple[Nullable[str], frozenset[str]]:
@@ -220,6 +239,39 @@ def findLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
 	return files
 
 
+def findVendoredLicenseFiles(members: dict[str, bytes]) -> dict[str, str]:
+	"""
+	Return the license files below an archive's top level: a vendored component's license.
+
+	A wheel's own license files (``*.dist-info/LICENSE``, ``*.dist-info/licenses/LICENSE``) are its top level.
+
+	:param members: The archive's members.
+	:returns:       Text per member path.
+	"""
+	files = {}
+	for name, content in members.items():
+		path =  PurePosixPath(name)
+		depth = len(path.parts) - (1 if len(path.parts) > 2 and path.parts[1] == "licenses" else 0)
+		if VENDORED_LICENSE_FILE.match(path.name) and depth > 2 and NOT_INSTALLED.isdisjoint(part.lower() for part in path.parts):
+			files[name] = content.decode("utf-8", "replace")
+
+	return files
+
+
+def componentPath(name: str) -> str:
+	"""
+	Return a vendored license file's path relative to the package, the same for an sdist and a wheel.
+
+	``aiohttp-3.14.5/vendor/llhttp/LICENSE`` and ``aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE`` are
+	both ``vendor/llhttp/LICENSE``.
+
+	:param name: The archive member's path.
+	:returns:    The path below the archive's top level (and a wheel's ``licenses`` directory).
+	"""
+	parts = PurePosixPath(name).parts[1:]
+	return "/".join(parts[1:] if len(parts) > 1 and parts[0] == "licenses" else parts)
+
+
 def templatePattern(element: Element) -> str:
 	"""
 	Translate an element of an SPDX license template into a regular expression.
@@ -243,30 +295,50 @@ def templatePattern(element: Element) -> str:
 	return pattern + re_escape(element.tail or "")
 
 
-def matchesTemplate(templateXML: bytes, licenseText: str) -> bool:
+def compileTemplate(templateXML: bytes) -> Nullable[Pattern[str]]:
 	"""
-	Check whether a license text matches an SPDX matching template up to its end.
+	Compile an SPDX matching template into a regular expression.
+
+	:param templateXML: The template, as published in ``spdx/license-list-XML``.
+	:returns:           The regular expression, or ``None`` if the source has no license text.
+	"""
+	if (text := xml_fromstring(templateXML).find(f".//{SPDX_NAMESPACE}text")) is None:
+		return None
+
+	body = "".join(templatePattern(child) for child in text)
+	return re_compile(re_sub(r"(?:\\\s|\s)+", r"\\s*", body), IGNORECASE)
+
+
+def matchesTemplate(pattern: Nullable[Pattern[str]], licenseText: str) -> bool:
+	"""
+	Check whether a license text matches a compiled SPDX matching template up to its end.
 
 	Text before the match is allowed (a title, copyright lines); text after it is not, as it would add terms.
 
-	:param templateXML: The template, as published in ``spdx/license-list-XML``.
+	:param pattern:     The compiled template (:func:`compileTemplate`).
 	:param licenseText: The license text.
 	:returns:           ``True``, if the text matches.
 	"""
-	text = xml_fromstring(templateXML).find(f".//{SPDX_NAMESPACE}text")
-	if text is None:
+	if pattern is None:
 		return False
 
-	body = "".join(templatePattern(child) for child in text)
-	pattern: Pattern[str] = re_compile(re_sub(r"(?:\\\s|\s)+", r"\\s*", body), IGNORECASE)
 	# SPDX's guidelines: list bullets, separator lines and any whitespace are equivalent; '.+' in an alternative must
 	# not stop at a newline.
 	normalized = re_sub(r"(?m)^\s*(?:[=*#~_.+-]\s*)+$", "", licenseText)
+	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
+	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
+	# Markup isn't part of a license text (LICENSE.md): links become their text, emphasis and heading marks are dropped.
+	normalized = re_sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", normalized)
+	normalized = re_sub(r"(?m)^\s*#+\s+", "", normalized)
+	normalized = re_sub(r"(\*{1,2}|`)(?=\S)|(?<=\S)(\*{1,2}|`)", "", normalized)
 	normalized = " ".join(re_sub(r"(?m)^\s*[*-]\s+", "", normalized).split())
 	if (match := pattern.search(normalized)) is None:
 		return False
 
-	return normalized[match.end():].strip() == ""
+	# The appendix of the Apache License - how to apply it, no terms - is optional; a reformatted one (a Markdown heading
+	# without the template's period) remains after the match.
+	trailing = normalized[match.end():].strip()
+	return trailing == "" or trailing.lower().startswith("appendix: how to apply the apache license")
 
 
 def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:
@@ -292,8 +364,9 @@ def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:
 class Verifier:
 	"""Reads releases from PyPI, caching the downloaded archives."""
 
-	_session: Session  #: HTTP session for PyPI.
-	_cache:   Path     #: Directory of downloaded archives.
+	_session:  Session                                  #: HTTP session for PyPI.
+	_cache:    Path                                     #: Directory of downloaded archives.
+	_patterns: dict[str, Nullable[Pattern[str]]]        #: Compiled SPDX templates per license identifier.
 
 	def __init__(self, cache: Path) -> None:
 		"""
@@ -301,8 +374,9 @@ class Verifier:
 
 		:param cache: Directory of downloaded archives; created if missing.
 		"""
-		self._session = Session()
-		self._cache =   cache
+		self._session =  Session()
+		self._cache =    cache
+		self._patterns = {}
 		cache.mkdir(parents=True, exist_ok=True)
 
 	def _JSON(self, url: str) -> Any:
@@ -351,6 +425,34 @@ class Verifier:
 
 		return path.read_bytes()
 
+	def TemplatePattern(self, identifier: str) -> Nullable[Pattern[str]]:
+		"""
+		Return an SPDX license's compiled matching template, compiled once.
+
+		:param identifier: The SPDX license identifier.
+		:returns:          The compiled template, or ``None`` if SPDX publishes no template for it.
+		"""
+		if identifier not in self._patterns:
+			try:
+				self._patterns[identifier] = compileTemplate(self.Template(identifier))
+			except HTTPError:
+				self._patterns[identifier] = None
+
+		return self._patterns[identifier]
+
+	def IdentifyLicense(self, licenseText: str) -> Nullable[str]:
+		"""
+		Identify a license text by the SPDX matching templates of the licenses pyTooling knows.
+
+		:param licenseText: The license text.
+		:returns:           The SPDX identifier of the first template the text matches, or ``None``.
+		"""
+		for identifier in SPDX_INDEX:
+			if matchesTemplate(self.TemplatePattern(identifier), licenseText):
+				return identifier
+
+		return None
+
 	def Releases(self, packageName: str, windowStart: datetime) -> list[tuple[Version, datetime]]:
 		"""
 		Return the final releases in use during the window: uploaded in it, or the last one before it.
@@ -392,14 +494,36 @@ class Verifier:
 
 		sdists = [file for file in document["urls"] if file["packagetype"] == "sdist"]
 		wheels = [file for file in document["urls"] if file["filename"].endswith(".whl")]
+		# The wheel most installations get: a Linux x86-64 binary wheel, else a pure one, else any.
+		wheels.sort(key=lambda file: (
+			"manylinux" not in file["filename"] or "x86_64" not in file["filename"],
+			not file["filename"].endswith("none-any.whl")
+		))
 
 		for distribution in sdists[:1] + wheels[:1]:
-			if len(licenseFiles := findLicenseFiles(self._Archive(packageName, distribution))) > 0:
+			members = self._Archive(packageName, distribution)
+			if len(licenseFiles := findLicenseFiles(members)) > 0:
 				preferred = [name for name in licenseFiles if PurePosixPath(name).name == licenseFileName]
 				report.LicenseFile = (preferred or sorted(licenseFiles))[0]
 				report.LicenseText = licenseFiles[report.LicenseFile]
 				report.TextHash = sha256(normalizeLicenseText(licenseFiles[report.LicenseFile]).encode()).hexdigest()[:16]
 				break
+
+		vendored: dict[str, str] = {}
+		for distribution in sdists[:1]:
+			vendored.update((componentPath(path), text) for path, text in findVendoredLicenseFiles(self._Archive(packageName, distribution)).items())
+
+		inWheel: set[str] = set()
+		for distribution in wheels[:1]:
+			members = self._Archive(packageName, distribution)
+			for path, text in findVendoredLicenseFiles(members).items():
+				vendored[componentPath(path)] = text
+				inWheel.add(componentPath(path))
+
+			report.SharedLibs = frozenset(name.split("/")[0] for name in members if name.split("/")[0].endswith(".libs"))
+
+		report.Vendored = {path: self.IdentifyLicense(text) for path, text in vendored.items()}
+		report.InWheel =  frozenset(inWheel)
 
 		for distribution in wheels[:1] or sdists[:1]:
 			report.Declarations = findSourceDeclarations(self._Archive(packageName, distribution))
@@ -420,8 +544,8 @@ def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -
 	packages =  YAML(typ="safe").load(overrideFile).get("packages", None) or {}
 	verifier =  Verifier(cache)
 
-	# Packages with a 'license' statement, by the name the override file's own key parser reads.
-	names = dict.fromkeys(LicenseOverrides._SplitKey(key)[0] for key, entry in packages.items() if "license" in entry)
+	# Every package the file names, by the name the override file's own key parser reads.
+	names = dict.fromkeys(LicenseOverrides._SplitKey(key)[0] for key in packages)
 
 	verified = True
 	for name in names:
@@ -434,8 +558,71 @@ def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -
 
 		verified &= printPackage(name, reports)
 		verified &= printTemplateMatches(verifier, reports)
+		verified &= printCoverage(verifier, name, reports)
 
 	return verified
+
+
+def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport]) -> bool:
+	"""
+	Print a package's coverage: which license each release resolves to, and the findings a human has to read.
+
+	A release's license is the statement covering it, else what the index publishes. Failures, reported as GitHub
+	Actions error annotations: a vendored license the release's license doesn't name. Warnings, as warning annotations:
+	a release resolved by neither, a vendored license file no template identifies, a LICENSE file not matching the
+	template of the single license the index resolves.
+
+	:param verifier: Reads the templates.
+	:param name:     Name of the package.
+	:param reports:  Its releases, oldest first.
+	:returns:        ``True``, if every vendored license is named.
+	"""
+	reports =  list(reports)
+	byStatement = [report for report in reports if report.Statement is not None]
+	byIndex =     [report for report in reports if report.Statement is None and report.Published is not None]
+	gaps =        [report for report in reports if report.Statement is None and report.Published is None]
+	print(
+		f"   coverage: {len(reports)} releases - {len(byStatement)} by a statement, {len(byIndex)} by the index, "
+		f"{len(gaps)} unresolved"
+	)
+
+	if len(gaps) > 0:
+		versions = ", ".join(str(report.Version) for report in gaps)
+		print(f"::warning title=Unresolved::{name}: no statement covers and the index doesn't resolve {versions}.")
+
+	covered = True
+	for report in reports:
+		resolved = report.Statement if report.Statement is not None else report.Published
+		named =    {token for token in EXPRESSION_TOKEN.findall(resolved or "") if token not in ("AND", "OR", "WITH")}
+		for path, identifier in report.Vendored.items():
+			if path not in report.InWheel:
+				if identifier is None or identifier not in named:
+					print(
+						f"::warning title=VendoredSource::{name} {report.Version}: '{path}' ({identifier or 'no SPDX template'}) is in the "
+						f"sdist only - compiled in or not installed? Read by a human."
+					)
+			elif identifier is None:
+				print(f"::warning title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel matches no SPDX template known.")
+			elif identifier not in named:
+				print(f"::error title=VendoredLicense::{name} {report.Version}: '{path}' in the wheel is {identifier}, not named by '{resolved}'.")
+				covered = False
+
+		for directory in sorted(report.SharedLibs):
+			print(
+				f"::warning title=SharedLibraries::{name} {report.Version}: the wheel bundles shared libraries ('{directory}'), "
+				f"their licenses aren't checked."
+			)
+
+	unmatched = [
+		str(report.Version) for report in byIndex
+		if SINGLE_LICENSE.match(report.Published) is not None and report.LicenseText is not None
+		and not matchesTemplate(verifier.TemplatePattern(report.Published), report.LicenseText)
+	]
+	if len(unmatched) > 0:
+		versions = ", ".join(unmatched)
+		print(f"::warning title=IndexLicense::{name}: LICENSE doesn't match the template of the license the index resolves in {versions}.")
+
+	return covered
 
 
 def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -> bool:
@@ -455,7 +642,7 @@ def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -
 	for statement, report in newest.items():
 		if SINGLE_LICENSE.match(statement) is None:
 			print(f"   template {statement}: compound statement - read by a human")
-		elif matchesTemplate(verifier.Template(statement), report.LicenseText):
+		elif matchesTemplate(verifier.TemplatePattern(statement), report.LicenseText):
 			print(f"   template {statement}: matches {report.LicenseFile} of {report.Version}")
 		else:
 			print(f"   template {statement}: DOESN'T MATCH {report.LicenseFile} of {report.Version}")

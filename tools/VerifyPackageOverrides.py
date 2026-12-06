@@ -142,6 +142,7 @@ class ReleaseReport:
 	TextHash:     Nullable[str] = None                                     #: Hash of the normalized LICENSE text.
 	Declarations: frozenset[str] = field(default_factory=frozenset)        #: License declarations in source files.
 	Statement:    Nullable[str] = None                                     #: License the override file states for it.
+	StatementKey: Nullable[str] = None                                     #: Version expression of the key stating it.
 	LicenseText:  Nullable[str] = None                                     #: Text of the LICENSE file read.
 	Vendored:     dict[str, Nullable[str]] = field(default_factory=dict)   #: Vendored license file -> SPDX license, if known.
 	InWheel:      frozenset[str] = field(default_factory=frozenset)        #: Vendored license files the wheel ships.
@@ -331,6 +332,7 @@ def matchesTemplate(pattern: Nullable[Pattern[str]], licenseText: str) -> bool:
 	normalized = re_sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", normalized)
 	normalized = re_sub(r"(?m)^\s*#+\s+", "", normalized)
 	normalized = re_sub(r"(\*{1,2}|`)(?=\S)|(?<=\S)(\*{1,2}|`)", "", normalized)
+	normalized = re_sub(r"\\([\\`*_{}\[\]()#+\-.!\"'])", r"\1", normalized)
 	normalized = " ".join(re_sub(r"(?m)^\s*[*-]\s+", "", normalized).split())
 	if (match := pattern.search(normalized)) is None:
 		return False
@@ -367,6 +369,7 @@ class Verifier:
 	_session:  Session                                  #: HTTP session for PyPI.
 	_cache:    Path                                     #: Directory of downloaded archives.
 	_patterns: dict[str, Nullable[Pattern[str]]]        #: Compiled SPDX templates per license identifier.
+	_known:    dict[str, Nullable[str]]                 #: Identified license per hash of a license text.
 
 	def __init__(self, cache: Path) -> None:
 		"""
@@ -377,6 +380,7 @@ class Verifier:
 		self._session =  Session()
 		self._cache =    cache
 		self._patterns = {}
+		self._known =    {}
 		cache.mkdir(parents=True, exist_ok=True)
 
 	def _JSON(self, url: str) -> Any:
@@ -444,14 +448,20 @@ class Verifier:
 		"""
 		Identify a license text by the SPDX matching templates of the licenses pyTooling knows.
 
+		A vendored component's license text repeats in every release (setuptools vendors a dozen packages in 170
+		releases), so each text is identified once.
+
 		:param licenseText: The license text.
 		:returns:           The SPDX identifier of the first template the text matches, or ``None``.
 		"""
-		for identifier in SPDX_INDEX:
-			if matchesTemplate(self.TemplatePattern(identifier), licenseText):
-				return identifier
+		key = sha256(licenseText.encode("utf-8", "replace")).hexdigest()
+		if key not in self._known:
+			self._known[key] = next(
+				(identifier for identifier in SPDX_INDEX if matchesTemplate(self.TemplatePattern(identifier), licenseText)),
+				None
+			)
 
-		return None
+		return self._known[key]
 
 	def Releases(self, packageName: str, windowStart: datetime) -> list[tuple[Version, datetime]]:
 		"""
@@ -553,7 +563,11 @@ def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -
 		reports = []
 		for version, uploaded in verifier.Releases(name, windowStart):
 			report = verifier.Read(name, version, uploaded, licenseFileName)
-			report.Statement = overrides.LicenseOf(name, SemanticVersion.Parse(str(version)))
+			semanticVersion = SemanticVersion.Parse(str(version))
+			report.Statement = overrides.LicenseOf(name, semanticVersion)
+			# Two keys may state the same license for different ranges; each is verified on its own.
+			if (statement := overrides._Lookup(overrides._licenses, name, semanticVersion)) is not None:
+				report.StatementKey = str(statement[0])
 			reports.append(report)
 
 		verified &= printPackage(name, reports)
@@ -635,11 +649,12 @@ def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -
 	"""
 	newest: dict[str, ReleaseReport] = {}
 	for report in reports:
-		if report.Statement is not None and report.LicenseText is not None:
-			newest[report.Statement] = report
+		if report.StatementKey is not None and report.LicenseText is not None:
+			newest[report.StatementKey] = report
 
 	matched = True
-	for statement, report in newest.items():
+	for report in newest.values():
+		statement = report.Statement
 		if SINGLE_LICENSE.match(statement) is None:
 			print(f"   template {statement}: compound statement - read by a human")
 		elif matchesTemplate(verifier.TemplatePattern(statement), report.LicenseText):
@@ -683,8 +698,8 @@ def printPackage(name: str, reports: Iterable[ReleaseReport]) -> bool:
 	reports = list(reports)
 	references = {}
 	for report in reports:
-		if report.Statement is not None:
-			references[report.Statement] = report.Fingerprint
+		if report.StatementKey is not None:
+			references[report.StatementKey] = report.Fingerprint
 
 	print(f"== {name}")
 	verified = True
@@ -694,7 +709,7 @@ def printPackage(name: str, reports: Iterable[ReleaseReport]) -> bool:
 		elif report.TextHash is None:
 			verdict =  "NO LICENSE FILE"
 			verified = False
-		elif report.Fingerprint != references[report.Statement]:
+		elif report.Fingerprint != references[report.StatementKey]:
 			verdict =  "DIFFERS"
 			verified = False
 		elif len(unstated := findUnstatedDeclarations(report.Statement, report.Declarations)) > 0:

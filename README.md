@@ -28,17 +28,18 @@ metadata doesn't point at. pyTooling reads it to render dependency tables with c
   specific to that repository.
 
 The file's structure is described by pyTooling's JSON schema
-[PackageOverrides v0.1](https://pyTooling.GitHub.io/pyTooling/Schemas/PackageOverrides-v0.1.html).
+[PackageOverrides v0.2](https://pyTooling.GitHub.io/pyTooling/Schemas/PackageOverrides-v0.2.html).
 
 
 ## What a statement covers
 
-| Field           | Says                                                           | Covers                        |
-| --------------- | -------------------------------------------------------------- | ----------------------------- |
-| `license`       | The SPDX license expression of the package.                    | Exactly the verified releases |
-| `justification` | Why it is stated by hand.                                      | The entry it belongs to       |
-| `licenseURL`    | The project's own LICENSE file.                                | Every release (bare name)     |
-| `repository`    | The project's repository, if the metadata doesn't point at it. | Every release (bare name)     |
+| Field           | Says                                                                                   | Covers                        |
+| --------------- | -------------------------------------------------------------------------------------- | ----------------------------- |
+| `license`       | The SPDX license expression of the package.                                            | Exactly the verified releases |
+| `justification` | Why it is stated by hand.                                                              | The entry it belongs to       |
+| `finding`       | A caveat a reader of the license should see, e.g. a text deviating from what it names. | The entry it belongs to       |
+| `licenseURL`    | The project's own LICENSE file.                                                        | Every release (bare name)     |
+| `repository`    | The project's repository, if the metadata doesn't point at it.                         | Every release (bare name)     |
 
 A `license` key states exactly the releases [`tools/VerifyPackageOverrides.py`](tools/VerifyPackageOverrides.py)
 verified:
@@ -94,7 +95,8 @@ archives are cached between runs - a release's files never change on PyPI.
 ## Contributing
 
 * One issue per package: what the package index publishes, and why that is wrong or ambiguous.
-* One pull-request per package, solving that issue: the entry with its `justification`, verified by the tool.
+* One pull-request per package, solving that issue: the entry with its `justification` (and a `finding`, if a reader
+  should see a caveat), verified by the tool.
 
 
 ## License

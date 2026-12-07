@@ -31,7 +31,7 @@ format: "0.2"
 
 # Release of these statements, named by its date as a calendar version 'YYYY.MM.DD', as the release pull-request's title and the tag
 # write it. Set for each release; the pipeline fails a release whose 'release' differs.
-release: "2026.12.06"
+release: "2026.12.07"
 
 # When these statements were last checked against the projects themselves. A package index answers for itself
 # every time it is asked; this file is as old as whoever last looked.

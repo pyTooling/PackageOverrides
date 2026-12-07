@@ -1,0 +1,116 @@
+name: Pipeline
+run-name: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+# Every Sunday at 22:00 - covered packages publish new releases, which then need a verification
+    - cron: '0 22 * * 0'
+
+jobs:
+  Prepare:
+    uses: pyTooling/Actions/.github/workflows/PrepareJob.yml@r9
+
+  Verify:
+    name: Verify the package overrides
+    runs-on: ubuntu-26.04
+    needs:
+      - Prepare
+    steps:
+      - name: ⏬ Checkout repository
+        uses: actions/checkout@v7
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+
+      - name: 🔧 Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: ☑️ Check the file against pyTooling's schema
+        shell: python
+        run: |
+          from datetime                    import date
+          from json                        import loads
+          from pathlib                     import Path
+          from sys                         import exit as sys_exit
+
+          from jsonschema                  import Draft202012Validator, FormatChecker
+          from ruamel.yaml                 import YAML
+
+          from pyTooling                   import Resources
+          from pyTooling.Common            import readResourceFile
+          from pyTooling.Dependency.Python import LicenseOverrides
+
+          schemaFile = LicenseOverrides.SCHEMA_FILES[LicenseOverrides.SCHEMA_VERSION_LATEST]
+          validator =  Draft202012Validator(loads(readResourceFile(Resources, schemaFile)), format_checker=FormatChecker())
+          document =   YAML(typ="safe").load(Path("PackageOverrides.yaml"))
+
+          # YAML reads an unquoted timestamp as a 'datetime' (a 'date' without time); the schema describes the text.
+          analysedAt = document.get("analysedAt", None)
+          document["analysedAt"] = analysedAt.isoformat() if isinstance(analysedAt, date) else analysedAt
+
+          violations = [f"{'/'.join(str(part) for part in error.path) or '(document)'}: {error.message}" for error in validator.iter_errors(document)]
+          for violation in violations: print(f"::error title=SchemaViolation::{violation}")
+          print(f"'PackageOverrides.yaml' against schema '{schemaFile}': {len(violations)} violation(s).")
+          sys_exit(1 if len(violations) > 0 else 0)
+
+      - name: 🏷️ Check the release against the release pull-request
+        if: needs.Prepare.outputs.is_release_commit == 'true' || needs.Prepare.outputs.is_release_tag == 'true'
+        run: python tools/CheckReleaseVersion.py PackageOverrides.yaml "${{ needs.Prepare.outputs.version }}"
+
+      - name: 📥 Restore the archives downloaded before
+        uses: actions/cache@v6
+        with:
+          path: .cache/VerifyPackageOverrides
+          key: VerifyPackageOverrides-${{ hashFiles('PackageOverrides.yaml') }}
+          restore-keys: VerifyPackageOverrides-
+
+      - name: ✅ Verify every statement and the coverage against PyPI
+        run: python tools/VerifyPackageOverrides.py --cache .cache/VerifyPackageOverrides PackageOverrides.yaml
+
+      - name: 📤 Upload 'PackageOverrides' artifact
+        uses: pyTooling/upload-artifact@v7
+        with:
+          name: PackageOverrides
+          path: PackageOverrides.yaml
+          if-no-files-found: error
+          retention-days: 1
+
+  TriggerTaggedRelease:
+    uses: pyTooling/Actions/.github/workflows/TagReleaseCommit.yml@r9
+    needs:
+      - Prepare
+      - Verify
+    if: >-
+      !failure() && !cancelled()
+       && needs.Prepare.outputs.is_release_commit == 'true'
+       && github.event_name != 'schedule'
+    permissions:
+      contents: write  # required for create tag
+      actions:  write  # required for trigger workflow
+    with:
+      version:  ${{ needs.Prepare.outputs.version }}
+      auto_tag: ${{ needs.Prepare.outputs.is_release_commit }}
+    secrets: inherit
+
+  ReleasePage:
+    uses: pyTooling/Actions/.github/workflows/PublishReleaseNotes.yml@r9
+    needs:
+      - Prepare
+      - Verify
+    if: >-
+      !failure() && !cancelled()
+       && needs.Prepare.outputs.is_release_tag == 'true'
+    permissions:
+      contents: write
+      actions:  write
+    with:
+      tag:        ${{ needs.Prepare.outputs.version }}
+      prerelease: ${{ needs.Prepare.outputs.is_prerelease == 'true' }}
+      latest:     ${{ needs.Prepare.outputs.is_prerelease != 'true' }}
+      assets: |
+        PackageOverrides:PackageOverrides.yaml:Package overrides (YAML)
+    secrets: inherit

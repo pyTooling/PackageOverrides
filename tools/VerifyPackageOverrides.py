@@ -443,6 +443,9 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 		normalized
 	)
 	normalized = re_sub(r"(?m)^\s*ACCEPT\s*$", "", normalized)
+	# colorama's LICENSE.txt words BSD-3-Clause's third clause "nor those of its contributors", which SPDX's template
+	# doesn't list among its wordings; the terms read the same (#83 Q1 a).
+	normalized = re_sub(r"\bnor\s+those\s+of\s+its\s+contributors\b", "nor the names of its contributors", normalized, flags=IGNORECASE)
 	# The Apache License's appendix (how to apply it, no terms) is widely copied with '{}' where SPDX's template has '[]'.
 	normalized = normalized.replace('enclosed by brackets "{}"', 'enclosed by brackets "[]"')
 	# Markup isn't part of a license text (LICENSE.md): links become their text, emphasis and heading marks are dropped.

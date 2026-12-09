@@ -527,58 +527,162 @@ packages:
   mypy:
     licenseURL: https://GitHub.com/python/mypy/blob/master/LICENSE
 
-  "pillow >=8.4.0, <=9.4.0":
-    license:       MIT-CMU AND MIT
+  "pillow >=8.4.0, <=9.2.0":
+    license:       >-
+      MIT-CMU AND MIT AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG AND BSD-3-Clause AND libpng-2.0 AND
+      libtiff AND MIT-open-group AND X11 AND Zlib
     justification: >-
-      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's
-      license, which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and
-      its associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT
-      per its COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license. One key per LICENSE text up to 11.0.0.
+      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
+      which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and its
+      associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per
+      its COPYING) into 'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs'
+      (macOS), linked statically on Windows; the LICENSE of the Linux and macOS wheels appends their licenses: FreeType (FTL OR
+      GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (IJG), libwebp (BSD-3-Clause), OpenJPEG (BSD-2-Clause; its section also
+      holds libpng's libpng-2.0), libtiff (libtiff), libXau and libXdmcp (MIT-open-group), libxcb (X11), Little CMS and raqm (MIT), zlib
+      (Zlib) and XZ Utils (see the finding). One key per LICENSE text, and where the appended licenses change.
     finding:       >-
-      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
-      LICENSE appends their licenses. They are separate libraries and not named here.
+      XZ Utils' section says "liblzma is in the public domain", for which SPDX has no identifier; it isn't named. Two texts match no SPDX
+      template: libxcb's is X11's with "the names of the authors or their institutions" for "the name of", libjpeg's is IJG's without its
+      closing CompuServe GIF notice. The Windows wheels' LICENSE is PIL's alone, though they link the libraries statically, and they ship
+      the Microsoft Visual C++ runtime DLLs ('PIL/vcruntime140.dll', 'PIL/msvcp140.dll', ...), whose license no file in the wheel states.
+      From 9.1.0 the musllinux wheels bundle libbsd, whose license no file in the wheel states either.
+  "pillow >=9.3.0, <=9.4.0":
+    license:       >-
+      MIT-CMU AND MIT AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG AND BSD-3-Clause AND
+      libpng-2.0 AND libtiff AND MIT-open-group AND X11 AND Zlib
+    justification: >-
+      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
+      which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and its
+      associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per
+      its COPYING) into 'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs'
+      (macOS), linked statically on Windows - and every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its
+      own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (IJG; Windows:
+      libjpeg-turbo, IJG and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT),
+      OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (X11), zlib (Zlib) and XZ Utils (see the finding). From 9.3.0
+      Brotli, bzip2 and libpng have sections of their own, and the Windows LICENSE has them too.
+    finding:       >-
+      XZ Utils' section says "liblzma is in the public domain", for which SPDX has no identifier; it isn't named. Two texts match no SPDX
+      template: libxcb's is X11's with "the names of the authors or their institutions" for "the name of", libjpeg's is IJG's without its
+      closing CompuServe GIF notice. The musllinux wheels bundle libbsd, whose license no file in the wheel states.
   "pillow >=9.5.0, <=10.4.0":
-    license:       MIT-CMU AND MIT
+    license:       >-
+      MIT-CMU AND MIT AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG AND BSD-3-Clause AND
+      libpng-2.0 AND libtiff AND MIT-open-group AND X11 AND Zlib
     justification: >-
-      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's
-      license, which Pillow calls "the open source HPND License"; from 9.5.0 its text matches SPDX's MIT-CMU and HPND templates, stated as
-      MIT-CMU, the name Pillow gives it from 11.1.0. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
-      COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license.
+      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
+      which Pillow calls "the open source HPND License"; from 9.5.0 its text matches SPDX's MIT-CMU and HPND templates, stated as MIT-CMU,
+      the name Pillow gives it from 11.1.0. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into
+      'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked
+      statically on Windows - and every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT),
+      bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (IJG; Windows: libjpeg-turbo, IJG and
+      BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause),
+      libXau and libXdmcp (MIT-open-group), libxcb (X11), zlib (Zlib) and XZ Utils (see the finding). From 10.2.0 the Linux directory is
+      named 'pillow.libs'.
     finding:       >-
-      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
-      LICENSE appends their licenses. They are separate libraries and not named here.
+      XZ Utils' section says "liblzma is in the public domain", for which SPDX has no identifier; it isn't named. Two texts match no SPDX
+      template: libxcb's is X11's with "the names of the authors or their institutions" for "the name of", libjpeg's is IJG's without its
+      closing CompuServe GIF notice. The LICENSE of the win_arm64 wheels of 9.5.0 and 10.0.0 is PIL's alone, though they link the libraries
+      statically. The musllinux wheels bundle libbsd, from 10.4.0 libmd, whose licenses no file in the wheel states.
   "pillow ==11.0.0":
-    license:       MIT-CMU AND MIT AND 0BSD
+    license:       >-
+      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG AND
+      BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND X11 AND Zlib
     justification: >-
       The index publishes 'license: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, still called "the open source HPND
-      License", matching SPDX's MIT-CMU template. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
-      COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license. From 11.0.0 the extension modules include the vendored
-      'src/thirdparty/pythoncapi_compat.h', "distributed under the Zero Clause BSD (0BSD) license"; 0BSD has no conditions, so naming it
-      with AND adds no obligation.
+      License", matching SPDX's MIT-CMU template. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING)
+      into 'PIL/_imagingft'. From 11.0.0 the extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h', "distributed under
+      the Zero Clause BSD (0BSD) license". The binary wheels bundle native libraries - shared ones in 'pillow.libs' (Linux) and
+      'PIL/.dylibs' (macOS), linked statically on Windows - and every wheel's LICENSE appends their licenses (one file for all platforms,
+      Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (IJG;
+      Windows: libjpeg-turbo, IJG and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm
+      (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (X11), zlib (Zlib) and XZ Utils (0BSD, see the finding).
     finding:       >-
-      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
-      LICENSE appends their licenses. They are separate libraries and not named here.
-  "pillow >=11.1.0, <=12.0.0":
-    license:       MIT-CMU AND MIT AND 0BSD
+      XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
+      later) is under 0BSD, as the Windows LICENSE says. Two texts match no SPDX template: libxcb's is X11's with "the names of the authors
+      or their institutions" for "the name of", libjpeg's is IJG's without its closing CompuServe GIF notice. The musllinux wheels bundle
+      libbsd and libmd, whose licenses no file in the wheel states.
+  "pillow >=11.1.0, <=11.3.0":
+    license:       >-
+      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG AND
+      BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND X11 AND Zlib
     justification: >-
-      The index publishes MIT-CMU ('license', from 12.0.0 'license_expression'), Pillow's own code alone; LICENSE is PIL's license, from
+      The index publishes MIT-CMU ('license', from 11.2.1 'license_expression'), Pillow's own code alone; LICENSE is PIL's license, from
       11.1.0 called "the open source MIT-CMU License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
-      COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license. The extension modules include the vendored
-      'src/thirdparty/pythoncapi_compat.h', "distributed under the Zero Clause BSD (0BSD) license"; 0BSD has no conditions, so naming it
-      with AND adds no obligation.
+      COPYING) into 'PIL/_imagingft'. The extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). The binary
+      wheels bundle native libraries - shared ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows - and
+      every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6),
+      FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (IJG; Windows: libjpeg-turbo, IJG and BSD-3-Clause), libpng
+      (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp
+      (MIT-open-group), libxcb (X11), zlib (Zlib) and XZ Utils (0BSD, see the finding). From 11.3.0 AOM, dav1d and libavif (BSD-2-Clause)
+      and libyuv (BSD-3-Clause), for AVIF images, and wheels for iOS, which link the libraries statically and carry the Linux LICENSE.
     finding:       >-
-      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
-      LICENSE appends their licenses. They are separate libraries and not named here.
-  "pillow >=12.1.0, <=13.0.0":
-    license:       MIT-CMU AND MIT AND 0BSD AND Apache-2.0
+      XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
+      later) is under 0BSD, as the Windows LICENSE says. Two texts match no SPDX template: libxcb's is X11's with "the names of the authors
+      or their institutions" for "the name of", libjpeg's is IJG's without its closing CompuServe GIF notice. The musllinux wheels bundle
+      libbsd and libmd, whose licenses no file in the wheel states.
+  "pillow ==12.0.0":
+    license:       >-
+      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG AND
+      BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND MIT-open-group AND X11 AND Zlib
     justification: >-
       The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
-      License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'; the
-      wheel's LICENSE appends raqm's license. The extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD, no
-      conditions). From 12.1.0 'PIL/IcoImagePlugin.py' declares the Apache License 2.0 for the code it refactors from Bryan Davis'
-      Win32IconImagePlugin.
+      License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
+      extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). The binary wheels bundle native libraries - shared
+      ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE appends
+      their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later),
+      HarfBuzz (MIT-Modern-Variant), libjpeg (IJG; Windows: libjpeg-turbo, IJG and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff),
+      libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (X11), zlib
+      (Zlib) and XZ Utils (0BSD, see the finding). AOM, dav1d and libavif (BSD-2-Clause) and libyuv (BSD-3-Clause) for AVIF images; from
+      12.0.0 Zstandard (BSD-3-Clause), and the Windows LICENSE adds the license of libtiff's LZW code (BSD-4.3TAHOE).
     finding:       >-
-      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
-      LICENSE appends their licenses. They are separate libraries and not named here.
+      XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
+      later) is under 0BSD, as the Windows LICENSE says. Two texts match no SPDX template: libxcb's is X11's with "the names of the authors
+      or their institutions" for "the name of", libjpeg's is IJG's without its closing CompuServe GIF notice. Zstandard's text is
+      BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its contributors". The musllinux wheels bundle libbsd and
+      libmd, whose licenses no file in the wheel states.
+  "pillow >=12.1.0, <=12.2.0":
+    license:       >-
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
+      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND MIT-open-group AND X11 AND Zlib
+    justification: >-
+      The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
+      License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
+      extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). From 12.1.0 'PIL/IcoImagePlugin.py' declares the
+      Apache License 2.0 for the code it refactors from Bryan Davis' Win32IconImagePlugin. The binary wheels bundle native libraries -
+      shared ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE
+      appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR
+      GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (IJG; Windows: libjpeg-turbo, IJG and BSD-3-Clause), libpng (libpng-2.0),
+      libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group),
+      libxcb (X11), zlib (Zlib) and XZ Utils (0BSD, see the finding). AOM, dav1d and libavif (BSD-2-Clause), libyuv and Zstandard
+      (BSD-3-Clause), and the Windows LICENSE adds the license of libtiff's LZW code (BSD-4.3TAHOE).
+    finding:       >-
+      XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
+      later) is under 0BSD, as the Windows LICENSE says. Two texts match no SPDX template: libxcb's is X11's with "the names of the authors
+      or their institutions" for "the name of", libjpeg's is IJG's without its closing CompuServe GIF notice. Zstandard's text is
+      BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its contributors". The musllinux wheels bundle libbsd and
+      libmd, whose licenses no file in the wheel states.
+  "pillow >=12.3.0, <=13.0.0":
+    license:       >-
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
+      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND TCL AND MIT-open-group AND X11 AND Zlib
+    justification: >-
+      The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
+      License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
+      extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). 'PIL/IcoImagePlugin.py' declares the Apache
+      License 2.0 for the code it refactors from Bryan Davis' Win32IconImagePlugin. The binary wheels bundle native libraries - shared ones
+      in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE appends their
+      licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later),
+      HarfBuzz (MIT-Modern-Variant), libjpeg (IJG; Windows: libjpeg-turbo, IJG and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff),
+      libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (X11), zlib
+      (Zlib) and XZ Utils (0BSD, see the finding). AOM, dav1d and libavif (BSD-2-Clause), libyuv and Zstandard (BSD-3-Clause), and the
+      Windows LICENSE adds the license of libtiff's LZW code (BSD-4.3TAHOE). From 12.3.0 also Tcl/Tk (TCL), whose text lacks its last
+      period.
+    finding:       >-
+      XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
+      later) is under 0BSD, as the Windows LICENSE says. Two texts match no SPDX template: libxcb's is X11's with "the names of the authors
+      or their institutions" for "the name of", libjpeg's is IJG's without its closing CompuServe GIF notice. Zstandard's text is
+      BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its contributors". The musllinux wheels bundle libbsd and
+      libmd, whose licenses no file in the wheel states. The PyPy wheels for Windows ship the Microsoft Visual C++ runtime
+      ('pillow.libs/vcruntime140-*.dll'), whose license no file in the wheel states.
   pillow:
     licenseURL: https://GitHub.com/python-pillow/Pillow/blob/main/LICENSE

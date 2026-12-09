@@ -1066,3 +1066,69 @@ packages:
       disclaimer read the same. SPDX lists no Loki license.
   kiwisolver:
     licenseURL: https://GitHub.com/nucleic/kiwi/blob/main/LICENSE
+  "lxml >=4.6.4, <=4.6.5":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.0-or-later
+    justification: >-
+      The index publishes 'license: BSD' and the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once.
+      LICENSE.txt is BSD-3-Clause; LICENSES.txt names the exceptions shipped in the wheel: code derived from ElementTree ('_elementpath',
+      doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the
+      others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv 1.16
+      (LGPL-2.0-or-later) statically into its extension modules (see the finding). Two keys up to 4.8.0: 4.7.1 ships libiconv's headers
+      ('lxml/includes/extlibs').
+    finding:       >-
+      The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
+      named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+  "lxml >=4.7.1, <=4.8.0":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.0-or-later
+    justification: >-
+      The index publishes 'license: BSD' and the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once.
+      LICENSE.txt is BSD-3-Clause; LICENSES.txt names the exceptions shipped in the wheel: code derived from ElementTree ('_elementpath',
+      doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the
+      others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv 1.16
+      (LGPL-2.0-or-later) statically into its extension modules and ships libiconv's headers ('lxml/includes/extlibs'). 4.9.0 links
+      libiconv 1.17, which is licensed under the LGPL 2.1.
+    finding:       >-
+      The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
+      named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+  "lxml >=4.9.0, <=5.4.0":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later
+    justification: >-
+      The index publishes 'license: BSD' (4.9.0, 4.9.1), which with the classifier 'BSD License' resolves to nothing, then 'license:
+      BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived from ElementTree
+      ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1':
+      iso_abstract_expand.xsl MIT, the others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and
+      GNU libiconv 1.17 or 1.18 (LGPL-2.1-or-later) statically into its extension modules and ships libiconv's headers
+      ('lxml/includes/extlibs').
+    finding:       >-
+      The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
+      named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+  "lxml >=6.0.0, <=6.1.3":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND PSF-2.0
+    justification: >-
+      The index publishes 'license: BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived
+      from ElementTree ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1':
+      iso_abstract_expand.xsl MIT, the others the zlib license). 6.0.0 adds 'lxml/html/_difflib', "Copied from CPython 3.14b2+"
+      (PSF-2.0). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv 1.18 (LGPL-2.1-or-later)
+      statically into its extension modules and ships libiconv's headers ('lxml/includes/extlibs'). LICENSE.txt gained the title
+      'BSD 3-Clause License' in 6.0.0.
+    finding:       >-
+      The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
+      named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+  "lxml >=6.2.0, <=6.2.1":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND PSF-2.0
+    justification: >-
+      The index publishes 'license: BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived
+      from ElementTree ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU), code of CPython's 'xml.etree' and 'difflib'
+      ('lxml/html/_difflib', PSF-2.0) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the others
+      the zlib license). From 6.2.0 it also names the libraries the binary wheels link statically: zlib (Zlib), iconv ('LGPL 2.1', GNU
+      libiconv 1.18: LGPL-2.1-or-later), libxml2, libxslt and libexslt (MIT).
+    finding:       >-
+      The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
+      named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+  lxml:
+    licenseURL: https://GitHub.com/lxml/lxml/blob/master/LICENSE.txt

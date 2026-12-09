@@ -42,8 +42,9 @@ it - is read from PyPI:
 * the license files below the archive's top level - a vendored component's license, like ``vendor/llhttp/LICENSE`` -
   identified by the SPDX matching templates of the licenses pyTooling knows.
 
-A statement is verified, if every release its key covers has the same normalized LICENSE text and the same
-declarations as the newest release it covers, and the statement names every license declared in the source files.
+A statement is verified, if pyTooling parses it - an identifier pyTooling doesn't know makes every consumer reject the
+statement -, every release its key covers has the same normalized LICENSE text and the same declarations as the newest
+release it covers, and the statement names every license declared in the source files.
 A statement naming one license is also matched against that license's SPDX matching template
 (``spdx/license-list-XML``): the newest covered release's LICENSE text must match it to its end. A compound statement
 (``A AND B``) is read by a human. Archives are read in memory; nothing is extracted.
@@ -676,6 +677,14 @@ def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -
 	names = dict.fromkeys(LicenseOverrides._SplitKey(key)[0] for key in packages)
 
 	verified = True
+	for key, entry in packages.items():
+		if (statement := (entry or {}).get("license", None)) is not None:
+			try:
+				LicenseExpression.Parse(statement)
+			except (LicenseExpressionError, ValueError) as ex:
+				print(f"::error title=UnparsableStatement::{key}: {ex}")
+				verified = False
+
 	for name in names:
 		licenseFileName = PurePosixPath(overrides.LicenseURLOf(name) or "").name
 		reports = []

@@ -47,7 +47,9 @@ verified:
 * the releases in use during the five years before `analysedAt` - uploaded in them, or the last one before,
 * each with the same LICENSE text (copyright lines aside) and the same license declarations in its source files as
   the newest one,
-* the statement names every license declared in the source files, and
+* the statement names every license declared in the source files,
+* pyTooling parses the statement - every identifier is one `pyTooling.Licensing` knows, else every consumer rejects
+  it, and
 * a statement naming one license matches that license's
   [SPDX matching template](https://github.com/spdx/license-list-XML).
 

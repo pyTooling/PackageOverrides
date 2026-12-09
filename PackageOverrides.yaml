@@ -1072,63 +1072,91 @@ packages:
       The index publishes 'license: BSD' and the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once.
       LICENSE.txt is BSD-3-Clause; LICENSES.txt names the exceptions shipped in the wheel: code derived from ElementTree ('_elementpath',
       doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the
-      others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv 1.16
-      (LGPL-2.0-or-later) statically into its extension modules (see the finding). Two keys up to 4.8.0: 4.7.1 ships libiconv's headers
-      ('lxml/includes/extlibs').
+      others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv statically into its
+      extension modules (see the finding); none bundles a shared library. The Linux and macOS wheels link libiconv 1.16, the Windows wheels
+      1.14, both LGPL-2.0-or-later. Two keys up to 4.8.0: 4.7.1 ships libiconv's headers ('lxml/includes/extlibs').
     finding:       >-
       The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
       named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
-      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors". The Windows wheels'
+      libiconv version is read from the asset name of the libxml2-win-binaries release current when they were uploaded (lxml's build takes
+      the latest); no file in the wheel states it.
   "lxml >=4.7.1, <=4.8.0":
     license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.0-or-later
     justification: >-
       The index publishes 'license: BSD' and the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once.
       LICENSE.txt is BSD-3-Clause; LICENSES.txt names the exceptions shipped in the wheel: code derived from ElementTree ('_elementpath',
       doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the
-      others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv 1.16
-      (LGPL-2.0-or-later) statically into its extension modules and ships libiconv's headers ('lxml/includes/extlibs'). 4.9.0 links
+      others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv statically into its
+      extension modules (see the finding); none bundles a shared library. The Linux and macOS wheels link libiconv 1.16, the Windows wheels
+      1.14, both LGPL-2.0-or-later, and ship libiconv's headers ('lxml/includes/extlibs'). From 4.9.0 the Linux and macOS wheels link
       libiconv 1.17, which is licensed under the LGPL 2.1.
     finding:       >-
       The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
       named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
-      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
-  "lxml >=4.9.0, <=5.4.0":
-    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors". The Windows wheels'
+      libiconv version is read from the asset name of the libxml2-win-binaries release current when they were uploaded (lxml's build takes
+      the latest); no file in the wheel states it.
+  "lxml >=4.9.0, <=5.3.1":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND LGPL-2.0-or-later
     justification: >-
       The index publishes 'license: BSD' (4.9.0, 4.9.1), which with the classifier 'BSD License' resolves to nothing, then 'license:
       BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived from ElementTree
       ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1':
       iso_abstract_expand.xsl MIT, the others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and
-      GNU libiconv 1.17 or 1.18 (LGPL-2.1-or-later) statically into its extension modules and ships libiconv's headers
-      ('lxml/includes/extlibs').
+      GNU libiconv statically into its extension modules (see the finding); none bundles a shared library. The Linux and macOS wheels link
+      libiconv 1.17, from 5.3.1 1.18 (LGPL-2.1-or-later); the Windows wheels still link 1.14, from 4.9.3 1.15 (LGPL-2.0-or-later). The
+      wheels ship libiconv's headers ('lxml/includes/extlibs'). From 5.3.2 the Windows wheels link libiconv 1.17.
     finding:       >-
       The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
       named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
-      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors". The Windows wheels'
+      libiconv version is read from the asset name of the libxml2-win-binaries release current when they were uploaded (lxml's build takes
+      the latest); no file in the wheel states it.
+  "lxml >=5.3.2, <=5.4.0":
+    license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later
+    justification: >-
+      The index publishes 'license: BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived
+      from ElementTree ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1':
+      iso_abstract_expand.xsl MIT, the others the zlib license). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and
+      GNU libiconv statically into its extension modules (see the finding); none bundles a shared library. The Linux and macOS wheels link
+      libiconv 1.18, the Windows wheels 1.17, both LGPL-2.1-or-later. The wheels ship libiconv's headers ('lxml/includes/extlibs').
+    finding:       >-
+      The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
+      named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors". The Windows wheels'
+      libiconv version is read from the asset name of the libxml2-win-binaries release current when they were uploaded (lxml's build takes
+      the latest); no file in the wheel states it.
   "lxml >=6.0.0, <=6.1.3":
     license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND PSF-2.0
     justification: >-
       The index publishes 'license: BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived
       from ElementTree ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU) and the ISO Schematron XSLT files ('iso-schematron-xslt1':
-      iso_abstract_expand.xsl MIT, the others the zlib license). 6.0.0 adds 'lxml/html/_difflib', "Copied from CPython 3.14b2+"
-      (PSF-2.0). Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv 1.18 (LGPL-2.1-or-later)
-      statically into its extension modules and ships libiconv's headers ('lxml/includes/extlibs'). LICENSE.txt gained the title
-      'BSD 3-Clause License' in 6.0.0.
+      iso_abstract_expand.xsl MIT, the others the zlib license). 6.0.0 adds 'lxml/html/_difflib', "Copied from CPython 3.14b2+" (PSF-2.0).
+      Every binary wheel links libxml2, libxslt, libexslt (MIT), zlib (Zlib) and GNU libiconv statically into its extension modules (see the
+      finding); none bundles a shared library. The Linux and macOS wheels link libiconv 1.18, the Windows wheels 1.17, both
+      LGPL-2.1-or-later. The wheels ship libiconv's headers ('lxml/includes/extlibs'). LICENSE.txt gained the title 'BSD 3-Clause License'
+      in 6.0.0.
     finding:       >-
       The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
       named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
-      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors". The Windows wheels'
+      libiconv version is read from the asset name of the libxml2-win-binaries release current when they were uploaded (lxml's build takes
+      the latest); no file in the wheel states it.
   "lxml >=6.2.0, <=6.2.1":
     license:       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND PSF-2.0
     justification: >-
       The index publishes 'license: BSD-3-Clause', LICENSE.txt alone. LICENSES.txt names the exceptions shipped in the wheel: code derived
       from ElementTree ('_elementpath', doc/licenses/elementtree.txt: MIT-CMU), code of CPython's 'xml.etree' and 'difflib'
-      ('lxml/html/_difflib', PSF-2.0) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the others
-      the zlib license). From 6.2.0 it also names the libraries the binary wheels link statically: zlib (Zlib), iconv ('LGPL 2.1', GNU
-      libiconv 1.18: LGPL-2.1-or-later), libxml2, libxslt and libexslt (MIT).
+      ('lxml/html/_difflib', PSF-2.0) and the ISO Schematron XSLT files ('iso-schematron-xslt1': iso_abstract_expand.xsl MIT, the others the
+      zlib license). From 6.2.0 it also names the libraries the binary wheels link statically: zlib (Zlib), iconv ('LGPL 2.1'), libxml2,
+      libxslt and libexslt (MIT). The Linux and macOS wheels link GNU libiconv 1.18, the Windows wheels 1.19, both LGPL-2.1-or-later; none
+      bundles a shared library.
     finding:       >-
       The libraries are linked statically into the binary wheels only; an sdist build links the system's. Three files in the wheel aren't
       named: 'iso-schematron.rng' carries ISO's own permission notice for the schema of ISO/IEC 19757-3, which SPDX doesn't list;
-      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors".
+      LICENSES.txt calls 'RNG2Schtrn.xsl' and 'XSD2Schtrn.xsl' "unlicensed and copyright the respective authors". The Windows wheels'
+      libiconv version is read from the asset name of the libxml2-win-binaries release current when they were uploaded (lxml's build takes
+      the latest); no file in the wheel states it.
   lxml:
     licenseURL: https://GitHub.com/lxml/lxml/blob/master/LICENSE.txt

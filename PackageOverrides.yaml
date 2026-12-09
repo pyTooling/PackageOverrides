@@ -529,325 +529,528 @@ packages:
 
   "pillow >=8.4.0, <=9.0.1":
     license:       >-
-      MIT-CMU AND MIT AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
-      MIT-open-group AND Zlib AND LicenseRef-Public-Domain AND LicenseRef-libjpeg AND LicenseRef-libxcb AND
-      LicenseRef-Microsoft-Visual-Cpp-Redistributable
+      MIT-CMU AND MIT AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND LGPL-2.1-or-later AND
+      GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND LicenseRef-BSD-2-Clause-with-patent-notice AND
+      LicenseRef-MIT-Modern-Variant-with-preamble AND LicenseRef-IJG-without-CompuServe AND LicenseRef-MIT-open-group-with-author AND
+      LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND LicenseRef-MSVC-Runtime
     justification: >-
       The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
       which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and its
       associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per
       its COPYING) into 'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs'
       (macOS), linked statically on Windows; the LICENSE of the Linux and macOS wheels appends their licenses: FreeType (FTL OR
-      GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg), libwebp (BSD-3-Clause), OpenJPEG (BSD-2-Clause; its
-      section also holds libpng's libpng-2.0), libtiff (libtiff), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb), Little
-      CMS and raqm (MIT), zlib (Zlib) and XZ Utils (LicenseRef-Public-Domain). The Windows wheels ship the Microsoft Visual C++ runtime
-      DLLs, 'PIL/vcruntime140.dll', 'PIL/msvcp140.dll' and others (LicenseRef-Microsoft-Visual-Cpp-Redistributable). The LicenseRef-
-      identifiers stand for what no SPDX identifier names: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain";
-      LicenseRef-libjpeg the IJG text of libjpeg's README without its closing CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's
-      with "the names of the authors or their institutions" for "the name of"; LicenseRef-Microsoft-Visual-Cpp-Redistributable Microsoft's
-      terms for redistributing the Visual C++ runtime (the Visual Studio license terms' "Distributable Code"). One key per LICENSE text, and
-      where the appended licenses change.
+      GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe), libwebp
+      (BSD-3-Clause), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice; its section also holds libpng's libpng-2.0), libtiff (libtiff),
+      libXau (MIT-open-group), libXdmcp (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), Little CMS and
+      raqm (MIT), zlib (LicenseRef-Zlib-with-authors-note) and XZ Utils (LicenseRef-Public-Domain). XZ Utils' section also names the
+      licenses of its files outside liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later),
+      the scripts adapted from gzip (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of
+      these files end up in the binaries being built"; they are named as the section names them. The Windows wheels ship the Microsoft
+      Visual C++ runtime DLLs, 'PIL/vcruntime140.dll', 'PIL/msvcp140.dll' and others (LicenseRef-MSVC-Runtime). The LicenseRef- identifiers
+      stand for what no SPDX identifier names, each named after the closest SPDX license and how its text deviates from it:
+      LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain"; LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text,
+      BSD-2-Clause's after a preamble saying the software may be subject to patent rights of others, which the license doesn't grant;
+      LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the so-called Old MIT
+      license and pointing to the COPYING files of parts of HarfBuzz under other licenses; LicenseRef-IJG-without-CompuServe libjpeg's text,
+      IJG's without its closing CompuServe GIF notice; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's with a
+      closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of the
+      authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors' names
+      and addresses and their note ("we would appreciate *not* receiving lengthy legal documents to sign"); LicenseRef-MSVC-Runtime
+      Microsoft's terms for redistributing the Visual C++ runtime (the Visual Studio license terms' "Distributable Code"); no SPDX license
+      is close. One key per LICENSE text, and where the appended licenses change.
     finding:       >-
       The Windows wheels' LICENSE is PIL's alone, though they link the libraries statically; it names neither them nor the Visual C++
-      runtime DLLs.
+      runtime DLLs. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part
+      of it the wheels bundle.
   "pillow >=9.1.0, <=9.2.0":
     license:       >-
-      MIT-CMU AND MIT AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
-      MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND LicenseRef-libjpeg AND LicenseRef-libxcb AND LicenseRef-Beerware AND
-      LicenseRef-libbsd-flopen AND LicenseRef-Microsoft-Visual-Cpp-Redistributable
+      MIT-CMU AND MIT AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND ISC
+      AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND
+      LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-MIT-Modern-Variant-with-preamble AND LicenseRef-IJG-without-CompuServe AND
+      LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND
+      LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors AND LicenseRef-MSVC-Runtime
     justification: >-
       The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
       which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and its
       associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per
       its COPYING) into 'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs'
       (macOS), linked statically on Windows; the LICENSE of the Linux and macOS wheels appends their licenses: FreeType (FTL OR
-      GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg), libwebp (BSD-3-Clause), OpenJPEG (BSD-2-Clause; its
-      section also holds libpng's libpng-2.0), libtiff (libtiff), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb), Little
-      CMS and raqm (MIT), zlib (Zlib) and XZ Utils (LicenseRef-Public-Domain). The Windows wheels ship the Microsoft Visual C++ runtime
-      DLLs, 'PIL/vcruntime140.dll', 'PIL/msvcp140.dll' and others (LicenseRef-Microsoft-Visual-Cpp-Redistributable). From 9.1.0 the
-      musllinux wheels bundle libbsd 0.10.0 (version by soname), whose license no file in the wheel states; it is named from upstream's
-      COPYING for the source files defining the library's exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain,
-      LicenseRef-Beerware (its MD5 helper functions) and LicenseRef-libbsd-flopen ('flopen.c'). The LicenseRef- identifiers stand for what
-      no SPDX identifier names: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and libbsd's public-domain files
-      ('explicit_bzero.c', 'chacha_private.h', the MD5 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing
-      CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their institutions" for "the name of";
-      LicenseRef-Beerware the Beer-Ware License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks;
-      LicenseRef-libbsd-flopen BSD-2-Clause's text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS";
-      LicenseRef-Microsoft-Visual-Cpp-Redistributable Microsoft's terms for redistributing the Visual C++ runtime (the Visual Studio license
-      terms' "Distributable Code").
+      GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe), libwebp
+      (BSD-3-Clause), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice; its section also holds libpng's libpng-2.0), libtiff (libtiff),
+      libXau (MIT-open-group), libXdmcp (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), Little CMS and
+      raqm (MIT), zlib (LicenseRef-Zlib-with-authors-note) and XZ Utils (LicenseRef-Public-Domain). XZ Utils' section also names the
+      licenses of its files outside liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later),
+      the scripts adapted from gzip (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of
+      these files end up in the binaries being built"; they are named as the section names them. The Windows wheels ship the Microsoft
+      Visual C++ runtime DLLs, 'PIL/vcruntime140.dll', 'PIL/msvcp140.dll' and others (LicenseRef-MSVC-Runtime). From 9.1.0 the musllinux
+      wheels bundle libbsd 0.10.0 (version by soname), whose license no file in the wheel states; it is named from upstream's COPYING for
+      the source files defining the library's exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain,
+      LicenseRef-Beerware-with-period (its MD5 helper functions) and LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors ('flopen.c').
+      The LicenseRef- identifiers stand for what no SPDX identifier names, each named after the closest SPDX license and how its text
+      deviates from it: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and libbsd's public-domain files
+      ('explicit_bzero.c', 'chacha_private.h', the MD5 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's
+      after a preamble saying the software may be subject to patent rights of others, which the license doesn't grant;
+      LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the so-called Old MIT
+      license and pointing to the COPYING files of parts of HarfBuzz under other licenses; LicenseRef-IJG-without-CompuServe libjpeg's text,
+      IJG's without its closing CompuServe GIF notice; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's with a
+      closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of the
+      authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors' names
+      and addresses and their note ("we would appreciate *not* receiving lengthy legal documents to sign"); LicenseRef-Beerware-with-period
+      the Beer-Ware License (Revision 42) of the libraries' MD5 or digest helper functions, Beerware's with a period after "in return";
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c', BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND
+      CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS"; LicenseRef-MSVC-Runtime Microsoft's terms for redistributing the Visual C++ runtime
+      (the Visual Studio license terms' "Distributable Code"); no SPDX license is close.
     finding:       >-
       The Windows wheels' LICENSE is PIL's alone, though they link the libraries statically; it names neither them nor the Visual C++
-      runtime DLLs. No file in the musllinux wheels states libbsd's license.
+      runtime DLLs. No file in the musllinux wheels states libbsd's license. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are
+      named for files of XZ Utils outside liblzma, the only part of it the wheels bundle.
   "pillow >=9.3.0, <=9.4.0":
     license:       >-
-      MIT-CMU AND MIT AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND BSD-3-Clause AND libpng-2.0
-      AND libtiff AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND LicenseRef-libjpeg AND LicenseRef-libxcb AND
-      LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND ISC
+      AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND
+      LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND LicenseRef-MIT-Modern-Variant-with-preamble AND
+      LicenseRef-IJG-without-CompuServe AND LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND
+      LicenseRef-Zlib-with-authors-note AND LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
       which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and its
       associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per
       its COPYING) into 'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs'
       (macOS), linked statically on Windows - and every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its
-      own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg
-      (LicenseRef-libjpeg; Windows: libjpeg-turbo, LicenseRef-libjpeg and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp
-      (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb),
-      zlib (Zlib) and XZ Utils (LicenseRef-Public-Domain). From 9.3.0 Brotli, bzip2 and libpng have sections of their own, and the Windows
-      LICENSE has them too. The musllinux wheels bundle libbsd 0.10.0 (versions by soname), whose licenses no file in the wheel states; they
-      are named from upstream's COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT,
-      LicenseRef-Public-Domain, LicenseRef-Beerware (its MD5 helper functions) and LicenseRef-libbsd-flopen (libbsd's 'flopen.c'). The
-      LicenseRef- identifiers stand for what no SPDX identifier names: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain"
-      and libbsd's public-domain files ('explicit_bzero.c', 'chacha_private.h', the MD5 code); LicenseRef-libjpeg the IJG text of libjpeg's
-      README without its closing CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their
-      institutions" for "the name of"; LicenseRef-Beerware the Beer-Ware License (Revision 42) with the period after "in return" that SPDX's
-      Beerware template lacks; LicenseRef-libbsd-flopen BSD-2-Clause's text with "in this position and unchanged" and "THE AUTHOR AND
-      CONTRIBUTORS".
+      own): Brotli (MIT), bzip2 (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz
+      (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe; Windows: libjpeg-turbo,
+      LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and
+      raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp
+      (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note) and XZ
+      Utils (LicenseRef-Public-Domain). From 9.3.0 Brotli, bzip2 and libpng have sections of their own, and the Windows LICENSE has them
+      too. XZ Utils' section also names the licenses of its files outside liblzma: getopt_long, linked into the command-line tools where a
+      system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later,
+      GPL-3.0-or-later), of which "None of these files end up in the binaries being built"; they are named as the section names them. The
+      musllinux wheels bundle libbsd 0.10.0 (versions by soname), whose licenses no file in the wheel states; they are named from upstream's
+      COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain,
+      LicenseRef-Beerware-with-period (its MD5 helper functions) and LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's
+      'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier names, each named after the closest SPDX license and how
+      its text deviates from it: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and libbsd's public-domain files
+      ('explicit_bzero.c', 'chacha_private.h', the MD5 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's
+      after a preamble saying the software may be subject to patent rights of others, which the license doesn't grant;
+      LicenseRef-bzip2-1.0.6-acm-address bzip2's text, bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the
+      template's optional closing line has "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text,
+      MIT-Modern-Variant's after a preamble naming it the so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz
+      under other licenses; LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing
+      CompuServe GIF notice; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's with a closing line "Author: Keith
+      Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of the authors or their institutions"
+      for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors' names and addresses and their note
+      ("we would appreciate *not* receiving lengthy legal documents to sign"; the Windows LICENSE's adds that they convey no rights to any
+      intellectual property of third parties); LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or
+      digest helper functions, Beerware's with a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's
+      'flopen.c', BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
-      No file in the musllinux wheels states libbsd's license.
+      No file in the musllinux wheels states libbsd's license. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files
+      of XZ Utils outside liblzma, the only part of it the wheels bundle.
   "pillow >=9.5.0, <=10.4.0":
     license:       >-
-      MIT-CMU AND MIT AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND BSD-3-Clause AND libpng-2.0
-      AND libtiff AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND LicenseRef-libjpeg AND LicenseRef-libxcb AND
-      LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND ISC
+      AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND
+      LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND LicenseRef-MIT-Modern-Variant-with-preamble AND
+      LicenseRef-IJG-without-CompuServe AND LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND
+      LicenseRef-Zlib-with-authors-note AND LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's license,
       which Pillow calls "the open source HPND License"; from 9.5.0 its text matches SPDX's MIT-CMU and HPND templates, stated as MIT-CMU,
       the name Pillow gives it from 11.1.0. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into
       'PIL/_imagingft'. The binary wheels bundle native libraries - shared ones in 'Pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked
       statically on Windows - and every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT),
-      bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows:
-      libjpeg-turbo, LicenseRef-libjpeg and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and
-      raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils
-      (LicenseRef-Public-Domain). From 10.2.0 the Linux directory is named 'pillow.libs'. The musllinux wheels bundle libbsd 0.10.0, from
-      10.4.0 libbsd 0.11.7 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel states; they are named from upstream's
-      COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain,
-      LicenseRef-Beerware (libbsd 0.10.0's MD5 helper functions, libmd's digest helper functions) and LicenseRef-libbsd-flopen (libbsd's
-      'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier names: LicenseRef-Public-Domain XZ Utils' "liblzma is in
-      the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h', up to 10.3.0 the MD5 code) and libmd
-      (the MD4, MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing CompuServe GIF notice;
-      LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their institutions" for "the name of"; LicenseRef-Beerware
-      the Beer-Ware License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks; LicenseRef-libbsd-flopen
-      BSD-2-Clause's text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS".
+      bzip2 (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz
+      (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe; Windows: libjpeg-turbo,
+      LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and
+      raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp
+      (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note) and XZ
+      Utils (LicenseRef-Public-Domain). From 10.2.0 the Linux directory is named 'pillow.libs'. XZ Utils' section also names the licenses of
+      its files outside liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts
+      adapted from gzip (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files
+      end up in the binaries being built"; they are named as the section names them. The musllinux wheels bundle libbsd 0.10.0, from 10.4.0
+      libbsd 0.11.7 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel states; they are named from upstream's COPYING
+      for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain,
+      LicenseRef-Beerware-with-period (libbsd 0.10.0's MD5 helper functions, libmd's digest helper functions) and
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX
+      identifier names, each named after the closest SPDX license and how its text deviates from it: LicenseRef-Public-Domain XZ Utils'
+      "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h', up to 10.3.0 the MD5
+      code) and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's after a
+      preamble saying the software may be subject to patent rights of others, which the license doesn't grant;
+      LicenseRef-bzip2-1.0.6-acm-address bzip2's text, bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the
+      template's optional closing line has "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text,
+      MIT-Modern-Variant's after a preamble naming it the so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz
+      under other licenses; LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing
+      CompuServe GIF notice; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's with a closing line "Author: Keith
+      Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of the authors or their institutions"
+      for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors' names and addresses and their note
+      ("we would appreciate *not* receiving lengthy legal documents to sign"; the Windows LICENSE's adds that they convey no rights to any
+      intellectual property of third parties); LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or
+      digest helper functions, Beerware's with a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's
+      'flopen.c', BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       The LICENSE of the win_arm64 wheels of 9.5.0 and 10.0.0 is PIL's alone, though they link the libraries statically. No file in the
-      musllinux wheels states the licenses of libbsd and, from 10.4.0, libmd.
+      musllinux wheels states the licenses of libbsd and, from 10.4.0, libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are
+      named for files of XZ Utils outside liblzma, the only part of it the wheels bundle.
   "pillow ==11.0.0":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND BSD-3-Clause AND
-      libpng-2.0 AND libtiff AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND LicenseRef-libjpeg AND LicenseRef-libxcb
-      AND LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group
+      AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND
+      LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND LicenseRef-MIT-Modern-Variant-with-preamble AND
+      LicenseRef-IJG-without-CompuServe AND LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND
+      LicenseRef-Zlib-with-authors-note AND LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes 'license: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, still called "the open source HPND
       License", matching SPDX's MIT-CMU template. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING)
       into 'PIL/_imagingft'. From 11.0.0 the extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h', "distributed under
       the Zero Clause BSD (0BSD) license". The binary wheels bundle native libraries - shared ones in 'pillow.libs' (Linux) and
       'PIL/.dylibs' (macOS), linked statically on Windows - and every wheel's LICENSE appends their licenses (one file for all platforms,
-      Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg
-      (LicenseRef-libjpeg; Windows: libjpeg-turbo, LicenseRef-libjpeg and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp
-      (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb),
-      zlib (Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see the finding). The musllinux wheels bundle
-      libbsd 0.11.7 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel states; they are named from upstream's COPYING
-      for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain,
-      LicenseRef-Beerware (libmd's digest helper functions) and LicenseRef-libbsd-flopen (libbsd's 'flopen.c'). The LicenseRef- identifiers
-      stand for what no SPDX identifier names: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain
-      files of libbsd ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of
-      libjpeg's README without its closing CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or
-      their institutions" for "the name of"; LicenseRef-Beerware the Beer-Ware License (Revision 42) with the period after "in return" that
-      SPDX's Beerware template lacks; LicenseRef-libbsd-flopen BSD-2-Clause's text with "in this position and unchanged" and "THE AUTHOR AND
-      CONTRIBUTORS".
+      Windows' its own): Brotli (MIT), bzip2 (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz
+      (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe; Windows: libjpeg-turbo,
+      LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and
+      raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp
+      (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note) and XZ
+      Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see the finding). XZ Utils' section also names the licenses of its
+      files outside liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts
+      adapted from gzip (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files
+      end up in the binaries being built" (the Windows LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being
+      built"); they are named as the section names them. The musllinux wheels bundle libbsd 0.11.7 and libmd 1.1.0 (versions by soname),
+      whose licenses no file in the wheel states; they are named from upstream's COPYING for the source files defining the libraries'
+      exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's digest
+      helper functions) and LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand
+      for what no SPDX identifier names, each named after the closest SPDX license and how its text deviates from it:
+      LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c',
+      'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text,
+      BSD-2-Clause's after a preamble saying the software may be subject to patent rights of others, which the license doesn't grant;
+      LicenseRef-bzip2-1.0.6-acm-address bzip2's text, bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the
+      template's optional closing line has "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text,
+      MIT-Modern-Variant's after a preamble naming it the so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz
+      under other licenses; LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing
+      CompuServe GIF notice; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's with a closing line "Author: Keith
+      Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of the authors or their institutions"
+      for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors' names and addresses and their note
+      ("we would appreciate *not* receiving lengthy legal documents to sign"; the Windows LICENSE's adds that they convey no rights to any
+      intellectual property of third parties); LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or
+      digest helper functions, Beerware's with a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's
+      'flopen.c', BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd.
+      libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it
+      the wheels bundle.
   "pillow >=11.1.0, <=11.2.1":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND BSD-3-Clause AND
-      libpng-2.0 AND libtiff AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND LicenseRef-libjpeg AND LicenseRef-libxcb
-      AND LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND 0BSD AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group
+      AND Zlib AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND
+      LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND LicenseRef-MIT-Modern-Variant-with-preamble AND
+      LicenseRef-IJG-without-CompuServe AND LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND
+      LicenseRef-Zlib-with-authors-note AND LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes MIT-CMU ('license', from 11.2.1 'license_expression'), Pillow's own code alone; LICENSE is PIL's license, from
       11.1.0 called "the open source MIT-CMU License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
       COPYING) into 'PIL/_imagingft'. The extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). The binary
       wheels bundle native libraries - shared ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows - and
-      every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6),
-      FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows: libjpeg-turbo,
-      LicenseRef-libjpeg and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT),
-      OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils (Linux and macOS:
-      LicenseRef-Public-Domain, Windows: 0BSD; see the finding). The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by
-      soname), whose licenses no file in the wheel states; they are named from upstream's COPYING for the source files defining the
-      libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware (libmd's digest
-      helper functions) and LicenseRef-libbsd-flopen (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier
-      names: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c',
-      'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing
-      CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their institutions" for "the name of";
-      LicenseRef-Beerware the Beer-Ware License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks;
-      LicenseRef-libbsd-flopen BSD-2-Clause's text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS".
+      every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2
+      (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble),
+      libjpeg (LicenseRef-IJG-without-CompuServe; Windows: libjpeg-turbo, LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng
+      (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG
+      (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp (LicenseRef-MIT-open-group-with-author), libxcb
+      (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note; Windows: zlib-ng, Zlib) and XZ Utils (Linux and macOS:
+      LicenseRef-Public-Domain, Windows: 0BSD; see the finding). XZ Utils' section also names the licenses of its files outside liblzma:
+      getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip
+      (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files end up in the
+      binaries being built" (the Windows LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being built"); they
+      are named as the section names them. The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no
+      file in the wheel states; they are named from upstream's COPYING for the source files defining the libraries' exported symbols:
+      BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's digest helper functions) and
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX
+      identifier names, each named after the closest SPDX license and how its text deviates from it: LicenseRef-Public-Domain XZ Utils'
+      "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4,
+      MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's after a preamble saying the software
+      may be subject to patent rights of others, which the license doesn't grant; LicenseRef-bzip2-1.0.6-acm-address bzip2's text,
+      bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the template's optional closing line has
+      "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the
+      so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz under other licenses;
+      LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing CompuServe GIF notice;
+      LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's with a closing line "Author: Keith Packard, MIT X Consortium";
+      LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of the authors or their institutions" for "the name of";
+      LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors' names and addresses and their note ("we would
+      appreciate *not* receiving lengthy legal documents to sign"); LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of
+      the libraries' MD5 or digest helper functions, Beerware's with a period after "in return";
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c', BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND
+      CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd.
+      libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it
+      the wheels bundle.
   "pillow ==11.3.0":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
-      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND LicenseRef-libjpeg
-      AND LicenseRef-libxcb AND LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
+      MIT-open-group AND Zlib AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND LicenseRef-Public-Domain AND
+      LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND LicenseRef-MIT-Modern-Variant-with-preamble AND
+      LicenseRef-IJG-without-CompuServe AND LicenseRef-IJG-X-Consortium AND LicenseRef-MIT-open-group-with-author AND
+      LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND LicenseRef-Beerware-with-period AND
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes MIT-CMU ('license', from 11.2.1 'license_expression'), Pillow's own code alone; LICENSE is PIL's license, from
       11.1.0 called "the open source MIT-CMU License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
       COPYING) into 'PIL/_imagingft'. The extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). The binary
       wheels bundle native libraries - shared ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows - and
-      every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6),
-      FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows: libjpeg-turbo,
-      LicenseRef-libjpeg and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT),
-      OpenJPEG (BSD-2-Clause), libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils (Linux and macOS:
+      every wheel's LICENSE appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2
+      (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble),
+      libjpeg (LicenseRef-IJG-without-CompuServe; Windows: libjpeg-turbo, LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng
+      (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG
+      (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp (LicenseRef-MIT-open-group-with-author), libxcb
+      (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note; Windows: zlib-ng, Zlib) and XZ Utils (Linux and macOS:
       LicenseRef-Public-Domain, Windows: 0BSD; see the finding). From 11.3.0 AOM, dav1d and libavif (BSD-2-Clause) and libyuv
       (BSD-3-Clause), for AVIF images; libavif's section also names the licenses of files not built into the library: 'android_jni/gradlew'
-      (Apache-2.0), 'third_party/iccjpeg' (IJG) and 'contrib/gdk-pixbuf' (BSD-2-Clause). From 11.3.0 also wheels for iOS, which link the
-      libraries statically and carry the Linux LICENSE. The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname),
-      whose licenses no file in the wheel states; they are named from upstream's COPYING for the source files defining the libraries'
-      exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware (libmd's digest helper
-      functions) and LicenseRef-libbsd-flopen (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier names:
-      LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c',
-      'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing
-      CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their institutions" for "the name of";
-      LicenseRef-Beerware the Beer-Ware License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks;
-      LicenseRef-libbsd-flopen BSD-2-Clause's text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS".
+      (Apache-2.0), 'third_party/iccjpeg' (LicenseRef-IJG-X-Consortium) and 'contrib/gdk-pixbuf' (BSD-2-Clause). From 11.3.0 also wheels for
+      iOS, which link the libraries statically and carry the Linux LICENSE. XZ Utils' section also names the licenses of its files outside
+      liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip
+      (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files end up in the
+      binaries being built" (the Windows LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being built"); they
+      are named as the section names them. The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no
+      file in the wheel states; they are named from upstream's COPYING for the source files defining the libraries' exported symbols:
+      BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's digest helper functions) and
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX
+      identifier names, each named after the closest SPDX license and how its text deviates from it: LicenseRef-Public-Domain XZ Utils'
+      "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4,
+      MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's after a preamble saying the software
+      may be subject to patent rights of others, which the license doesn't grant; LicenseRef-bzip2-1.0.6-acm-address bzip2's text,
+      bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the template's optional closing line has
+      "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the
+      so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz under other licenses;
+      LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing CompuServe GIF notice;
+      LicenseRef-IJG-X-Consortium the IJG text libavif's section gives for 'third_party/iccjpeg', IJG's with "X Consortium" for "M.I.T." and
+      without its paragraphs on 'ansi2knr.c' and arithmetic coding; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's
+      with a closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of
+      the authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors'
+      names and addresses and their note ("we would appreciate *not* receiving lengthy legal documents to sign");
+      LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or digest helper functions, Beerware's with
+      a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c', BSD-2-Clause-pos-unchanged's
+      with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd.
+      libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it
+      the wheels bundle.
   "pillow ==12.0.0":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
-      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND
-      LicenseRef-libjpeg AND LicenseRef-libxcb AND LicenseRef-Zstandard AND LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
+      BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND
+      LicenseRef-Public-Domain AND LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND
+      LicenseRef-MIT-Modern-Variant-with-preamble AND LicenseRef-IJG-without-CompuServe AND LicenseRef-IJG-X-Consortium AND
+      LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND
+      LicenseRef-BSD-3-Clause-Facebook-Meta AND LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
       License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
       extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). The binary wheels bundle native libraries - shared
       ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE appends
-      their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later),
-      HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows: libjpeg-turbo, LicenseRef-libjpeg and BSD-3-Clause), libpng
-      (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp
-      (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see
-      the finding). AOM, dav1d and libavif (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the
-      licenses of files not built into the library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (IJG) and 'contrib/gdk-pixbuf'
-      (BSD-2-Clause). From 12.0.0 Zstandard (LicenseRef-Zstandard), and the Windows LICENSE adds the license of libtiff's LZW code
-      (BSD-4.3TAHOE). The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel
-      states; they are named from upstream's COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause,
-      BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware (libmd's digest helper functions) and LicenseRef-libbsd-flopen
-      (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier names: LicenseRef-Public-Domain XZ Utils'
+      their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL
+      OR GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe; Windows:
+      libjpeg-turbo, LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause),
+      Little CMS and raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp
+      (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note; Windows:
+      zlib-ng, Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see the finding). AOM, dav1d and libavif
+      (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the licenses of files not built into the
+      library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (LicenseRef-IJG-X-Consortium) and 'contrib/gdk-pixbuf'
+      (BSD-2-Clause). From 12.0.0 Zstandard (LicenseRef-BSD-3-Clause-Facebook-Meta), and the Windows LICENSE adds the license of libtiff's
+      LZW code (BSD-4.3TAHOE). XZ Utils' section also names the licenses of its files outside liblzma: getopt_long, linked into the
+      command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip (GPL-2.0-or-later) and files of the
+      build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files end up in the binaries being built" (the Windows
+      LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being built"); they are named as the section names them.
+      The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel states; they are
+      named from upstream's COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT,
+      LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's digest helper functions) and
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX
+      identifier names, each named after the closest SPDX license and how its text deviates from it: LicenseRef-Public-Domain XZ Utils'
       "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4,
-      MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing CompuServe GIF notice; LicenseRef-libxcb
-      libxcb's text, X11's with "the names of the authors or their institutions" for "the name of"; LicenseRef-Zstandard Zstandard's text,
-      BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its contributors"; LicenseRef-Beerware the Beer-Ware
-      License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks; LicenseRef-libbsd-flopen BSD-2-Clause's
-      text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS".
+      MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's after a preamble saying the software
+      may be subject to patent rights of others, which the license doesn't grant; LicenseRef-bzip2-1.0.6-acm-address bzip2's text,
+      bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the template's optional closing line has
+      "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the
+      so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz under other licenses;
+      LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing CompuServe GIF notice;
+      LicenseRef-IJG-X-Consortium the IJG text libavif's section gives for 'third_party/iccjpeg', IJG's with "X Consortium" for "M.I.T." and
+      without its paragraphs on 'ansi2knr.c' and arithmetic coding; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's
+      with a closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of
+      the authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors'
+      names and addresses and their note ("we would appreciate *not* receiving lengthy legal documents to sign");
+      LicenseRef-BSD-3-Clause-Facebook-Meta Zstandard's text, BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its
+      contributors"; LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or digest helper functions,
+      Beerware's with a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c',
+      BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd.
+      libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it
+      the wheels bundle.
   "pillow >=12.1.0, <=12.2.0":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
-      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND
-      LicenseRef-libjpeg AND LicenseRef-libxcb AND LicenseRef-Zstandard AND LicenseRef-Beerware AND LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
+      BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND
+      LicenseRef-Public-Domain AND LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND
+      LicenseRef-MIT-Modern-Variant-with-preamble AND LicenseRef-IJG-without-CompuServe AND LicenseRef-IJG-X-Consortium AND
+      LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND
+      LicenseRef-BSD-3-Clause-Facebook-Meta AND LicenseRef-Beerware-with-period AND LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
       License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
       extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). From 12.1.0 'PIL/IcoImagePlugin.py' declares the
       Apache License 2.0 for the code it refactors from Bryan Davis' Win32IconImagePlugin. The binary wheels bundle native libraries -
       shared ones in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE
-      appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR
-      GPL-2.0-or-later), HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows: libjpeg-turbo, LicenseRef-libjpeg and
-      BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause),
-      libXau and libXdmcp (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain,
-      Windows: 0BSD; see the finding). AOM, dav1d and libavif (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section
-      also names the licenses of files not built into the library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (IJG) and
-      'contrib/gdk-pixbuf' (BSD-2-Clause). Zstandard (LicenseRef-Zstandard), and the Windows LICENSE adds the license of libtiff's LZW code
-      (BSD-4.3TAHOE). The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel
-      states; they are named from upstream's COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause,
-      BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware (libmd's digest helper functions) and LicenseRef-libbsd-flopen
-      (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier names: LicenseRef-Public-Domain XZ Utils'
+      appends their licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (LicenseRef-bzip2-1.0.6-acm-address),
+      FreeType (FTL OR GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg
+      (LicenseRef-IJG-without-CompuServe; Windows: libjpeg-turbo, LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0),
+      libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau
+      (MIT-open-group), libXdmcp (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib
+      (LicenseRef-Zlib-with-authors-note; Windows: zlib-ng, Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD;
+      see the finding). AOM, dav1d and libavif (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the
+      licenses of files not built into the library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (LicenseRef-IJG-X-Consortium)
+      and 'contrib/gdk-pixbuf' (BSD-2-Clause). Zstandard (LicenseRef-BSD-3-Clause-Facebook-Meta), and the Windows LICENSE adds the license
+      of libtiff's LZW code (BSD-4.3TAHOE). XZ Utils' section also names the licenses of its files outside liblzma: getopt_long, linked into
+      the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip (GPL-2.0-or-later) and files of the
+      build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files end up in the binaries being built" (the Windows
+      LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being built"); they are named as the section names them.
+      The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no file in the wheel states; they are
+      named from upstream's COPYING for the source files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT,
+      LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's digest helper functions) and
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX
+      identifier names, each named after the closest SPDX license and how its text deviates from it: LicenseRef-Public-Domain XZ Utils'
       "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4,
-      MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing CompuServe GIF notice; LicenseRef-libxcb
-      libxcb's text, X11's with "the names of the authors or their institutions" for "the name of"; LicenseRef-Zstandard Zstandard's text,
-      BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its contributors"; LicenseRef-Beerware the Beer-Ware
-      License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks; LicenseRef-libbsd-flopen BSD-2-Clause's
-      text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS".
+      MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's after a preamble saying the software
+      may be subject to patent rights of others, which the license doesn't grant; LicenseRef-bzip2-1.0.6-acm-address bzip2's text,
+      bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the template's optional closing line has
+      "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the
+      so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz under other licenses;
+      LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing CompuServe GIF notice;
+      LicenseRef-IJG-X-Consortium the IJG text libavif's section gives for 'third_party/iccjpeg', IJG's with "X Consortium" for "M.I.T." and
+      without its paragraphs on 'ansi2knr.c' and arithmetic coding; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's
+      with a closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of
+      the authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors'
+      names and addresses and their note ("we would appreciate *not* receiving lengthy legal documents to sign");
+      LicenseRef-BSD-3-Clause-Facebook-Meta Zstandard's text, BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its
+      contributors"; LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or digest helper functions,
+      Beerware's with a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c',
+      BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd.
+      libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it
+      the wheels bundle.
   "pillow ==12.3.0":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
-      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND
-      LicenseRef-libjpeg AND LicenseRef-libxcb AND LicenseRef-Zstandard AND LicenseRef-Tcl-Tk AND LicenseRef-Beerware AND
-      LicenseRef-libbsd-flopen
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
+      BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND
+      LicenseRef-Public-Domain AND LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND
+      LicenseRef-MIT-Modern-Variant-with-preamble AND LicenseRef-IJG-without-CompuServe AND LicenseRef-IJG-X-Consortium AND
+      LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND
+      LicenseRef-BSD-3-Clause-Facebook-Meta AND LicenseRef-TCL-without-period AND LicenseRef-Beerware-with-period AND
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors
     justification: >-
       The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
       License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
       extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). 'PIL/IcoImagePlugin.py' declares the Apache
       License 2.0 for the code it refactors from Bryan Davis' Win32IconImagePlugin. The binary wheels bundle native libraries - shared ones
       in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE appends their
-      licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later),
-      HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows: libjpeg-turbo, LicenseRef-libjpeg and BSD-3-Clause), libpng
-      (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp
-      (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see
-      the finding). AOM, dav1d and libavif (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the
-      licenses of files not built into the library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (IJG) and 'contrib/gdk-pixbuf'
-      (BSD-2-Clause). Zstandard (LicenseRef-Zstandard) and, from 12.3.0, Tcl/Tk (LicenseRef-Tcl-Tk); the Windows LICENSE adds the license of
-      libtiff's LZW code (BSD-4.3TAHOE). The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no
+      licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR
+      GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe; Windows:
+      libjpeg-turbo, LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause),
+      Little CMS and raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp
+      (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note; Windows:
+      zlib-ng, Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see the finding). AOM, dav1d and libavif
+      (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the licenses of files not built into the
+      library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (LicenseRef-IJG-X-Consortium) and 'contrib/gdk-pixbuf'
+      (BSD-2-Clause). Zstandard (LicenseRef-BSD-3-Clause-Facebook-Meta) and, from 12.3.0, Tcl/Tk (LicenseRef-TCL-without-period); the
+      Windows LICENSE adds the license of libtiff's LZW code (BSD-4.3TAHOE). XZ Utils' section also names the licenses of its files outside
+      liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip
+      (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files end up in the
+      binaries being built" (the Windows LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being built"); they
+      are named as the section names them. The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by soname), whose licenses no
       file in the wheel states; they are named from upstream's COPYING for the source files defining the libraries' exported symbols:
-      BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware (libmd's digest helper functions) and
-      LicenseRef-libbsd-flopen (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX identifier names:
-      LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c',
-      'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README without its closing
-      CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their institutions" for "the name of";
-      LicenseRef-Zstandard Zstandard's text, BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its contributors";
-      LicenseRef-Tcl-Tk Tcl/Tk's text, TCL's without its last period; LicenseRef-Beerware the Beer-Ware License (Revision 42) with the
-      period after "in return" that SPDX's Beerware template lacks; LicenseRef-libbsd-flopen BSD-2-Clause's text with "in this position and
-      unchanged" and "THE AUTHOR AND CONTRIBUTORS".
+      BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's digest helper functions) and
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no SPDX
+      identifier names, each named after the closest SPDX license and how its text deviates from it: LicenseRef-Public-Domain XZ Utils'
+      "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4,
+      MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text, BSD-2-Clause's after a preamble saying the software
+      may be subject to patent rights of others, which the license doesn't grant; LicenseRef-bzip2-1.0.6-acm-address bzip2's text,
+      bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the template's optional closing line has
+      "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text, MIT-Modern-Variant's after a preamble naming it the
+      so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz under other licenses;
+      LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing CompuServe GIF notice;
+      LicenseRef-IJG-X-Consortium the IJG text libavif's section gives for 'third_party/iccjpeg', IJG's with "X Consortium" for "M.I.T." and
+      without its paragraphs on 'ansi2knr.c' and arithmetic coding; LicenseRef-MIT-open-group-with-author libXdmcp's text, MIT-open-group's
+      with a closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors libxcb's text, X11's with "the names of
+      the authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's text, Zlib's followed by the authors'
+      names and addresses and their note ("we would appreciate *not* receiving lengthy legal documents to sign");
+      LicenseRef-BSD-3-Clause-Facebook-Meta Zstandard's text, BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the names of its
+      contributors"; LicenseRef-TCL-without-period Tcl/Tk's text, TCL's without its last period; LicenseRef-Beerware-with-period the
+      Beer-Ware License (Revision 42) of the libraries' MD5 or digest helper functions, Beerware's with a period after "in return";
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c', BSD-2-Clause-pos-unchanged's with "THE AUTHOR AND
+      CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS".
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd.
+      libmd. LGPL-2.1-or-later, GPL-2.0-or-later and GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it
+      the wheels bundle.
   "pillow ==13.0.0":
     license:       >-
-      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND bzip2-1.0.6 AND (FTL OR GPL-2.0-or-later) AND MIT-Modern-Variant AND IJG
-      AND BSD-3-Clause AND libpng-2.0 AND libtiff AND BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LicenseRef-Public-Domain AND
-      LicenseRef-libjpeg AND LicenseRef-libxcb AND LicenseRef-Zstandard AND LicenseRef-Tcl-Tk AND LicenseRef-Beerware AND
-      LicenseRef-libbsd-flopen AND LicenseRef-Microsoft-Visual-Cpp-Redistributable
+      MIT-CMU AND MIT AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND libpng-2.0 AND libtiff AND
+      BSD-4.3TAHOE AND MIT-open-group AND Zlib AND ISC AND LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND
+      LicenseRef-Public-Domain AND LicenseRef-BSD-2-Clause-with-patent-notice AND LicenseRef-bzip2-1.0.6-acm-address AND
+      LicenseRef-MIT-Modern-Variant-with-preamble AND LicenseRef-IJG-without-CompuServe AND LicenseRef-IJG-X-Consortium AND
+      LicenseRef-MIT-open-group-with-author AND LicenseRef-X11-names-of-authors AND LicenseRef-Zlib-with-authors-note AND
+      LicenseRef-BSD-3-Clause-Facebook-Meta AND LicenseRef-TCL-without-period AND LicenseRef-Beerware-with-period AND
+      LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors AND LicenseRef-MSVC-Runtime
     justification: >-
       The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
       License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'. The
       extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD). 'PIL/IcoImagePlugin.py' declares the Apache
       License 2.0 for the code it refactors from Bryan Davis' Win32IconImagePlugin. The binary wheels bundle native libraries - shared ones
       in 'pillow.libs' (Linux) and 'PIL/.dylibs' (macOS), linked statically on Windows and iOS - and every wheel's LICENSE appends their
-      licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (bzip2-1.0.6), FreeType (FTL OR GPL-2.0-or-later),
-      HarfBuzz (MIT-Modern-Variant), libjpeg (LicenseRef-libjpeg; Windows: libjpeg-turbo, LicenseRef-libjpeg and BSD-3-Clause), libpng
-      (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause), Little CMS and raqm (MIT), OpenJPEG (BSD-2-Clause), libXau and libXdmcp
-      (MIT-open-group), libxcb (LicenseRef-libxcb), zlib (Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see
-      the finding). AOM, dav1d and libavif (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the
-      licenses of files not built into the library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (IJG) and 'contrib/gdk-pixbuf'
-      (BSD-2-Clause). Zstandard (LicenseRef-Zstandard) and, from 12.3.0, Tcl/Tk (LicenseRef-Tcl-Tk); the Windows LICENSE adds the license of
-      libtiff's LZW code (BSD-4.3TAHOE). The PyPy wheels for Windows, new in 13.0.0, ship the Microsoft Visual C++ runtime,
-      'pillow.libs/vcruntime140-*.dll' (LicenseRef-Microsoft-Visual-Cpp-Redistributable). The musllinux wheels bundle libbsd 0.12.2 and
-      libmd 1.1.0 (versions by soname), whose licenses no file in the wheel states; they are named from upstream's COPYING for the source
-      files defining the libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware
-      (libmd's digest helper functions) and LicenseRef-libbsd-flopen (libbsd's 'flopen.c'). The LicenseRef- identifiers stand for what no
-      SPDX identifier names: LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain files of libbsd
-      ('explicit_bzero.c', 'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-libjpeg the IJG text of libjpeg's README
-      without its closing CompuServe GIF notice; LicenseRef-libxcb libxcb's text, X11's with "the names of the authors or their
-      institutions" for "the name of"; LicenseRef-Zstandard Zstandard's text, BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor
-      the names of its contributors"; LicenseRef-Tcl-Tk Tcl/Tk's text, TCL's without its last period; LicenseRef-Beerware the Beer-Ware
-      License (Revision 42) with the period after "in return" that SPDX's Beerware template lacks; LicenseRef-libbsd-flopen BSD-2-Clause's
-      text with "in this position and unchanged" and "THE AUTHOR AND CONTRIBUTORS"; LicenseRef-Microsoft-Visual-Cpp-Redistributable
-      Microsoft's terms for redistributing the Visual C++ runtime (the Visual Studio license terms' "Distributable Code").
+      licenses (one file for all platforms, Windows' its own): Brotli (MIT), bzip2 (LicenseRef-bzip2-1.0.6-acm-address), FreeType (FTL OR
+      GPL-2.0-or-later), HarfBuzz (LicenseRef-MIT-Modern-Variant-with-preamble), libjpeg (LicenseRef-IJG-without-CompuServe; Windows:
+      libjpeg-turbo, LicenseRef-IJG-without-CompuServe and BSD-3-Clause), libpng (libpng-2.0), libtiff (libtiff), libwebp (BSD-3-Clause),
+      Little CMS and raqm (MIT), OpenJPEG (LicenseRef-BSD-2-Clause-with-patent-notice), libXau (MIT-open-group), libXdmcp
+      (LicenseRef-MIT-open-group-with-author), libxcb (LicenseRef-X11-names-of-authors), zlib (LicenseRef-Zlib-with-authors-note; Windows:
+      zlib-ng, Zlib) and XZ Utils (Linux and macOS: LicenseRef-Public-Domain, Windows: 0BSD; see the finding). AOM, dav1d and libavif
+      (BSD-2-Clause) and libyuv (BSD-3-Clause), for AVIF images; libavif's section also names the licenses of files not built into the
+      library: 'android_jni/gradlew' (Apache-2.0), 'third_party/iccjpeg' (LicenseRef-IJG-X-Consortium) and 'contrib/gdk-pixbuf'
+      (BSD-2-Clause). Zstandard (LicenseRef-BSD-3-Clause-Facebook-Meta) and, from 12.3.0, Tcl/Tk (LicenseRef-TCL-without-period); the
+      Windows LICENSE adds the license of libtiff's LZW code (BSD-4.3TAHOE). XZ Utils' section also names the licenses of its files outside
+      liblzma: getopt_long, linked into the command-line tools where a system lacks it (LGPL-2.1-or-later), the scripts adapted from gzip
+      (GPL-2.0-or-later) and files of the build system (GPL-2.0-or-later, GPL-3.0-or-later), of which "None of these files end up in the
+      binaries being built" (the Windows LICENSE from 11.0.0: "These files don't affect the licensing of the binaries being built"); they
+      are named as the section names them. The PyPy wheels for Windows, new in 13.0.0, ship the Microsoft Visual C++ runtime,
+      'pillow.libs/vcruntime140-*.dll' (LicenseRef-MSVC-Runtime). The musllinux wheels bundle libbsd 0.12.2 and libmd 1.1.0 (versions by
+      soname), whose licenses no file in the wheel states; they are named from upstream's COPYING for the source files defining the
+      libraries' exported symbols: BSD-2-Clause, BSD-3-Clause, ISC, MIT, LicenseRef-Public-Domain, LicenseRef-Beerware-with-period (libmd's
+      digest helper functions) and LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors (libbsd's 'flopen.c'). The LicenseRef-
+      identifiers stand for what no SPDX identifier names, each named after the closest SPDX license and how its text deviates from it:
+      LicenseRef-Public-Domain XZ Utils' "liblzma is in the public domain" and the public-domain files of libbsd ('explicit_bzero.c',
+      'chacha_private.h') and libmd (the MD4, MD5 and SHA-1 code); LicenseRef-BSD-2-Clause-with-patent-notice OpenJPEG's text,
+      BSD-2-Clause's after a preamble saying the software may be subject to patent rights of others, which the license doesn't grant;
+      LicenseRef-bzip2-1.0.6-acm-address bzip2's text, bzip2-1.0.6's with the address "jseward@acm.org" in its closing line, where the
+      template's optional closing line has "jseward@bzip.org"; LicenseRef-MIT-Modern-Variant-with-preamble HarfBuzz's text,
+      MIT-Modern-Variant's after a preamble naming it the so-called Old MIT license and pointing to the COPYING files of parts of HarfBuzz
+      under other licenses; LicenseRef-IJG-without-CompuServe libjpeg's text (libjpeg-turbo's on Windows), IJG's without its closing
+      CompuServe GIF notice; LicenseRef-IJG-X-Consortium the IJG text libavif's section gives for 'third_party/iccjpeg', IJG's with "X
+      Consortium" for "M.I.T." and without its paragraphs on 'ansi2knr.c' and arithmetic coding; LicenseRef-MIT-open-group-with-author
+      libXdmcp's text, MIT-open-group's with a closing line "Author: Keith Packard, MIT X Consortium"; LicenseRef-X11-names-of-authors
+      libxcb's text, X11's with "the names of the authors or their institutions" for "the name of"; LicenseRef-Zlib-with-authors-note zlib's
+      text, Zlib's followed by the authors' names and addresses and their note ("we would appreciate *not* receiving lengthy legal documents
+      to sign"); LicenseRef-BSD-3-Clause-Facebook-Meta Zstandard's text, BSD-3-Clause's with "Neither the name Facebook, nor Meta, nor the
+      names of its contributors"; LicenseRef-TCL-without-period Tcl/Tk's text, TCL's without its last period;
+      LicenseRef-Beerware-with-period the Beer-Ware License (Revision 42) of the libraries' MD5 or digest helper functions, Beerware's with
+      a period after "in return"; LicenseRef-BSD-2-Clause-pos-unchanged-with-contributors libbsd's 'flopen.c', BSD-2-Clause-pos-unchanged's
+      with "THE AUTHOR AND CONTRIBUTORS" and "THE AUTHOR OR CONTRIBUTORS"; LicenseRef-MSVC-Runtime Microsoft's terms for redistributing the
+      Visual C++ runtime (the Visual Studio license terms' "Distributable Code"); no SPDX license is close.
     finding:       >-
       XZ Utils' section of the Linux and macOS LICENSE still says "liblzma is in the public domain", while the bundled liblzma (5.6.3 and
       later) is under 0BSD, as the Windows LICENSE says; both are named. No file in the musllinux wheels states the licenses of libbsd and
-      libmd. No file in the PyPy wheels for Windows states the license of the Visual C++ runtime.
+      libmd. No file in the PyPy wheels for Windows states the license of the Visual C++ runtime. LGPL-2.1-or-later, GPL-2.0-or-later and
+      GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it the wheels bundle.
   pillow:
     licenseURL: https://GitHub.com/python-pillow/Pillow/blob/main/LICENSE

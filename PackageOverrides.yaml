@@ -526,3 +526,59 @@ packages:
       ('mypyc/external/googletest', BSD-3-Clause) is in the sdist only.
   mypy:
     licenseURL: https://GitHub.com/python/mypy/blob/master/LICENSE
+
+  "pillow >=8.4.0, <=9.4.0":
+    license:       MIT-CMU AND MIT
+    justification: >-
+      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's
+      license, which Pillow calls "the open source HPND License"; its text matches SPDX's MIT-CMU template, not HPND's ("this software and
+      its associated documentation", HPND: "its documentation"). Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT
+      per its COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license. One key per LICENSE text up to 11.0.0.
+    finding:       >-
+      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
+      LICENSE appends their licenses. They are separate libraries and not named here.
+  "pillow >=9.5.0, <=10.4.0":
+    license:       MIT-CMU AND MIT
+    justification: >-
+      The index publishes 'license: HPND' and the classifier 'Historical Permission Notice and Disclaimer (HPND)'. LICENSE is PIL's
+      license, which Pillow calls "the open source HPND License"; from 9.5.0 its text matches SPDX's MIT-CMU and HPND templates, stated as
+      MIT-CMU, the name Pillow gives it from 11.1.0. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
+      COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license.
+    finding:       >-
+      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
+      LICENSE appends their licenses. They are separate libraries and not named here.
+  "pillow ==11.0.0":
+    license:       MIT-CMU AND MIT AND 0BSD
+    justification: >-
+      The index publishes 'license: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, still called "the open source HPND
+      License", matching SPDX's MIT-CMU template. Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
+      COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license. From 11.0.0 the extension modules include the vendored
+      'src/thirdparty/pythoncapi_compat.h', "distributed under the Zero Clause BSD (0BSD) license"; 0BSD has no conditions, so naming it
+      with AND adds no obligation.
+    finding:       >-
+      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
+      LICENSE appends their licenses. They are separate libraries and not named here.
+  "pillow >=11.1.0, <=12.0.0":
+    license:       MIT-CMU AND MIT AND 0BSD
+    justification: >-
+      The index publishes MIT-CMU ('license', from 12.0.0 'license_expression'), Pillow's own code alone; LICENSE is PIL's license, from
+      11.1.0 called "the open source MIT-CMU License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its
+      COPYING) into 'PIL/_imagingft'; the wheel's LICENSE appends raqm's license. The extension modules include the vendored
+      'src/thirdparty/pythoncapi_compat.h', "distributed under the Zero Clause BSD (0BSD) license"; 0BSD has no conditions, so naming it
+      with AND adds no obligation.
+    finding:       >-
+      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
+      LICENSE appends their licenses. They are separate libraries and not named here.
+  "pillow >=12.1.0, <=13.0.0":
+    license:       MIT-CMU AND MIT AND 0BSD AND Apache-2.0
+    justification: >-
+      The index publishes 'license_expression: MIT-CMU', Pillow's own code alone; LICENSE is PIL's license, "the open source MIT-CMU
+      License". Every binary wheel compiles the vendored raqm ('src/thirdparty/raqm', MIT per its COPYING) into 'PIL/_imagingft'; the
+      wheel's LICENSE appends raqm's license. The extension modules include the vendored 'src/thirdparty/pythoncapi_compat.h' (0BSD, no
+      conditions). From 12.1.0 'PIL/IcoImagePlugin.py' declares the Apache License 2.0 for the code it refactors from Bryan Davis'
+      Win32IconImagePlugin.
+    finding:       >-
+      The binary wheels also bundle shared libraries in their '.libs' directory - FreeType, libjpeg, libtiff and others; the wheel's
+      LICENSE appends their licenses. They are separate libraries and not named here.
+  pillow:
+    licenseURL: https://GitHub.com/python-pillow/Pillow/blob/main/LICENSE

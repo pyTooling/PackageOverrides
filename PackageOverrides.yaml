@@ -1054,3 +1054,17 @@ packages:
       GPL-3.0-or-later are named for files of XZ Utils outside liblzma, the only part of it the wheels bundle.
   pillow:
     licenseURL: https://GitHub.com/python-pillow/Pillow/blob/main/LICENSE
+  "kiwisolver >=1.3.2, <=1.5.1":
+    license:       BSD-3-Clause AND HPND-sell-variant
+    justification: >-
+      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once; 1.3.2 and 1.4.0 add 'license: BSD',
+      1.4.1 and later the whole LICENSE as 'license', neither an identifier. LICENSE: Kiwi's 'Modified BSD License' with the three
+      conditions of BSD-3-Clause, followed by the project's history and copyright policy, which hold no terms. 'kiwi/AssocVector.h', which
+      'kiwi/maptype.h' includes into the extension module of every wheel, is Loki's under its own permission notice, stated as
+      HPND-sell-variant (see the finding).
+    finding:       >-
+      'kiwi/AssocVector.h' (Loki, (c) 2001 Andrei Alexandrescu) grants "Permission to use, copy, modify, distribute and sell this software
+      for any purpose", without the "and its documentation" of SPDX's HPND-sell-variant; its conditions and disclaimer read the same.
+      Strictly, that text is therefore not HPND-sell-variant as listed by SPDX; SPDX lists no Loki license.
+  kiwisolver:
+    licenseURL: https://GitHub.com/nucleic/kiwi/blob/main/LICENSE

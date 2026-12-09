@@ -479,3 +479,50 @@ packages:
       BSD-3-Clause license as listed by SPDX and approved by OSI and the FSF, although its terms read the same.
   colorama:
     licenseURL: https://GitHub.com/tartley/colorama/blob/master/LICENSE.txt
+
+  "mypy >=0.910, <=0.921":
+    license:       MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-3-Clause
+    justification: >-
+      The index resolves MIT ('license: MIT License' and the classifier 'MIT License'), mypy's own license. LICENSE adds that
+      'mypyc/lib-rt/pythonsupport.h', 'getargs.c' and 'getargsfast.c' are under the "PSF 2 License", reproduced as CPython's PSF, BeOpen,
+      CNRI and CWI agreements (SPDX's Python-2.0.1); the wheel ships them and compiles them into mypy's mypyc-built modules. Every wheel
+      vendors typeshed ('mypy/typeshed/LICENSE': Apache-2.0, parts MIT) and, up to 1.14.1, googletest's sources
+      ('mypyc/external/googletest', BSD-3-Clause), which only test lib-rt. Two keys up to 0.931: 0.930 adds
+      'mypyc/lib-rt/pythoncapi_compat.h' ('SPDX-License-Identifier: MIT').
+  "mypy >=0.930, <=0.931":
+    license:       MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-3-Clause
+    justification: >-
+      The index resolves MIT ('license: MIT License' and the classifier 'MIT License'), mypy's own license. LICENSE adds that
+      'mypyc/lib-rt/pythonsupport.h', 'getargs.c' and 'getargsfast.c' are under the "PSF 2 License", reproduced as CPython's PSF, BeOpen,
+      CNRI and CWI agreements (SPDX's Python-2.0.1); the wheel ships them and compiles them into mypy's mypyc-built modules. Every wheel
+      vendors typeshed ('mypy/typeshed/LICENSE': Apache-2.0, parts MIT) and, up to 1.14.1, googletest's sources
+      ('mypyc/external/googletest', BSD-3-Clause), which only test lib-rt. 0.940 relicensed the vendored
+      'mypyc/lib-rt/pythoncapi_compat.h' from MIT to 0BSD.
+  "mypy >=0.940, <=1.14.1":
+    license:       MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-3-Clause AND 0BSD
+    justification: >-
+      The index resolves MIT ('license: MIT License', from 1.7.0 'MIT', and the classifier 'MIT License'), mypy's own license. LICENSE
+      adds that 'mypyc/lib-rt/pythonsupport.h', 'getargs.c' and 'getargsfast.c' are under the "PSF 2 License", reproduced as CPython's
+      PSF, BeOpen, CNRI and CWI agreements (SPDX's Python-2.0.1); the wheel ships them and compiles them into mypy's mypyc-built modules.
+      Every wheel vendors typeshed ('mypy/typeshed/LICENSE': Apache-2.0, parts MIT), googletest's sources ('mypyc/external/googletest',
+      BSD-3-Clause), which only test lib-rt, and 'mypyc/lib-rt/pythoncapi_compat.h' (0BSD, no conditions). 1.15.0 drops googletest from
+      the wheel.
+  "mypy >=1.15.0, <=1.18.2":
+    license:       MIT AND Python-2.0.1 AND Apache-2.0 AND 0BSD
+    justification: >-
+      The index resolves MIT ('license: MIT' and the classifier 'MIT License'), mypy's own license. LICENSE adds that
+      'mypyc/lib-rt/pythonsupport.h', 'getargs.c' and 'getargsfast.c' are under the "PSF 2 License", reproduced as CPython's PSF, BeOpen,
+      CNRI and CWI agreements (SPDX's Python-2.0.1); the wheel ships them and compiles them into mypy's mypyc-built modules. Every wheel
+      vendors typeshed ('mypy/typeshed/LICENSE': Apache-2.0, parts MIT) and 'mypyc/lib-rt/pythoncapi_compat.h' (0BSD, no conditions).
+      googletest ('mypyc/external/googletest', BSD-3-Clause) is in the sdist only.
+  "mypy >=1.19.0, <=2.4.1":
+    license:       MIT AND Python-2.0.1 AND Apache-2.0 AND 0BSD AND BSD-2-Clause
+    justification: >-
+      The index resolves MIT ('license: MIT', from 1.20.0 'license_expression: MIT'), mypy's own license - from 1.20.0 although
+      'mypy/typeshed/LICENSE' is one of its license files. LICENSE adds that 'mypyc/lib-rt/pythonsupport.h', 'getargs.c' and
+      'getargsfast.c' are under the "PSF 2 License", reproduced as CPython's PSF, BeOpen, CNRI and CWI agreements (SPDX's Python-2.0.1),
+      and from 1.19.0 that 'lib-rt/base64' is under the BSD 2-Clause License; the wheel ships both. Every wheel vendors typeshed
+      ('mypy/typeshed/LICENSE': Apache-2.0, parts MIT) and 'mypyc/lib-rt/pythoncapi_compat.h' (0BSD, no conditions). googletest
+      ('mypyc/external/googletest', BSD-3-Clause) is in the sdist only.
+  mypy:
+    licenseURL: https://GitHub.com/python/mypy/blob/master/LICENSE

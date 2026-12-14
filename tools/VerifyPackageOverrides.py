@@ -45,9 +45,10 @@ it - is read from PyPI:
 A statement is verified, if pyTooling parses it - an identifier pyTooling doesn't know makes every consumer reject the
 statement -, every release its key covers has the same normalized LICENSE text and the same declarations as the newest
 release it covers, and the statement names every license declared in the source files.
-A statement naming one license is also matched against that license's SPDX matching template
+A statement naming one SPDX license is also matched against that license's SPDX matching template
 (``spdx/license-list-XML``): the newest covered release's LICENSE text must match it to its end. A compound statement
-(``A AND B``) is read by a human. Archives are read in memory; nothing is extracted.
+(``A AND B``) and a ``LicenseRef-`` statement, which SPDX publishes no template for, are read by a human. Archives are
+read in memory; nothing is extracted.
 
 Coverage: a release's license is the statement covering it, else what the index publishes. A vendored license the
 release's license doesn't name fails - a critical warning only for a release without a license file of its own, which no
@@ -131,7 +132,10 @@ SPDX_NAMESPACE = "{http://www.spdx.org/license}"
 """XML namespace of the SPDX License List's sources."""
 
 SINGLE_LICENSE = re_compile(r"^[A-Za-z0-9.+-]+$")
-"""A statement naming one license, which has a matching template."""
+"""A statement naming one license, which has a matching template - unless it's a ``LicenseRef-``."""
+
+LICENSE_REF = "LicenseRef-"
+"""Prefix of a license SPDX doesn't list: defined by the statement's justification, SPDX publishes no template for it."""
 
 SOURCE_SUFFIXES = (".py", ".pyi", ".js", ".css", ".sty", ".tex", ".c", ".h", ".cpp", ".pyx")
 """Files searched for license declarations."""
@@ -786,7 +790,9 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 
 def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -> bool:
 	"""
-	Match each statement naming one license against its SPDX template, with the newest release it covers.
+	Match each statement naming one SPDX license against its SPDX template, with the newest release it covers.
+
+	A compound statement and a ``LicenseRef-``, which SPDX publishes no template for, are reported to be read by a human.
 
 	:param verifier: Reads the templates.
 	:param reports:  A package's releases, oldest first.
@@ -802,6 +808,8 @@ def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -
 		statement = report.Statement
 		if SINGLE_LICENSE.match(statement) is None:
 			print(f"   template {statement}: compound statement - read by a human")
+		elif statement.startswith(LICENSE_REF):
+			print(f"   template {statement}: no SPDX template for a LicenseRef- - read by a human")
 		elif matchesTemplate(verifier.TemplatePattern(statement), report.LicenseText):
 			print(f"   template {statement}: matches {report.LicenseFile} of {report.Version}")
 		else:

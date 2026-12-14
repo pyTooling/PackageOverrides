@@ -17,7 +17,7 @@
 # A 'license:' key states exactly the releases 'tools/VerifyPackageOverrides.py' verified: the releases in use during the five years       #
 # before 'analysedAt' (uploaded in them, or the last one before), each with the same LICENSE text (copyright lines aside) and the same     #
 # license declarations in its source files as the newest one, and the statement names every license declared; a statement naming one       #
-# license matches that license's SPDX template. A release that can't be verified - no license file - splits the range. A newer release     #
+# SPDX license matches its SPDX template. A release that can't be verified - no license file - splits the range. A newer release           #
 # isn't covered until the file is verified again, so a build warns for it. 'licenseURL:' and 'repository:' don't depend on the version and #
 # stay under the bare name.                                                                                                                #
 #                                                                                                                                          #

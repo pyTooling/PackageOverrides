@@ -1322,3 +1322,70 @@ packages:
       'license: LGPL-2.1-or-later'); 7.0.0 publishes 'license_expression: MIT', 7.3.0 '0BSD'.
   chardet:
     licenseURL: https://GitHub.com/chardet/chardet/blob/main/LICENSE
+
+  "pyinstaller >=4.7, <=4.10":
+    license:       GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND MIT-0 AND Zlib AND LicenseRef-MSVC-Runtime
+    justification: >-
+      The index resolves GPL-2.0-only, from the classifier 'GNU General Public License v2 (GPLv2)'; 'license' is a sentence ("GPLv2-or-later
+      with a special exception which allows to use PyInstaller to build and distribute non-free programs"), no identifier. COPYING.txt
+      licenses PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception"
+      (SPDX's Bootloader-exception, whose reference text it is) and the run-time hooks ('PyInstaller/hooks/rthooks') under the Apache
+      License 2.0; it reproduces both licenses. The source files declare the same ('SPDX-License-Identifier: (GPL-2.0-or-later WITH
+      Bootloader-exception)', 'Apache-2.0'). Every wheel ships 'PyInstaller/lib/modulegraph', a modified copy of modulegraph 0.17 without a
+      license file; upstream's LICENSE is the MIT No Attribution text (MIT-0), though modulegraph publishes 'MIT'. The bootloaders of the
+      Windows wheels ('PyInstaller/bootloader/Windows-*/run*.exe') compile in the bundled zlib 1.2.11 (Zlib; zlib.h's notice) and link
+      Microsoft's C runtime statically: they import only system DLLs (LicenseRef-MSVC-Runtime, Microsoft's terms for redistributing the
+      Visual C++ runtime, as stated for pillow). The Linux and macOS bootloaders link the system's zlib dynamically. 5.0 corrects
+      COPYING.txt's "these file".
+  "pyinstaller >=5.0, <=5.7.0":
+    license:       GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND MIT-0 AND Zlib AND LicenseRef-MSVC-Runtime
+    justification: >-
+      The index resolves GPL-2.0-only, from the classifier 'GNU General Public License v2 (GPLv2)'; 'license' is a sentence ("GPLv2-or-later
+      with a special exception which allows to use PyInstaller to build and distribute non-free programs"), no identifier. COPYING.txt
+      licenses PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception"
+      (SPDX's Bootloader-exception, whose reference text it is) and the run-time hooks ('PyInstaller/hooks/rthooks') under the Apache
+      License 2.0; it reproduces both licenses. The source files declare the same ('SPDX-License-Identifier: (GPL-2.0-or-later WITH
+      Bootloader-exception)', 'Apache-2.0'). Every wheel ships 'PyInstaller/lib/modulegraph', a modified copy of modulegraph 0.17 without a
+      license file; upstream's LICENSE is the MIT No Attribution text (MIT-0), though modulegraph publishes 'MIT'. The bootloaders of the
+      Windows wheels ('PyInstaller/bootloader/Windows-*/run*.exe', from 5.7.0 also ARM64) compile in the bundled zlib (1.2.11, from 5.1
+      1.2.12, from 5.6 1.2.13; Zlib, zlib.h's notice) and link Microsoft's C runtime statically: they import only system DLLs
+      (LicenseRef-MSVC-Runtime, Microsoft's terms for redistributing the Visual C++ runtime, as stated for pillow). The Linux and macOS
+      bootloaders link the system's zlib dynamically. 5.8.0 adds the MIT License as an alternative for 'PyInstaller/isolated' to
+      COPYING.txt.
+  "pyinstaller >=5.8.0, <=6.22.2":
+    license:       >-
+      GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND (GPL-2.0-or-later WITH Bootloader-exception OR MIT) AND MIT-0 AND
+      Zlib AND LicenseRef-MSVC-Runtime
+    justification: >-
+      The index resolves GPL-2.0-only, from the classifier 'GNU General Public License v2 (GPLv2)'; 'license' is a sentence ("GPLv2-or-later
+      with a special exception which allows to use PyInstaller to build and distribute non-free programs"), no identifier. COPYING.txt
+      licenses PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception"
+      (SPDX's Bootloader-exception, whose reference text it is), the run-time hooks ('PyInstaller/hooks/rthooks', from 6.0.0 also the
+      run-time modules in 'PyInstaller/fake-modules') under the Apache License 2.0, and 'PyInstaller/isolated' "additionally" under the MIT
+      License, "GPL 2.0 or MIT terms" at the recipient's choice; it reproduces all three licenses. The source files declare the same
+      ('SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)', 'Apache-2.0', '(GPL-2.0-or-later WITH Bootloader-exception
+      OR MIT)'). Every wheel ships 'PyInstaller/lib/modulegraph', a modified copy of modulegraph 0.17 without a license file; upstream's
+      LICENSE is the MIT No Attribution text (MIT-0), though modulegraph publishes 'MIT'. The bootloaders of the Windows wheels
+      ('PyInstaller/bootloader/Windows-*/run*.exe') compile in the bundled zlib (1.2.13, from 6.4.0 1.3.1, from 6.20.0 1.3.2; Zlib, zlib.h's
+      notice) and link Microsoft's C runtime statically: they import only system DLLs (LicenseRef-MSVC-Runtime, Microsoft's terms for
+      redistributing the Visual C++ runtime, as stated for pillow). The Linux and macOS bootloaders link the system's zlib dynamically.
+      6.22.3 adds a paragraph on 'PyInstaller/fake-modules' to COPYING.txt.
+  "pyinstaller >=6.22.3, <=6.22.3":
+    license:       >-
+      GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND (GPL-2.0-or-later WITH Bootloader-exception OR MIT) AND MIT-0 AND
+      Zlib AND LicenseRef-MSVC-Runtime
+    justification: >-
+      The index resolves GPL-2.0-only, from the classifier 'GNU General Public License v2 (GPLv2)'; 'license' is a sentence ("GPLv2-or-later
+      with a special exception which allows to use PyInstaller to build and distribute non-free programs"), no identifier. COPYING.txt
+      licenses PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception"
+      (SPDX's Bootloader-exception, whose reference text it is), the run-time hooks ('PyInstaller/hooks/rthooks') and, from this release
+      named there too, the run-time modules in 'PyInstaller/fake-modules' under the Apache License 2.0, and 'PyInstaller/isolated'
+      "additionally" under the MIT License, "GPL 2.0 or MIT terms" at the recipient's choice; it reproduces all three licenses. The source
+      files declare the same ('SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)', 'Apache-2.0', '(GPL-2.0-or-later
+      WITH Bootloader-exception OR MIT)'). Every wheel ships 'PyInstaller/lib/modulegraph', a modified copy of modulegraph 0.17 without a
+      license file; upstream's LICENSE is the MIT No Attribution text (MIT-0), though modulegraph publishes 'MIT'. The bootloaders of the
+      Windows wheels ('PyInstaller/bootloader/Windows-*/run*.exe') compile in the bundled zlib 1.3.2 (Zlib, zlib.h's notice) and link
+      Microsoft's C runtime statically: they import only system DLLs (LicenseRef-MSVC-Runtime, Microsoft's terms for redistributing the
+      Visual C++ runtime, as stated for pillow). The Linux and macOS bootloaders link the system's zlib dynamically.
+  pyinstaller:
+    licenseURL: https://GitHub.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt

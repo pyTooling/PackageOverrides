@@ -103,7 +103,7 @@ EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
 """A license identifier in an SPDX expression; the operators ``AND``, ``OR`` and ``WITH`` are dropped by the caller."""
 
 DECLARATIONS = {
-	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*([^\s*#]+)"),
+	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*\(?([^\s*#()]+)"),
 	"0BSD":     re_compile(r"(?<!['\"])\b0BSD\b(?!['\"])|Zero[- ]Clause BSD|BSD Zero[- ]Clause", IGNORECASE),
 	"Apache":   re_compile(r"Apache License,? Version", IGNORECASE),
 	"GPL":      re_compile(r"GNU General Public License", IGNORECASE),

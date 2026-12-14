@@ -326,13 +326,14 @@ def normalizeEquivalents(text: str) -> str:
 	"""
 	Unify the characters SPDX's matching guidelines consider equivalent.
 
-	Every kind of quotation mark becomes ``"`` - TeX-style (two backticks, two apostrophes), typographic and single ones -
-	and the copyright symbol (U+00A9) becomes ``(c)``.
+	Every kind of quotation mark becomes ``"`` - TeX-style (two backticks, two apostrophes), typographic and single ones,
+	a single backtick too (the GNU licenses quote ```Frob'``) - and the copyright symbol (U+00A9) becomes ``(c)``. A
+	backtick left in a license text would be dropped as Markdown markup, while the template keeps it.
 
 	:param text: A license text, or a template's literal text.
 	:returns:    The text with one form of each.
 	"""
-	return re_sub("``|''|[\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text).replace("\u00a9", "(c)")
+	return re_sub("``|''|[`\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text).replace("\u00a9", "(c)")
 
 
 def templateText(text: str) -> str:

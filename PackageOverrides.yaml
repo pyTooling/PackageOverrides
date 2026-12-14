@@ -1270,3 +1270,20 @@ packages:
       contributors may be used to endorse or promote products ...", makes it BSD-3-Clause.
   doubly-py-linked-list:
     licenseURL: https://GitHub.com/k0nze/doubly_py_linked_list/blob/main/LICENSE
+
+  "multidict >=6.2.0, <=6.7.1":
+    license:       Apache-2.0 AND 0BSD
+    justification: >-
+      Up to 6.5.1 the index resolves Apache-2.0 ('license: Apache 2' and the classifier 'Apache Software License'), from 6.6.2 nothing
+      ('license: Apache License 2.0', the license's name, without a classifier). LICENSE is the Apache License 2.0's notice ("Licensed
+      under the Apache License, Version 2.0 ..."), not its text. From 6.2.0 '_multidict.c', the extension module of every binary wheel,
+      includes 'multidict/_multilib/pythoncapi_compat.h' ('SPDX-License-Identifier: 0BSD'). 6.8.0 replaces the notice by the license's
+      text.
+  "multidict >=6.8.0, <=7.2.1":
+    license:       Apache-2.0 AND 0BSD
+    justification: >-
+      6.8.0 to 7.0.0 publish 'license: Apache License 2.0', the license's name, without a classifier; from 7.1.0 the index resolves
+      Apache-2.0 ('license_expression: Apache-2.0'). LICENSE is the Apache License 2.0. '_multidict.c', the extension module of every
+      binary wheel, includes 'multidict/_multilib/pythoncapi_compat.h' ('SPDX-License-Identifier: 0BSD').
+  multidict:
+    licenseURL: https://GitHub.com/aio-libs/multidict/blob/master/LICENSE

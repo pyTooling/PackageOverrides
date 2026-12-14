@@ -131,6 +131,12 @@ SPDX_TEMPLATE_URL = "https://raw.githubusercontent.com/spdx/license-list-XML/mai
 SPDX_NAMESPACE = "{http://www.spdx.org/license}"
 """XML namespace of the SPDX License List's sources."""
 
+FSF_ADDRESS = re_compile(r"51\s+Franklin\s+Street,\s+Fifth\s+Floor,\s+Boston,\s+MA\s+02110-1301,?\s+USA")
+"""The Free Software Foundation's address, as a template writes it literally."""
+
+FSF_ADDRESS_PATTERN = ".{54,64}"
+"""Any address in its place, the pattern of SPDX's ``freeSoftwareFoundationAddress`` alternative (GPL-2.0)."""
+
 SINGLE_LICENSE = re_compile(r"^[A-Za-z0-9.+-]+$")
 """A statement naming one license, which has a matching template - unless it's a ``LicenseRef-``."""
 
@@ -341,12 +347,14 @@ def templateText(text: str) -> str:
 	Translate a template's literal text into a regular expression, normalized like a license text.
 
 	Equivalent characters are unified (:func:`normalizeEquivalents`); separator lines (``-------``) are dropped, as they are
-	from a license text.
+	from a license text. The Free Software Foundation's address matches any address of its length, as SPDX's GPL-2.0
+	templates write it (``<alt name="freeSoftwareFoundationAddress">``) and its LGPL-2.0 and LGPL-2.1 templates don't.
 
 	:param text: Literal text of the template.
 	:returns:    The escaped text.
 	"""
-	return re_escape(re_sub(r"[-=_*~]{3,}", "", normalizeEquivalents(text)))
+	pieces = FSF_ADDRESS.split(re_sub(r"[-=_*~]{3,}", "", normalizeEquivalents(text)))
+	return FSF_ADDRESS_PATTERN.join(re_escape(piece) for piece in pieces)
 
 
 def templatePattern(element: Element) -> str:

@@ -1261,3 +1261,12 @@ packages:
     justification: >-
       2.9.1 to 2.12.1 publish neither 'project_urls' nor a homepage.
     licenseURL:    https://GitHub.com/c0fec0de/anytree/blob/main/LICENSE
+
+  "doubly-py-linked-list >=1.0.0, <=1.1.2":
+    license:       BSD-3-Clause
+    justification: >-
+      'license' holds LICENSE's whole text, and the classifier 'BSD License' names BSD-2-Clause, -3-Clause and -4-Clause at once.
+      LICENSE is the BSD 3-Clause License: its third condition, "Neither the name of the copyright holder nor the names of its
+      contributors may be used to endorse or promote products ...", makes it BSD-3-Clause.
+  doubly-py-linked-list:
+    licenseURL: https://GitHub.com/k0nze/doubly_py_linked_list/blob/main/LICENSE

@@ -1287,3 +1287,22 @@ packages:
       binary wheel, includes 'multidict/_multilib/pythoncapi_compat.h' ('SPDX-License-Identifier: 0BSD').
   multidict:
     licenseURL: https://GitHub.com/aio-libs/multidict/blob/master/LICENSE
+
+  "itertree >=0.8.2, <=0.8.2":
+    license:       MIT AND Apache-2.0
+    justification: >-
+      The index resolves MIT ('license: MIT' and the classifier 'MIT License'), itertree's own license. The wheel also installs
+      'itertree/examples/pytoolingtree.py', a copy of pyTooling's tree module under the Apache License 2.0 ('SPDX-License-Identifier:
+      Apache-2.0'). 1.0.1 drops it.
+  "itertree >=1.0.1, <=1.1.3":
+    license:       LicenseRef-MIT-with-human-protect-patch
+    justification: >-
+      The index resolves MIT ('license: MIT' and the classifier 'MIT License'). LICENSE and every module's header are "The MIT License
+      (MIT) incl. human protect patch": MIT's text with a condition inserted after the grant, "The program and its derivative work will
+      neither be modified or executed to harm any human being nor through inaction permit any human being to be harmed." 1.2.0 returns to
+      the MIT License.
+    finding:       >-
+      The "human protect patch" restricts how the program may be used, which the MIT License doesn't: these releases aren't under the MIT
+      License the index publishes, nor under any license SPDX lists.
+  itertree:
+    licenseURL: https://GitHub.com/BR1py/itertree/blob/main/LICENSE

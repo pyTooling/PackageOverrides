@@ -1248,3 +1248,16 @@ packages:
 
   treelib:
     licenseURL: https://GitHub.com/caesar0301/treelib/blob/master/LICENSE
+
+  "anytree >=2.8.0, <=2.13.0":
+    license:       Apache-2.0
+    justification: >-
+      2.8.0 publishes 'license: Apache 2.0', a name, without a classifier; 2.9.0 'license: MIT' with the classifier 'MIT License'; 2.9.1
+      to 2.11.1 'license: Apache 2.0' with the classifier 'Other/Proprietary License', which reads as proprietary; 2.13.0 nothing at all.
+      Only 2.11.2 to 2.12.1 publish 'Apache-2.0' with the classifier 'Apache Software License'. LICENSE is the Apache License 2.0 in all
+      eleven releases.
+  anytree:
+    repository:    https://GitHub.com/c0fec0de/anytree
+    justification: >-
+      2.9.1 to 2.12.1 publish neither 'project_urls' nor a homepage.
+    licenseURL:    https://GitHub.com/c0fec0de/anytree/blob/main/LICENSE

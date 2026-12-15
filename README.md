@@ -47,9 +47,12 @@ verified:
 * the releases in use during the five years before `analysedAt` - uploaded in them, or the last one before,
 * each with the same LICENSE text (copyright lines aside) and the same license declarations in its source files as
   the newest one,
-* the statement names every license declared in the source files, and
-* a statement naming one license matches that license's
-  [SPDX matching template](https://github.com/spdx/license-list-XML).
+* the statement names every license declared in the source files,
+* pyTooling parses the statement - every identifier is one `pyTooling.Licensing` knows, else every consumer rejects
+  it, and
+* a statement naming one SPDX license matches that license's
+  [SPDX matching template](https://github.com/spdx/license-list-XML). A `LicenseRef-` names a text SPDX doesn't list:
+  SPDX publishes no template for it, its justification defines it, and a human reads it.
 
 A key is written `"<package> >=<oldest>, <=<newest>"`. A release that can't be verified - it ships no license file -
 splits the range into two keys. A newer release isn't covered until the file is verified again, so a build warns for

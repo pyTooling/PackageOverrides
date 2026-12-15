@@ -1238,3 +1238,10 @@ packages:
       the latest); no file in the wheel states it.
   lxml:
     licenseURL: https://GitHub.com/lxml/lxml/blob/master/LICENSE.txt
+
+  pytest-benchmark:
+    repository:    https://GitHub.com/ionelmc/pytest-benchmark
+    justification: >-
+      From 5.2.0 'project_urls' names the repository 'Sources', which isn't one of the keys read as the repository ('Source', 'Source
+      Code', 'Repository', ...), and no longer names a homepage, which pointed at the repository up to 5.1.0.
+    licenseURL:    https://GitHub.com/ionelmc/pytest-benchmark/blob/master/LICENSE

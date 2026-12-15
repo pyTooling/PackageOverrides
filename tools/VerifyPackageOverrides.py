@@ -45,9 +45,10 @@ it - is read from PyPI:
 A statement is verified, if pyTooling parses it - an identifier pyTooling doesn't know makes every consumer reject the
 statement -, every release its key covers has the same normalized LICENSE text and the same declarations as the newest
 release it covers, and the statement names every license declared in the source files.
-A statement naming one license is also matched against that license's SPDX matching template
+A statement naming one SPDX license is also matched against that license's SPDX matching template
 (``spdx/license-list-XML``): the newest covered release's LICENSE text must match it to its end. A compound statement
-(``A AND B``) is read by a human. Archives are read in memory; nothing is extracted.
+(``A AND B``) and a ``LicenseRef-`` statement, which SPDX publishes no template for, are read by a human. Archives are
+read in memory; nothing is extracted.
 
 Coverage: a release's license is the statement covering it, else what the index publishes. A vendored license the
 release's license doesn't name fails - a critical warning only for a release without a license file of its own, which no
@@ -102,7 +103,7 @@ EXPRESSION_TOKEN = re_compile(r"[A-Za-z0-9.+-]+")
 """A license identifier in an SPDX expression; the operators ``AND``, ``OR`` and ``WITH`` are dropped by the caller."""
 
 DECLARATIONS = {
-	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*([^\s*#]+)"),
+	"SPDX":     re_compile(r"SPDX-License-Identifier:\s*\(?([^\s*#()]+)"),
 	"0BSD":     re_compile(r"(?<!['\"])\b0BSD\b(?!['\"])|Zero[- ]Clause BSD|BSD Zero[- ]Clause", IGNORECASE),
 	"Apache":   re_compile(r"Apache License,? Version", IGNORECASE),
 	"GPL":      re_compile(r"GNU General Public License", IGNORECASE),
@@ -130,8 +131,17 @@ SPDX_TEMPLATE_URL = "https://raw.githubusercontent.com/spdx/license-list-XML/mai
 SPDX_NAMESPACE = "{http://www.spdx.org/license}"
 """XML namespace of the SPDX License List's sources."""
 
+FSF_ADDRESS = re_compile(r"51\s+Franklin\s+Street,\s+Fifth\s+Floor,\s+Boston,\s+MA\s+02110-1301,?\s+USA")
+"""The Free Software Foundation's address, as a template writes it literally."""
+
+FSF_ADDRESS_PATTERN = ".{54,64}"
+"""Any address in its place, the pattern of SPDX's ``freeSoftwareFoundationAddress`` alternative (GPL-2.0)."""
+
 SINGLE_LICENSE = re_compile(r"^[A-Za-z0-9.+-]+$")
-"""A statement naming one license, which has a matching template."""
+"""A statement naming one license, which has a matching template - unless it's a ``LicenseRef-``."""
+
+LICENSE_REF = "LicenseRef-"
+"""Prefix of a license SPDX doesn't list: defined by the statement's justification, SPDX publishes no template for it."""
 
 SOURCE_SUFFIXES = (".py", ".pyi", ".js", ".css", ".sty", ".tex", ".c", ".h", ".cpp", ".pyx")
 """Files searched for license declarations."""
@@ -322,13 +332,14 @@ def normalizeEquivalents(text: str) -> str:
 	"""
 	Unify the characters SPDX's matching guidelines consider equivalent.
 
-	Every kind of quotation mark becomes ``"`` - TeX-style (two backticks, two apostrophes), typographic and single ones -
-	and the copyright symbol (U+00A9) becomes ``(c)``.
+	Every kind of quotation mark becomes ``"`` - TeX-style (two backticks, two apostrophes), typographic and single ones,
+	a single backtick too (the GNU licenses quote ```Frob'``) - and the copyright symbol (U+00A9) becomes ``(c)``. A
+	backtick left in a license text would be dropped as Markdown markup, while the template keeps it.
 
 	:param text: A license text, or a template's literal text.
 	:returns:    The text with one form of each.
 	"""
-	return re_sub("``|''|[\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text).replace("\u00a9", "(c)")
+	return re_sub("``|''|[`\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f']", '"', text).replace("\u00a9", "(c)")
 
 
 def templateText(text: str) -> str:
@@ -336,12 +347,14 @@ def templateText(text: str) -> str:
 	Translate a template's literal text into a regular expression, normalized like a license text.
 
 	Equivalent characters are unified (:func:`normalizeEquivalents`); separator lines (``-------``) are dropped, as they are
-	from a license text.
+	from a license text. The Free Software Foundation's address matches any address of its length, as SPDX's GPL-2.0
+	templates write it (``<alt name="freeSoftwareFoundationAddress">``) and its LGPL-2.0 and LGPL-2.1 templates don't.
 
 	:param text: Literal text of the template.
 	:returns:    The escaped text.
 	"""
-	return re_escape(re_sub(r"[-=_*~]{3,}", "", normalizeEquivalents(text)))
+	pieces = FSF_ADDRESS.split(re_sub(r"[-=_*~]{3,}", "", normalizeEquivalents(text)))
+	return FSF_ADDRESS_PATTERN.join(re_escape(piece) for piece in pieces)
 
 
 def templatePattern(element: Element) -> str:
@@ -786,7 +799,9 @@ def printCoverage(verifier: Verifier, name: str, reports: Iterable[ReleaseReport
 
 def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -> bool:
 	"""
-	Match each statement naming one license against its SPDX template, with the newest release it covers.
+	Match each statement naming one SPDX license against its SPDX template, with the newest release it covers.
+
+	A compound statement and a ``LicenseRef-``, which SPDX publishes no template for, are reported to be read by a human.
 
 	:param verifier: Reads the templates.
 	:param reports:  A package's releases, oldest first.
@@ -802,6 +817,8 @@ def printTemplateMatches(verifier: Verifier, reports: Iterable[ReleaseReport]) -
 		statement = report.Statement
 		if SINGLE_LICENSE.match(statement) is None:
 			print(f"   template {statement}: compound statement - read by a human")
+		elif statement.startswith(LICENSE_REF):
+			print(f"   template {statement}: no SPDX template for a LicenseRef- - read by a human")
 		elif matchesTemplate(verifier.TemplatePattern(statement), report.LicenseText):
 			print(f"   template {statement}: matches {report.LicenseFile} of {report.Version}")
 		else:

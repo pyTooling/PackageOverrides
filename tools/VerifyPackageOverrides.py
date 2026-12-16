@@ -57,12 +57,19 @@ a vendored license file no template identifies, a component in a wheel's vendor 
 without a license file of its own, and a LICENSE file not matching the template of the single license the index
 resolves are reported as warnings, for a human to read.
 
-Exit code 0: every statement is verified, every vendored license named. Exit code 1: otherwise.
+Texts: every ``justification`` and ``finding`` is Markdown restricted to a subset - paragraphs, unordered lists, inline
+code, italic, bold and links. Any other construct, like a heading, an ordered list or raw HTML, fails; the entry's key
+and the construct are reported. ``--offline`` checks only the texts and that pyTooling parses every statement, without
+reading PyPI.
+
+Exit code 0: every statement is verified, every vendored license named, every text in the subset. Exit code 1:
+otherwise.
 
 Usage::
 
    python tools/VerifyPackageOverrides.py PackageOverrides.yaml
    python tools/VerifyPackageOverrides.py --years 5 --cache .cache/overrides PackageOverrides.yaml
+   python tools/VerifyPackageOverrides.py --offline PackageOverrides.yaml
 """
 from argparse                    import ArgumentParser
 from dataclasses                 import dataclass, field
@@ -78,10 +85,12 @@ from typing                      import Any, Iterable, Optional as Nullable
 from xml.etree.ElementTree       import Element, fromstring as xml_fromstring
 from zipfile                     import ZipFile
 
+from markdown_it                 import MarkdownIt
 from packaging.version           import InvalidVersion, Version
 from requests                    import HTTPError, Session
 from ruamel.yaml                 import YAML
 
+from pyTooling.Common            import getFullyQualifiedName
 from pyTooling.Dependency.Python import LicenseOverrides
 from pyTooling.Licensing         import LicenseExpression, LicenseExpressionError, LICENSES_BY_CLASSIFIER, SPDX_INDEX
 from pyTooling.Versioning        import SemanticVersion
@@ -145,6 +154,40 @@ LICENSE_REF = "LicenseRef-"
 
 SOURCE_SUFFIXES = (".py", ".pyi", ".js", ".css", ".sty", ".tex", ".c", ".h", ".cpp", ".pyx")
 """Files searched for license declarations."""
+
+TEXT_FIELDS = ("justification", "finding")
+"""Fields of an entry holding a text in Markdown, restricted to :data:`MARKDOWN_SUBSET`."""
+
+MARKDOWN = MarkdownIt("commonmark").enable(["table", "strikethrough"]).disable("text_join")
+"""
+Markdown parser of the texts.
+
+Tables and strikethrough aren't CommonMark: enabled to be reported. Escapes and entities stay tokens of their own
+(``text_join`` disabled), to be reported too.
+"""
+
+MARKDOWN_SUBSET = frozenset((
+	"paragraph_open", "paragraph_close", "bullet_list_open", "bullet_list_close", "list_item_open", "list_item_close",
+	"inline", "text", "softbreak", "code_inline", "em_open", "em_close", "strong_open", "strong_close", "link_open",
+	"link_close"
+))
+"""Tokens a text may consist of: paragraphs, unordered lists, inline code, italic, bold and links."""
+
+MARKDOWN_CONSTRUCTS = {
+	"heading":      "a heading",
+	"ordered_list": "an ordered list",
+	"code_block":   "an indented code block",
+	"fence":        "a fenced code block",
+	"blockquote":   "a block quote",
+	"hr":           "a thematic break",
+	"html_block":   "raw HTML",
+	"html_inline":  "raw HTML",
+	"image":        "an image",
+	"table":        "a table",
+	"s":            "strikethrough",
+	"hardbreak":    "a hard line break",
+}
+"""Name of a construct outside the subset, per token type without ``_open``; others are named by their token type."""
 
 
 @dataclass
@@ -474,6 +517,62 @@ def matchesTemplate(template: Nullable[tuple[Pattern[str], str]], licenseText: s
 	return pattern.match(normalized) is not None
 
 
+def findTextViolations(text: str) -> list[str]:
+	"""
+	Return the Markdown constructs of a text outside the subset :data:`MARKDOWN_SUBSET`.
+
+	:param text: The text of a ``justification`` or ``finding``.
+	:returns:    One description per construct found, in order of appearance, with the first line of its block in the text.
+	"""
+	violations = []
+	line =       1
+	for token in MARKDOWN.parse(text):
+		if token.map is not None:
+			line = token.map[0] + 1
+
+		for inner in (token, *(token.children or ())):
+			if inner.type in MARKDOWN_SUBSET or inner.type.endswith("_close"):
+				continue
+
+			if inner.type == "text_special":
+				construct = f"an {'escape' if inner.info == 'escape' else 'HTML entity'} '{inner.markup}'"
+			else:
+				construct = MARKDOWN_CONSTRUCTS.get(inner.type.removesuffix("_open"), f"'{inner.type}'")
+			violations.append(f"{construct} (line {line})")
+
+	return violations
+
+
+def checkTexts(packages: dict[str, Any]) -> bool:
+	"""
+	Check every ``justification`` and ``finding`` of an override file: a string in the Markdown subset.
+
+	A violation is reported as a GitHub Actions error annotation naming the entry's key, the field and the construct.
+
+	:param packages: The ``packages`` node of the override file.
+	:returns:        ``True``, if every text is a string in the subset.
+	"""
+	checked =    0
+	violations = 0
+	for key, entry in packages.items():
+		for fieldName in TEXT_FIELDS:
+			if (text := (entry or {}).get(fieldName, None)) is None:
+				continue
+
+			checked += 1
+			if not isinstance(text, str):
+				print(f"::error title=TextFormat::{key}: '{fieldName}' isn't a string, but of type '{getFullyQualifiedName(text)}'.")
+				violations += 1
+				continue
+
+			for violation in findTextViolations(text):
+				print(f"::error title=TextFormat::{key}: '{fieldName}' uses {violation}, which isn't in the Markdown subset.")
+				violations += 1
+
+	print(f"texts: {checked} checked, {violations} violation(s) of the Markdown subset")
+	return violations == 0
+
+
 def findSourceDeclarations(members: dict[str, bytes]) -> frozenset[str]:
 	"""
 	Return the license declarations found in an archive's source files.
@@ -673,14 +772,16 @@ class Verifier:
 		return report
 
 
-def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -> bool:
+def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path, offline: bool = False) -> bool:
 	"""
-	Verify every license statement of an override file and print a report per package.
+	Verify every license statement and every text of an override file and print a report per package.
 
 	:param overrideFile: The override file.
 	:param windowStart:  Start of the window of releases in use.
 	:param cache:        Directory of downloaded archives.
-	:returns:            ``True``, if every statement is verified.
+	:param offline:      Optional, check only the texts and that every statement parses, without reading PyPI. Default:
+	                     ``False``.
+	:returns:            ``True``, if every statement is verified and every text is in the Markdown subset.
 	"""
 	overrides = LicenseOverrides.FromFile(overrideFile)
 	packages =  YAML(typ="safe").load(overrideFile).get("packages", None) or {}
@@ -689,7 +790,7 @@ def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -
 	# Every package the file names, by the name the override file's own key parser reads.
 	names = dict.fromkeys(LicenseOverrides._SplitKey(key)[0] for key in packages)
 
-	verified = True
+	verified = checkTexts(packages)
 	for key, entry in packages.items():
 		if (statement := (entry or {}).get("license", None)) is not None:
 			try:
@@ -697,6 +798,9 @@ def verifyOverrideFile(overrideFile: Path, windowStart: datetime, cache: Path) -
 			except (LicenseExpressionError, ValueError) as ex:
 				print(f"::error title=UnparsableStatement::{key}: {ex}")
 				verified = False
+
+	if offline:
+		return verified
 
 	for name in names:
 		licenseFileName = PurePosixPath(overrides.LicenseURLOf(name) or "").name
@@ -900,10 +1004,15 @@ def main() -> None:
 		default=Path(gettempdir()) / "pyTooling-VerifyPackageOverrides",
 		help="Directory of downloaded archives."
 	)
+	parser.add_argument(
+		"--offline",
+		action="store_true",
+		help="Check only the texts and that every statement parses, without reading PyPI."
+	)
 	arguments = parser.parse_args()
 
 	windowStart = datetime.now(timezone.utc) - timedelta(days=365 * arguments.years)
-	sys_exit(0 if verifyOverrideFile(arguments.overrideFile, windowStart, arguments.cache) else 1)
+	sys_exit(0 if verifyOverrideFile(arguments.overrideFile, windowStart, arguments.cache, arguments.offline) else 1)
 
 
 if __name__ == "__main__":

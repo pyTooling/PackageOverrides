@@ -88,6 +88,7 @@ packages:
     license:       BSD-3-Clause
     justification: |-
       Package `cycler` specifies only the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and `BSD-4-Clause` at once.
+
       0.12 adds a `license` field quoting the start of `LICENSE`, which isn't an identifier.
 
       `LICENSE` carries the third condition, "Neither the name of the matplotlib project nor the names of its contributors may be used to
@@ -189,7 +190,9 @@ packages:
     license:       BSD-2-Clause
     justification: |-
       Package `sphinxcontrib-jsmath` specifies only the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and
-      `BSD-4-Clause` at once. 1.0.1 adds a free-text `license: BSD`, which is no less ambiguous.
+      `BSD-4-Clause` at once.
+
+      1.0.1 adds a free-text `license: BSD`, which is no less ambiguous.
 
       `LICENCE.rst` (`LICENSE` before 2.0.0) carries the same two-condition text as Sphinx itself, which declares `BSD-2-Clause`.
   sphinxcontrib-jsmath:
@@ -401,158 +404,230 @@ packages:
 
   "setuptools >=59.5.0, <=60.6.0":
     license:       MIT AND (Apache-2.0 OR BSD-2-Clause)
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more: packaging
-      (Apache-2.0 OR BSD-2-Clause); the other vendored packages are MIT. packaging is dual licensed (its LICENSE).
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * the other vendored packages: `MIT`
   "setuptools >=60.7.0, <=60.7.1":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause)
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-resources (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); the other vendored packages are MIT. packaging is dual
-      licensed (its LICENSE).
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-resources`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * the other vendored packages: `MIT`
   "setuptools >=60.8.0, <=60.8.2":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause)
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata, importlib-resources (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); the other vendored packages are MIT.
-      packaging is dual licensed (its LICENSE).
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata` and `importlib-resources`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * the other vendored packages: `MIT`
   "setuptools >=60.9.0, <=60.10.0":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND Python-2.0.1
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata, importlib-resources (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); typing-extensions (Python-2.0.1); the
-      other vendored packages are MIT. packaging is dual licensed (its LICENSE); typing-extensions as stated for it here.
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata` and `importlib-resources`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `typing-extensions`: `Python-2.0.1`, as stated for it in this file
+      * the other vendored packages: `MIT`
   "setuptools >=61.0.0, <=69.5.1":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND Python-2.0.1
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata, importlib-resources (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); typing-extensions (Python-2.0.1); the
-      other vendored packages are MIT. packaging is dual licensed (its LICENSE); typing-extensions as stated for it here.
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata` and `importlib-resources`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `typing-extensions`: `Python-2.0.1`, as stated for it in this file
+      * the other vendored packages: `MIT`
   "setuptools >=70.0.0, <=70.3.0":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause)
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata, importlib-resources (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); the other vendored packages are MIT.
-      packaging is dual licensed (its LICENSE).
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata` and `importlib-resources`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * the other vendored packages: `MIT`
   "setuptools >=71.0.0, <=75.3.4":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND LGPL-3.0-only AND Python-2.0.1 AND 0BSD
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata, importlib-resources (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); autocommand (LGPL-3.0-only);
-      typing-extensions (Python-2.0.1 AND 0BSD); the other vendored packages are MIT. packaging is dual licensed (its LICENSE);
-      typing-extensions as stated for it here.
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata` and `importlib-resources`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `autocommand`: `LGPL-3.0-only`
+      * `typing-extensions`: `Python-2.0.1 AND 0BSD`, as stated for it in this file
+      * the other vendored packages: `MIT`
   "setuptools >=75.4.0, <=80.2.0":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND LGPL-3.0-only AND Python-2.0.1 AND 0BSD
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); autocommand (LGPL-3.0-only); typing-extensions (Python-2.0.1
-      AND 0BSD); the other vendored packages are MIT. packaging is dual licensed (its LICENSE); typing-extensions as stated for it here.
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `autocommand`: `LGPL-3.0-only`
+      * `typing-extensions`: `Python-2.0.1 AND 0BSD`, as stated for it in this file
+      * the other vendored packages: `MIT`
   "setuptools >=80.6.0, <=80.7.1":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND LGPL-3.0-only AND Python-2.0.1 AND 0BSD
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); autocommand (LGPL-3.0-only); typing-extensions (Python-2.0.1
-      AND 0BSD); the other vendored packages are MIT. packaging is dual licensed (its LICENSE); typing-extensions as stated for it here.
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `autocommand`: `LGPL-3.0-only`
+      * `typing-extensions`: `Python-2.0.1 AND 0BSD`, as stated for it in this file
+      * the other vendored packages: `MIT`
   "setuptools >=80.8.0, <=80.9.0":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND LGPL-3.0-only AND Python-2.0.1 AND 0BSD
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); autocommand (LGPL-3.0-only); typing-extensions (Python-2.0.1
-      AND 0BSD); the other vendored packages are MIT. packaging is dual licensed (its LICENSE); typing-extensions as stated for it here.
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `autocommand`: `LGPL-3.0-only`
+      * `typing-extensions`: `Python-2.0.1 AND 0BSD`, as stated for it in this file
+      * the other vendored packages: `MIT`
   "setuptools >=80.10.1, <=84.2.1":
     license:       MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND LGPL-3.0-only
-    justification: >-
-      The index publishes at most MIT, setuptools' own license (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
-      importlib-metadata (Apache-2.0); packaging (Apache-2.0 OR BSD-2-Clause); autocommand (LGPL-3.0-only); the other vendored packages are
-      MIT. packaging is dual licensed (its LICENSE).
+    justification: |-
+      The index publishes at most `MIT`, the license of `setuptools` itself (nothing from 78.1.1 to 80.2.0), but the wheel vendors more:
+
+      * `importlib-metadata`: `Apache-2.0`
+      * `packaging`: `Apache-2.0 OR BSD-2-Clause`, dual licensed (see its `LICENSE`)
+      * `autocommand`: `LGPL-3.0-only`
+      * the other vendored packages: `MIT`
   setuptools:
     licenseURL: https://GitHub.com/pypa/setuptools/blob/main/LICENSE
 
   "docutils >=0.22, <=0.23.1":
     license:       0BSD AND BSD-2-Clause AND BSD-3-Clause
-    justification: >-
-      Three License classifiers at once (BSD, GPL, Public Domain) and no 'license' field. COPYING: the majority of files are public domain
-      and need no identifier; 'smartquotes.py' is BSD-2-Clause, based on SmartyPants' BSD-3-Clause (see the finding); 'math2html.py' and
-      'math.css' were GPL-3.0-or-later (eLyXer), relicensed by their author as BSD-2-Clause; the one GPL file left,
-      'tools/editors/emacs/rst.el', isn't in the wheel. 'docutils/utils/_roman_numerals.py' declares 0BSD in its header (see the finding).
-    finding:       >-
-      'smartquotes.py' is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
-      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the BSD-3-Clause license as listed by
-      SPDX and approved by OSI and the FSF, although its terms read the same. 'docutils/utils/_roman_numerals.py' is "placed in the public
-      domain or under the Zero Clause BSD licence, whichever is more permissive", which COPYING.rst doesn't list; 0BSD is stated from that
-      header.
+    justification: |-
+      Package `docutils` specifies three License classifiers at once (BSD, GPL, Public Domain) and no `license` field.
+
+      According to `COPYING`:
+
+      * The majority of files are public domain and need no identifier.
+      * `smartquotes.py` is `BSD-2-Clause`, based on SmartyPants' `BSD-3-Clause` (see the finding).
+      * `math2html.py` and `math.css` were `GPL-3.0-or-later` (eLyXer), relicensed by their author as `BSD-2-Clause`.
+
+      The one GPL file left, `tools/editors/emacs/rst.el`, isn't in the wheel. `docutils/utils/_roman_numerals.py` declares `0BSD` in its
+      header (see the finding).
+    finding:       |-
+      `smartquotes.py` is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
+      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the `BSD-3-Clause` license as listed
+      by SPDX and approved by OSI and the FSF, although its terms read the same.
+
+      `docutils/utils/_roman_numerals.py` is "placed in the public domain or under the Zero Clause BSD licence, whichever is more
+      permissive", which `COPYING.rst` doesn't list. `0BSD` is stated from that header.
   "docutils ==0.18.1":
     license:       BSD-2-Clause AND BSD-3-Clause AND Python-2.0.1
-    justification: >-
-      The index publishes 'license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)' and four License classifiers at once (BSD,
-      GPL, Python Software Foundation, Public Domain). COPYING.txt: the majority of files are public domain and need no identifier;
-      'smartquotes.py' is BSD-2-Clause, based on SmartyPants' 'revised' BSD-3-Clause (see the finding); 'latex2mathml.py', 'math2html.py',
-      'math.css' and further files are BSD-2-Clause; 'docutils/utils/roman.py' (in the wheel) is under the 'Python 2.1.1 license'
-      (licenses/python-2-1-1.txt): the PSF, BeOpen, CNRI and CWI agreements for Python 2.1.1, stated as Python-2.0.1 (see the finding);
-      'tools/editors/emacs/rst.el' (GPL-3.0-or-later) isn't in the wheel. One key per COPYING.txt text.
-    finding:       >-
-      'smartquotes.py' is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
-      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the BSD-3-Clause license as listed by
-      SPDX and approved by OSI and the FSF, although its terms read the same. 'roman.py's "Python 2.1.1 license" (licenses/python-2-1-1.txt)
-      has the terms of Python-2.0.1, but other headings and "Python 2.1.1 software" for 'this software ("Python")', so it is strictly not
-      SPDX's Python-2.0.1 text either.
+    justification: |-
+      The index publishes `license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)` and four License classifiers at once (BSD,
+      GPL, Python Software Foundation, Public Domain).
+
+      According to `COPYING.txt`:
+
+      * The majority of files are public domain and need no identifier.
+      * `smartquotes.py` is `BSD-2-Clause`, based on SmartyPants' "revised" `BSD-3-Clause` (see the finding).
+      * `latex2mathml.py`, `math2html.py`, `math.css` and further files are `BSD-2-Clause`.
+      * `docutils/utils/roman.py` (in the wheel) is under the "Python 2.1.1 license" (`licenses/python-2-1-1.txt`): the PSF, BeOpen, CNRI
+        and CWI agreements for Python 2.1.1, stated as `Python-2.0.1` (see the finding).
+      * `tools/editors/emacs/rst.el` is `GPL-3.0-or-later`; it isn't in the wheel.
+
+      There is one key per text of `COPYING.txt`.
+    finding:       |-
+      `smartquotes.py` is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
+      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the `BSD-3-Clause` license as listed
+      by SPDX and approved by OSI and the FSF, although its terms read the same.
+
+      The "Python 2.1.1 license" of `roman.py` (`licenses/python-2-1-1.txt`) has the terms of `Python-2.0.1`, but other headings, and
+      "Python 2.1.1 software" instead of 'this software ("Python")', so it is strictly not SPDX's `Python-2.0.1` text either.
   "docutils ==0.19":
     license:       BSD-2-Clause AND BSD-3-Clause AND Python-2.0.1
-    justification: >-
-      The index publishes 'license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)' and four License classifiers at once (BSD,
-      GPL, Python Software Foundation, Public Domain). COPYING.txt: the majority of files are public domain and need no identifier;
-      'smartquotes.py' is BSD-2-Clause, based on SmartyPants' 'revised' BSD-3-Clause (see the finding); 'latex2mathml.py', 'math2html.py',
-      'math.css' and further files are BSD-2-Clause; 'docutils/utils/roman.py' (in the wheel) is under the 'Python 2.1.1 license'
-      (licenses/python-2-1-1.txt): the PSF, BeOpen, CNRI and CWI agreements for Python 2.1.1, stated as Python-2.0.1 (see the finding);
-      'tools/editors/emacs/rst.el' (GPL-3.0-or-later) isn't in the wheel. One key per COPYING.txt text.
-    finding:       >-
-      'smartquotes.py' is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
-      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the BSD-3-Clause license as listed by
-      SPDX and approved by OSI and the FSF, although its terms read the same. 'roman.py's "Python 2.1.1 license" (licenses/python-2-1-1.txt)
-      has the terms of Python-2.0.1, but other headings and "Python 2.1.1 software" for 'this software ("Python")', so it is strictly not
-      SPDX's Python-2.0.1 text either.
+    justification: |-
+      The index publishes `license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)` and four License classifiers at once (BSD,
+      GPL, Python Software Foundation, Public Domain).
+
+      According to `COPYING.txt`:
+
+      * The majority of files are public domain and need no identifier.
+      * `smartquotes.py` is `BSD-2-Clause`, based on SmartyPants' "revised" `BSD-3-Clause` (see the finding).
+      * `latex2mathml.py`, `math2html.py`, `math.css` and further files are `BSD-2-Clause`.
+      * `docutils/utils/roman.py` (in the wheel) is under the "Python 2.1.1 license" (`licenses/python-2-1-1.txt`): the PSF, BeOpen, CNRI
+        and CWI agreements for Python 2.1.1, stated as `Python-2.0.1` (see the finding).
+      * `tools/editors/emacs/rst.el` is `GPL-3.0-or-later`; it isn't in the wheel.
+
+      There is one key per text of `COPYING.txt`.
+    finding:       |-
+      `smartquotes.py` is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
+      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the `BSD-3-Clause` license as listed
+      by SPDX and approved by OSI and the FSF, although its terms read the same.
+
+      The "Python 2.1.1 license" of `roman.py` (`licenses/python-2-1-1.txt`) has the terms of `Python-2.0.1`, but other headings, and
+      "Python 2.1.1 software" instead of 'this software ("Python")', so it is strictly not SPDX's `Python-2.0.1` text either.
   "docutils >=0.20, <=0.20.1":
     license:       BSD-2-Clause AND BSD-3-Clause AND Python-2.0.1
-    justification: >-
-      The index publishes 'license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)' and four License classifiers at once (BSD,
-      GPL, Python Software Foundation, Public Domain). COPYING.txt: the majority of files are public domain and need no identifier;
-      'smartquotes.py' is BSD-2-Clause, based on SmartyPants' 'revised' BSD-3-Clause (see the finding); 'latex2mathml.py', 'math2html.py',
-      'math.css' and further files are BSD-2-Clause; 'docutils/utils/roman.py' (in the wheel) is under the 'Python 2.1.1 license'
-      (licenses/python-2-1-1.txt): the PSF, BeOpen, CNRI and CWI agreements for Python 2.1.1, stated as Python-2.0.1 (see the finding);
-      'tools/editors/emacs/rst.el' (GPL-3.0-or-later) isn't in the wheel. One key per COPYING.txt text.
-    finding:       >-
-      'smartquotes.py' is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
-      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the BSD-3-Clause license as listed by
-      SPDX and approved by OSI and the FSF, although its terms read the same. 'roman.py's "Python 2.1.1 license" (licenses/python-2-1-1.txt)
-      has the terms of Python-2.0.1, but other headings and "Python 2.1.1 software" for 'this software ("Python")', so it is strictly not
-      SPDX's Python-2.0.1 text either.
+    justification: |-
+      The index publishes `license: public domain, Python, 2-Clause BSD, GPL 3 (see COPYING.txt)` and four License classifiers at once (BSD,
+      GPL, Python Software Foundation, Public Domain).
+
+      According to `COPYING.txt`:
+
+      * The majority of files are public domain and need no identifier.
+      * `smartquotes.py` is `BSD-2-Clause`, based on SmartyPants' "revised" `BSD-3-Clause` (see the finding).
+      * `latex2mathml.py`, `math2html.py`, `math.css` and further files are `BSD-2-Clause`.
+      * `docutils/utils/roman.py` (in the wheel) is under the "Python 2.1.1 license" (`licenses/python-2-1-1.txt`): the PSF, BeOpen, CNRI
+        and CWI agreements for Python 2.1.1, stated as `Python-2.0.1` (see the finding).
+      * `tools/editors/emacs/rst.el` is `GPL-3.0-or-later`; it isn't in the wheel.
+
+      There is one key per text of `COPYING.txt`.
+    finding:       |-
+      `smartquotes.py` is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
+      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the `BSD-3-Clause` license as listed
+      by SPDX and approved by OSI and the FSF, although its terms read the same.
+
+      The "Python 2.1.1 license" of `roman.py` (`licenses/python-2-1-1.txt`) has the terms of `Python-2.0.1`, but other headings, and
+      "Python 2.1.1 software" instead of 'this software ("Python")', so it is strictly not SPDX's `Python-2.0.1` text either.
   "docutils >=0.21, <=0.21.2":
     license:       BSD-2-Clause AND BSD-3-Clause AND ZPL-2.1
-    justification: >-
-      Four License classifiers at once (BSD, GPL, Python Software Foundation, Public Domain) and no 'license' field. COPYING: the majority
-      of files are public domain and need no identifier; 'smartquotes.py' is BSD-2-Clause, based on SmartyPants' BSD-3-Clause (see the
-      finding); 'math2html.py' and 'math.css' were GPL-3.0-or-later (eLyXer), relicensed by their author as BSD-2-Clause; the one GPL file
-      left, 'tools/editors/emacs/rst.el', isn't in the wheel. 'docutils/utils/roman.py' (in the wheel) is under the Zope Public License 2.1,
-      as COPYING.txt lists (see the finding).
-    finding:       >-
-      'smartquotes.py' is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
-      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the BSD-3-Clause license as listed by
-      SPDX and approved by OSI and the FSF, although its terms read the same. 'roman.py's header puts it under the Zope Public License 2.1,
-      as COPYING.txt lists, but its __copyright__ string still grants the Python 2.1.1 license; the statement follows the header and
-      COPYING.txt.
+    justification: |-
+      Package `docutils` specifies four License classifiers at once (BSD, GPL, Python Software Foundation, Public Domain) and no `license`
+      field.
+
+      According to `COPYING`:
+
+      * The majority of files are public domain and need no identifier.
+      * `smartquotes.py` is `BSD-2-Clause`, based on SmartyPants' `BSD-3-Clause` (see the finding).
+      * `math2html.py` and `math.css` were `GPL-3.0-or-later` (eLyXer), relicensed by their author as `BSD-2-Clause`.
+
+      The one GPL file left, `tools/editors/emacs/rst.el`, isn't in the wheel. `docutils/utils/roman.py` (in the wheel) is under the Zope
+      Public License 2.1, as `COPYING.txt` lists (see the finding).
+    finding:       |-
+      `smartquotes.py` is based on SmartyPants, whose license's third clause reads "Neither the name "SmartyPants" nor the names of its
+      contributors" - without the "of" in "Neither the name of". Strictly, that text is therefore not the `BSD-3-Clause` license as listed
+      by SPDX and approved by OSI and the FSF, although its terms read the same.
+
+      The header of `roman.py` puts it under the Zope Public License 2.1, as `COPYING.txt` lists, but its `__copyright__` string still
+      grants the Python 2.1.1 license. The statement follows the header and `COPYING.txt`.
   docutils:
     licenseURL: https://docutils.sourceforge.io/COPYING.html
 
   "colorama >=0.4.4, <=0.4.6":
     license:       BSD-3-Clause
-    justification: >-
-      Only the classifier 'BSD License', which names BSD-2-Clause, -3-Clause and -4-Clause at once; 0.4.4 and 0.4.5 add a free-text
-      'license: BSD', which is no less ambiguous. LICENSE.txt of 0.4.4 to 0.4.6 carries the three conditions of BSD-3-Clause, the third
-      reworded (see the finding).
-    finding:       >-
-      colorama intends the BSD 3-Clause License, but its LICENSE.txt rewords the third clause ("nor those of its
-      contributors" instead of "nor the names of its contributors"). Strictly, the text is therefore not the
-      BSD-3-Clause license as listed by SPDX and approved by OSI and the FSF, although its terms read the same.
+    justification: |-
+      Package `colorama` specifies only the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and `BSD-4-Clause` at once.
+
+      0.4.4 and 0.4.5 add a free-text `license: BSD`, which is no less ambiguous.
+
+      `LICENSE.txt` of 0.4.4 to 0.4.6 carries the three conditions of `BSD-3-Clause`, with the third one reworded (see the finding).
+    finding:       |-
+      Package `colorama` intends the BSD 3-Clause License, but its `LICENSE.txt` rewords the third clause ("nor those of its contributors"
+      instead of "nor the names of its contributors"). Strictly, the text is therefore not the `BSD-3-Clause` license as listed by SPDX and
+      approved by OSI and the FSF, although its terms read the same.
   colorama:
     licenseURL: https://GitHub.com/tartley/colorama/blob/master/LICENSE.txt
 

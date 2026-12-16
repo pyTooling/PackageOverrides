@@ -203,7 +203,7 @@ packages:
     license:       BSD-2-Clause
     justification: >-
       The index publishes 'license: BSD' and the classifier 'BSD License', as before. LICENSE, reformatted and with its quotes escaped
-      ('\"AS IS\"'), carries the same two-condition text of BSD-2-Clause. 2.0.3 and later publish 'license_expression: BSD-2-Clause'
+      (`\"AS IS\"`), carries the same two-condition text of BSD-2-Clause. 2.0.3 and later publish 'license_expression: BSD-2-Clause'
       themselves.
   sphinxcontrib-mermaid:
     licenseURL: https://GitHub.com/mgaitan/sphinxcontrib-mermaid/blob/master/LICENSE

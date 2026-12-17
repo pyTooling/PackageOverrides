@@ -2116,3 +2116,19 @@ packages:
       dynamically.
   pyinstaller:
     licenseURL: https://GitHub.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt
+
+  "networkx >=2.6.3, <=3.7":
+    license:       BSD-3-Clause AND BSD-3-Clause-Clear
+    justification: |-
+      Up to 3.5, package `networkx` specifies only the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and
+      `BSD-4-Clause` at once. From 3.6, the index resolves `BSD-3-Clause` (`license_expression: BSD-3-Clause`), the license of `networkx`
+      itself.
+
+      `LICENSE.txt` states "NetworkX is distributed with the 3-clause BSD license" and carries its three conditions.
+
+      Every wheel also installs `networkx/algorithms/centrality/second_order.py` under Thomson Licensing's own notice, the Clear BSD
+      License: the conditions of `BSD-3-Clause`, "subject to the limitations in the disclaimer below", and a disclaimer that adds:
+
+      > NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE GRANTED BY THIS LICENSE.
+  networkx:
+    licenseURL: https://GitHub.com/networkx/networkx/blob/main/LICENSE.txt

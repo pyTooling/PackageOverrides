@@ -675,78 +675,74 @@ packages:
   "mypy >=0.910, <=0.921":
     license:       MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-3-Clause
     justification: |-
-      The index resolves `MIT` (`license: MIT License` and the classifier `MIT License`), the license of `mypy` itself.
+      PyPI publishes `license: MIT License` and the classifier `MIT License`. Both resolve to `MIT`, the license of `mypy` itself.
 
-      `LICENSE` adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and `getargsfast.c` are under the "PSF 2 License", reproduced as
-      CPython's PSF, BeOpen, CNRI and CWI agreements (SPDX's `Python-2.0.1`). The wheel ships them and compiles them into the mypyc-built
-      modules of `mypy`.
+      [`LICENSE`](https://GitHub.com/python/mypy/blob/v0.921/LICENSE) adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and
+      `getargsfast.c` are under the "PSF 2 License". It reproduces this license as CPython's PSF, BeOpen, CNRI and CWI agreements, which are
+      SPDX's `Python-2.0.1`. The wheel ships these files and compiles them into the mypyc-built modules of `mypy`.
 
-      Every wheel vendors:
+      Every wheel also embeds third-party code. Embedded code and its licenses:
 
-      * typeshed (`mypy/typeshed/LICENSE`: `Apache-2.0`, parts `MIT`)
-      * up to 1.14.1, the sources of googletest (`mypyc/external/googletest`, `BSD-3-Clause`), which only test `lib-rt`
-
-      There are two keys up to 0.931 because 0.930 adds `mypyc/lib-rt/pythoncapi_compat.h` (`SPDX-License-Identifier: MIT`).
+      * typeshed: `Apache-2.0`, parts `MIT` (`mypy/typeshed/LICENSE`)
+      * the sources of googletest: `BSD-3-Clause` (`mypyc/external/googletest`). They only test `lib-rt`.
   "mypy >=0.930, <=0.931":
     license:       MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-3-Clause
     justification: |-
-      The index resolves `MIT` (`license: MIT License` and the classifier `MIT License`), the license of `mypy` itself.
+      PyPI publishes `license: MIT License` and the classifier `MIT License`. Both resolve to `MIT`, the license of `mypy` itself.
 
-      `LICENSE` adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and `getargsfast.c` are under the "PSF 2 License", reproduced as
-      CPython's PSF, BeOpen, CNRI and CWI agreements (SPDX's `Python-2.0.1`). The wheel ships them and compiles them into the mypyc-built
-      modules of `mypy`.
+      [`LICENSE`](https://GitHub.com/python/mypy/blob/v0.931/LICENSE) adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and
+      `getargsfast.c` are under the "PSF 2 License". It reproduces this license as CPython's PSF, BeOpen, CNRI and CWI agreements, which are
+      SPDX's `Python-2.0.1`. The wheel ships these files and compiles them into the mypyc-built modules of `mypy`.
 
-      Every wheel vendors:
+      Every wheel also embeds third-party code. Embedded code and its licenses:
 
-      * typeshed (`mypy/typeshed/LICENSE`: `Apache-2.0`, parts `MIT`)
-      * up to 1.14.1, the sources of googletest (`mypyc/external/googletest`, `BSD-3-Clause`), which only test `lib-rt`
-
-      0.940 relicensed the vendored `mypyc/lib-rt/pythoncapi_compat.h` from `MIT` to `0BSD`.
+      * typeshed: `Apache-2.0`, parts `MIT` (`mypy/typeshed/LICENSE`)
+      * the sources of googletest: `BSD-3-Clause` (`mypyc/external/googletest`). They only test `lib-rt`.
+      * `mypyc/lib-rt/pythoncapi_compat.h`, added in 0.930: `MIT` (`SPDX-License-Identifier: MIT`)
   "mypy >=0.940, <=1.14.1":
     license:       MIT AND Python-2.0.1 AND Apache-2.0 AND BSD-3-Clause AND 0BSD
     justification: |-
-      The index resolves `MIT` (`license: MIT License`, from 1.7.0 `MIT`, and the classifier `MIT License`), the license of `mypy` itself.
+      PyPI publishes `license: MIT License`, from 1.7.0 `license: MIT`, and the classifier `MIT License`. Both resolve to `MIT`, the license
+      of `mypy` itself.
 
-      `LICENSE` adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and `getargsfast.c` are under the "PSF 2 License", reproduced as
-      CPython's PSF, BeOpen, CNRI and CWI agreements (SPDX's `Python-2.0.1`). The wheel ships them and compiles them into the mypyc-built
-      modules of `mypy`.
+      [`LICENSE`](https://GitHub.com/python/mypy/blob/v1.14.1/LICENSE) adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and
+      `getargsfast.c` are under the "PSF 2 License". It reproduces this license as CPython's PSF, BeOpen, CNRI and CWI agreements, which are
+      SPDX's `Python-2.0.1`. The wheel ships these files and compiles them into the mypyc-built modules of `mypy`.
 
-      Every wheel vendors:
+      Every wheel also embeds third-party code. Embedded code and its licenses:
 
-      * typeshed (`mypy/typeshed/LICENSE`: `Apache-2.0`, parts `MIT`)
-      * the sources of googletest (`mypyc/external/googletest`, `BSD-3-Clause`), which only test `lib-rt`
-      * `mypyc/lib-rt/pythoncapi_compat.h` (`0BSD`, no conditions)
-
-      1.15.0 drops googletest from the wheel.
+      * typeshed: `Apache-2.0`, parts `MIT` (`mypy/typeshed/LICENSE`)
+      * the sources of googletest: `BSD-3-Clause` (`mypyc/external/googletest`). They only test `lib-rt`.
+      * `mypyc/lib-rt/pythoncapi_compat.h`: `0BSD`, no conditions
   "mypy >=1.15.0, <=1.18.2":
     license:       MIT AND Python-2.0.1 AND Apache-2.0 AND 0BSD
     justification: |-
-      The index resolves `MIT` (`license: MIT` and the classifier `MIT License`), the license of `mypy` itself.
+      PyPI publishes `license: MIT` and the classifier `MIT License`. Both resolve to `MIT`, the license of `mypy` itself.
 
-      `LICENSE` adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and `getargsfast.c` are under the "PSF 2 License", reproduced as
-      CPython's PSF, BeOpen, CNRI and CWI agreements (SPDX's `Python-2.0.1`). The wheel ships them and compiles them into the mypyc-built
-      modules of `mypy`.
+      [`LICENSE`](https://GitHub.com/python/mypy/blob/v1.18.2/LICENSE) adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and
+      `getargsfast.c` are under the "PSF 2 License". It reproduces this license as CPython's PSF, BeOpen, CNRI and CWI agreements, which are
+      SPDX's `Python-2.0.1`. The wheel ships these files and compiles them into the mypyc-built modules of `mypy`.
 
-      Every wheel vendors:
+      Every wheel also embeds third-party code. Embedded code and its licenses:
 
-      * typeshed (`mypy/typeshed/LICENSE`: `Apache-2.0`, parts `MIT`)
-      * `mypyc/lib-rt/pythoncapi_compat.h` (`0BSD`, no conditions)
+      * typeshed: `Apache-2.0`, parts `MIT` (`mypy/typeshed/LICENSE`)
+      * `mypyc/lib-rt/pythoncapi_compat.h`: `0BSD`, no conditions
 
       googletest (`mypyc/external/googletest`, `BSD-3-Clause`) is in the sdist only.
   "mypy >=1.19.0, <=2.5.0":
     license:       MIT AND Python-2.0.1 AND Apache-2.0 AND 0BSD AND BSD-2-Clause
     justification: |-
-      The index resolves `MIT` (`license: MIT`, from 1.20.0 `license_expression: MIT`), the license of `mypy` itself - from 1.20.0, although
-      `mypy/typeshed/LICENSE` is one of its license files.
+      PyPI publishes `license: MIT`, from 1.20.0 `license_expression: MIT`. That is the license of `mypy` itself. From 1.20.0,
+      `mypy/typeshed/LICENSE` is one of the license files, yet the expression names only `MIT`.
 
-      `LICENSE` adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and `getargsfast.c` are under the "PSF 2 License", reproduced as
-      CPython's PSF, BeOpen, CNRI and CWI agreements (SPDX's `Python-2.0.1`), and from 1.19.0 that `lib-rt/base64` is under the BSD 2-Clause
-      License. The wheel ships both.
+      [`LICENSE`](https://GitHub.com/python/mypy/blob/master/LICENSE) adds that `mypyc/lib-rt/pythonsupport.h`, `getargs.c` and
+      `getargsfast.c` are under the "PSF 2 License". It reproduces this license as CPython's PSF, BeOpen, CNRI and CWI agreements, which are
+      SPDX's `Python-2.0.1`. From 1.19.0, `LICENSE` also says that `lib-rt/base64` is under the BSD 2-Clause License. The wheel ships both.
 
-      Every wheel vendors:
+      Every wheel also embeds third-party code. Embedded code and its licenses:
 
-      * typeshed (`mypy/typeshed/LICENSE`: `Apache-2.0`, parts `MIT`)
-      * `mypyc/lib-rt/pythoncapi_compat.h` (`0BSD`, no conditions)
+      * typeshed: `Apache-2.0`, parts `MIT` (`mypy/typeshed/LICENSE`)
+      * `mypyc/lib-rt/pythoncapi_compat.h`: `0BSD`, no conditions
 
       googletest (`mypyc/external/googletest`, `BSD-3-Clause`) is in the sdist only.
   mypy:
@@ -1660,281 +1656,289 @@ packages:
       LicenseRef-ISC-Veillard-merchantibility-with-author AND LicenseRef-MIT-hyphenated AND LicenseRef-X11-hyphenated-Veillard AND
       LicenseRef-X11-hyphenated-authors
     justification: |-
-      The index publishes `license: BSD` and the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and `BSD-4-Clause` at
-      once.
+      PyPI publishes `license: BSD` and the classifier `BSD License`. The classifier stands for `BSD-2-Clause`, `BSD-3-Clause` and
+      `BSD-4-Clause` alike.
 
-      `LICENSE.txt` is `BSD-3-Clause`. `LICENSES.txt` names the exceptions shipped in the wheel:
+      [`LICENSE.txt`](https://GitHub.com/lxml/lxml/blob/lxml-4.6.5/LICENSE.txt) is `BSD-3-Clause`.
 
-      * code derived from ElementTree (`_elementpath`, `doc/licenses/elementtree.txt`: `MIT-CMU`)
-      * the ISO Schematron XSLT files (`iso-schematron-xslt1`: `iso_abstract_expand.xsl` under `MIT`, the others under the zlib license)
+      `LICENSES.txt` names the exceptions that the wheel ships. Embedded code and its licenses:
 
-      Every binary wheel links these libraries statically into its extension modules (see the finding); none bundles a shared library:
+      * code derived from ElementTree: `MIT-CMU` (`_elementpath`, `doc/licenses/elementtree.txt`)
+      * the ISO Schematron XSLT files in `iso-schematron-xslt1`: `MIT` for `iso_abstract_expand.xsl`, the zlib license for the others
 
-      * libxml2 (`LicenseRef-MIT-hyphenated`)
-      * libxslt (`LicenseRef-X11-hyphenated-Veillard`)
-      * libexslt (`LicenseRef-X11-hyphenated-authors`)
-      * zlib (`Zlib`)
+      Every binary wheel links libraries statically into its extension modules (see the finding). No wheel bundles a shared library. Bundled
+      libraries and their licenses:
+
+      * libxml2: `LicenseRef-MIT-hyphenated`
+      * libxslt: `LicenseRef-X11-hyphenated-Veillard`
+      * libexslt: `LicenseRef-X11-hyphenated-authors`
+      * zlib: `Zlib`
       * GNU libiconv: 1.16 in the Linux and macOS wheels, 1.14 in the Windows wheels, both `LGPL-2.0-or-later`
 
-      There are two keys up to 4.8.0 because 4.7.1 ships libiconv's headers (`lxml/includes/extlibs`).
+      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". The bundled libxml2 is 2.9.10
+      on Linux and macOS and 2.9.5 on Windows, read from `xmlParserVersion` in `lxml/etree`. Of the excepted files, it compiles `dict.c`,
+      `list.c` and `hash.c`. 2.9.5 also compiles `trionan.c`, which `xpath.c` includes. The header comments of `dict.c`, `list.c` and
+      `hash.c` are `LicenseRef-ISC-Veillard-merchantibility-with-author`. The notice of `trionan.c` is
+      `LicenseRef-ISC-Veillard-merchantibility`. A line of asterisks sets it off from the file's description. The other trio files are not
+      built (`WITH_TRIO` is off).
 
-      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". Of them, the bundled libxml2
-      (Linux and macOS 2.9.10, Windows 2.9.5, read from `xmlParserVersion` in `lxml/etree`) compiles `dict.c`, `list.c` and `hash.c`, 2.9.5
-      also `trionan.c` (included by `xpath.c`). Their header comments are `LicenseRef-ISC-Veillard-merchantibility-with-author` (`dict.c`,
-      `list.c`, `hash.c`) and `LicenseRef-ISC-Veillard-merchantibility` (`trionan.c`, its notice set off from the file's description by a
-      line of asterisks). The other trio files aren't built (`WITH_TRIO` is off).
-
-      The `LicenseRef-` identifiers stand for texts no SPDX template matches, each named after the closest SPDX license and how its text
-      deviates from it. The libraries' texts are upstream's `Copyright` files, the same terms from libxml2 2.9.5 to 2.14.6 and libxslt
-      1.1.30 to 1.1.45 (the versions of the oldest and newest wheels):
+      The `LicenseRef-` identifiers stand for texts that no SPDX template matches. Each is named after the closest SPDX license and how its
+      text deviates from it. The libraries' texts are upstream's `Copyright` files, with the same terms from libxml2 2.9.5 to 2.14.6 and
+      libxslt 1.1.30 to 1.1.45. These `LicenseRef-` identifiers are defined as:
 
       * `LicenseRef-MIT-hyphenated`: libxml2's text, the `MIT` text with words hyphenated across lines ("fur-nished", "FIT-NESS")
       * `LicenseRef-X11-hyphenated-Veillard`: libxslt's text, the `X11` text with the same hyphenation, naming Daniel Veillard instead of
         the X Consortium
-      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same, naming "the authors"
+      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same as libxslt's, but naming "the authors"
       * `LicenseRef-ISC-Veillard-merchantibility-with-author`: the header comments of `dict.c`, `list.c` and `hash.c`, the `ISC-Veillard`
         text with "MERCHANTIBILITY" instead of "MERCHANTABILITY", between the file's description and an `Author:` line
-      * `LicenseRef-ISC-Veillard-merchantibility`: the notice of `trionan.c`, the same text without them
+      * `LicenseRef-ISC-Veillard-merchantibility`: the notice of `trionan.c`, the same text without the description and the `Author:` line
     finding:       |-
-      The libraries are linked statically into the binary wheels only; an sdist build links the system's.
+      The libraries are linked statically into the binary wheels only. An sdist build links the system's libraries.
 
-      Three files in the wheel aren't named: `iso-schematron.rng` carries ISO's own permission notice for the schema of ISO/IEC 19757-3,
-      which SPDX doesn't list, and `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective
-      authors".
+      Three files in the wheel are not named. `iso-schematron.rng` has ISO's own permission notice for the schema of ISO/IEC 19757-3, which
+      SPDX does not list. `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective authors".
 
-      The libiconv version of the Windows wheels is read from the asset name of the libxml2-win-binaries release current when they were
-      uploaded (the build of `lxml` takes the latest); no file in the wheel states it.
+      No file in the Windows wheels states their libiconv version. It is read from the asset name of the libxml2-win-binaries release that
+      was current when they were uploaded. The build of `lxml` takes the latest release.
   "lxml >=4.7.1, <=4.8.0":
     license:       >-
       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.0-or-later AND LicenseRef-ISC-Veillard-with-author AND LicenseRef-MIT-hyphenated
       AND LicenseRef-X11-hyphenated-Veillard AND LicenseRef-X11-hyphenated-authors
     justification: |-
-      The index publishes `license: BSD` and the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and `BSD-4-Clause` at
-      once.
+      PyPI publishes `license: BSD` and the classifier `BSD License`. The classifier stands for `BSD-2-Clause`, `BSD-3-Clause` and
+      `BSD-4-Clause` alike.
 
-      `LICENSE.txt` is `BSD-3-Clause`. `LICENSES.txt` names the exceptions shipped in the wheel:
+      [`LICENSE.txt`](https://GitHub.com/lxml/lxml/blob/lxml-4.8.0/LICENSE.txt) is `BSD-3-Clause`.
 
-      * code derived from ElementTree (`_elementpath`, `doc/licenses/elementtree.txt`: `MIT-CMU`)
-      * the ISO Schematron XSLT files (`iso-schematron-xslt1`: `iso_abstract_expand.xsl` under `MIT`, the others under the zlib license)
+      `LICENSES.txt` names the exceptions that the wheel ships. Embedded code and its licenses:
 
-      Every binary wheel links these libraries statically into its extension modules (see the finding); none bundles a shared library:
+      * code derived from ElementTree: `MIT-CMU` (`_elementpath`, `doc/licenses/elementtree.txt`)
+      * the ISO Schematron XSLT files in `iso-schematron-xslt1`: `MIT` for `iso_abstract_expand.xsl`, the zlib license for the others
 
-      * libxml2 (`LicenseRef-MIT-hyphenated`)
-      * libxslt (`LicenseRef-X11-hyphenated-Veillard`)
-      * libexslt (`LicenseRef-X11-hyphenated-authors`)
-      * zlib (`Zlib`)
+      Every binary wheel links libraries statically into its extension modules (see the finding). No wheel bundles a shared library. Bundled
+      libraries and their licenses:
+
+      * libxml2: `LicenseRef-MIT-hyphenated`
+      * libxslt: `LicenseRef-X11-hyphenated-Veillard`
+      * libexslt: `LicenseRef-X11-hyphenated-authors`
+      * zlib: `Zlib`
       * GNU libiconv: 1.16 in the Linux and macOS wheels, 1.14 in the Windows wheels, both `LGPL-2.0-or-later`
 
-      The wheels also ship libiconv's headers (`lxml/includes/extlibs`). From 4.9.0, the Linux and macOS wheels link libiconv 1.17, which is
-      licensed under the LGPL 2.1.
+      The wheels also ship libiconv's headers (`lxml/includes/extlibs`).
 
-      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". Of them, the bundled libxml2
-      (2.9.12 on every platform, read from `xmlParserVersion` in `lxml/etree`) compiles `dict.c`, `list.c` and `hash.c`, whose header
-      comments are `LicenseRef-ISC-Veillard-with-author`. The trio files aren't built (`WITH_TRIO` is off).
+      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". The bundled libxml2 is 2.9.12
+      on every platform, read from `xmlParserVersion` in `lxml/etree`. Of the excepted files, it compiles `dict.c`, `list.c` and `hash.c`.
+      Their header comments are `LicenseRef-ISC-Veillard-with-author`. The trio files are not built (`WITH_TRIO` is off).
 
-      The `LicenseRef-` identifiers stand for texts no SPDX template matches, each named after the closest SPDX license and how its text
-      deviates from it. The libraries' texts are upstream's `Copyright` files, the same terms from libxml2 2.9.5 to 2.14.6 and libxslt
-      1.1.30 to 1.1.45 (the versions of the oldest and newest wheels):
+      The `LicenseRef-` identifiers stand for texts that no SPDX template matches. Each is named after the closest SPDX license and how its
+      text deviates from it. The libraries' texts are upstream's `Copyright` files, with the same terms from libxml2 2.9.5 to 2.14.6 and
+      libxslt 1.1.30 to 1.1.45. These `LicenseRef-` identifiers are defined as:
 
       * `LicenseRef-MIT-hyphenated`: libxml2's text, the `MIT` text with words hyphenated across lines ("fur-nished", "FIT-NESS")
       * `LicenseRef-X11-hyphenated-Veillard`: libxslt's text, the `X11` text with the same hyphenation, naming Daniel Veillard instead of
         the X Consortium
-      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same, naming "the authors"
+      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same as libxslt's, but naming "the authors"
       * `LicenseRef-ISC-Veillard-with-author`: the header comments of those libxml2 files, the `ISC-Veillard` text between the file's
         description and an `Author:` line
     finding:       |-
-      The libraries are linked statically into the binary wheels only; an sdist build links the system's.
+      The libraries are linked statically into the binary wheels only. An sdist build links the system's libraries.
 
-      Three files in the wheel aren't named: `iso-schematron.rng` carries ISO's own permission notice for the schema of ISO/IEC 19757-3,
-      which SPDX doesn't list, and `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective
-      authors".
+      Three files in the wheel are not named. `iso-schematron.rng` has ISO's own permission notice for the schema of ISO/IEC 19757-3, which
+      SPDX does not list. `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective authors".
 
-      The libiconv version of the Windows wheels is read from the asset name of the libxml2-win-binaries release current when they were
-      uploaded (the build of `lxml` takes the latest); no file in the wheel states it.
+      No file in the Windows wheels states their libiconv version. It is read from the asset name of the libxml2-win-binaries release that
+      was current when they were uploaded. The build of `lxml` takes the latest release.
   "lxml >=4.9.0, <=5.3.1":
     license:       >-
       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND LGPL-2.0-or-later AND LicenseRef-ISC-Veillard-with-author AND
       LicenseRef-MIT-hyphenated AND LicenseRef-X11-hyphenated-Veillard AND LicenseRef-X11-hyphenated-authors
     justification: |-
-      The index publishes `license: BSD` (4.9.0, 4.9.1), which with the classifier `BSD License` resolves to nothing, then
-      `license: BSD-3-Clause`, which covers `LICENSE.txt` alone.
+      4.9.0 and 4.9.1 publish `license: BSD`. Together with the classifier `BSD License`, it resolves to nothing. Later releases publish
+      `license: BSD-3-Clause`, which covers [`LICENSE.txt`](https://GitHub.com/lxml/lxml/blob/lxml-5.3.1/LICENSE.txt) alone.
 
-      `LICENSES.txt` names the exceptions shipped in the wheel:
+      `LICENSES.txt` names the exceptions that the wheel ships. Embedded code and its licenses:
 
-      * code derived from ElementTree (`_elementpath`, `doc/licenses/elementtree.txt`: `MIT-CMU`)
-      * the ISO Schematron XSLT files (`iso-schematron-xslt1`: `iso_abstract_expand.xsl` under `MIT`, the others under the zlib license)
+      * code derived from ElementTree: `MIT-CMU` (`_elementpath`, `doc/licenses/elementtree.txt`)
+      * the ISO Schematron XSLT files in `iso-schematron-xslt1`: `MIT` for `iso_abstract_expand.xsl`, the zlib license for the others
 
-      Every binary wheel links these libraries statically into its extension modules (see the finding); none bundles a shared library:
+      Every binary wheel links libraries statically into its extension modules (see the finding). No wheel bundles a shared library. Bundled
+      libraries and their licenses:
 
-      * libxml2 (`LicenseRef-MIT-hyphenated`)
-      * libxslt (`LicenseRef-X11-hyphenated-Veillard`)
-      * libexslt (`LicenseRef-X11-hyphenated-authors`)
-      * zlib (`Zlib`)
-      * GNU libiconv: in the Linux and macOS wheels 1.17, from 5.3.1 1.18 (`LGPL-2.1-or-later`); in the Windows wheels still 1.14, from
-        4.9.3 1.15 (`LGPL-2.0-or-later`)
+      * libxml2: `LicenseRef-MIT-hyphenated`
+      * libxslt: `LicenseRef-X11-hyphenated-Veillard`
+      * libexslt: `LicenseRef-X11-hyphenated-authors`
+      * zlib: `Zlib`
+      * GNU libiconv in the Linux and macOS wheels: 1.17, from 5.3.1 1.18, both `LGPL-2.1-or-later`
+      * GNU libiconv in the Windows wheels: 1.14, from 4.9.3 1.15, both `LGPL-2.0-or-later`
 
-      The wheels ship libiconv's headers (`lxml/includes/extlibs`). From 5.3.2, the Windows wheels link libiconv 1.17.
+      The wheels ship libiconv's headers (`lxml/includes/extlibs`).
 
-      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". Of them, the bundled libxml2
-      (Linux and macOS 2.9.14 to 2.12.9, from 5.0.0 2.12; Windows 2.9.12 to 2.11.7, read from `xmlParserVersion` in `lxml/etree`) compiles
-      `dict.c`, `list.c` and `hash.c`, whose header comments are `LicenseRef-ISC-Veillard-with-author` (the one of `hash.c` up to libxml2
-      2.11; from 2.12, `hash.c` is under the `MIT` of `Copyright`). The trio files aren't built (`WITH_TRIO` is off).
+      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". On Linux and macOS, the
+      bundled libxml2 is 2.9.14 to 2.12.9, from 5.0.0 2.12. On Windows, it is 2.9.12 to 2.11.7. The versions are read from
+      `xmlParserVersion` in `lxml/etree`. Of the excepted files, libxml2 compiles `dict.c`, `list.c` and `hash.c`. Their header comments are
+      `LicenseRef-ISC-Veillard-with-author`. For `hash.c`, this holds up to libxml2 2.11. From 2.12, `hash.c` is under the `MIT` of
+      `Copyright`. The trio files are not built (`WITH_TRIO` is off).
 
-      The `LicenseRef-` identifiers stand for texts no SPDX template matches, each named after the closest SPDX license and how its text
-      deviates from it. The libraries' texts are upstream's `Copyright` files, the same terms from libxml2 2.9.5 to 2.14.6 and libxslt
-      1.1.30 to 1.1.45 (the versions of the oldest and newest wheels):
+      The `LicenseRef-` identifiers stand for texts that no SPDX template matches. Each is named after the closest SPDX license and how its
+      text deviates from it. The libraries' texts are upstream's `Copyright` files, with the same terms from libxml2 2.9.5 to 2.14.6 and
+      libxslt 1.1.30 to 1.1.45. These `LicenseRef-` identifiers are defined as:
 
       * `LicenseRef-MIT-hyphenated`: libxml2's text, the `MIT` text with words hyphenated across lines ("fur-nished", "FIT-NESS")
       * `LicenseRef-X11-hyphenated-Veillard`: libxslt's text, the `X11` text with the same hyphenation, naming Daniel Veillard instead of
         the X Consortium
-      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same, naming "the authors"
+      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same as libxslt's, but naming "the authors"
       * `LicenseRef-ISC-Veillard-with-author`: the header comments of those libxml2 files, the `ISC-Veillard` text between the file's
         description and an `Author:` line
     finding:       |-
-      The libraries are linked statically into the binary wheels only; an sdist build links the system's.
+      The libraries are linked statically into the binary wheels only. An sdist build links the system's libraries.
 
-      Three files in the wheel aren't named: `iso-schematron.rng` carries ISO's own permission notice for the schema of ISO/IEC 19757-3,
-      which SPDX doesn't list, and `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective
-      authors".
+      Three files in the wheel are not named. `iso-schematron.rng` has ISO's own permission notice for the schema of ISO/IEC 19757-3, which
+      SPDX does not list. `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective authors".
 
-      The libiconv version of the Windows wheels is read from the asset name of the libxml2-win-binaries release current when they were
-      uploaded (the build of `lxml` takes the latest); no file in the wheel states it.
+      No file in the Windows wheels states their libiconv version. It is read from the asset name of the libxml2-win-binaries release that
+      was current when they were uploaded. The build of `lxml` takes the latest release.
   "lxml >=5.3.2, <=5.4.0":
     license:       >-
       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND LicenseRef-ISC-Veillard-with-author AND LicenseRef-MIT-hyphenated
       AND LicenseRef-X11-hyphenated-Veillard AND LicenseRef-X11-hyphenated-authors
     justification: |-
-      The index publishes `license: BSD-3-Clause`, which covers `LICENSE.txt` alone.
+      PyPI publishes `license: BSD-3-Clause`, which covers [`LICENSE.txt`](https://GitHub.com/lxml/lxml/blob/lxml-5.4.0/LICENSE.txt) alone.
 
-      `LICENSES.txt` names the exceptions shipped in the wheel:
+      `LICENSES.txt` names the exceptions that the wheel ships. Embedded code and its licenses:
 
-      * code derived from ElementTree (`_elementpath`, `doc/licenses/elementtree.txt`: `MIT-CMU`)
-      * the ISO Schematron XSLT files (`iso-schematron-xslt1`: `iso_abstract_expand.xsl` under `MIT`, the others under the zlib license)
+      * code derived from ElementTree: `MIT-CMU` (`_elementpath`, `doc/licenses/elementtree.txt`)
+      * the ISO Schematron XSLT files in `iso-schematron-xslt1`: `MIT` for `iso_abstract_expand.xsl`, the zlib license for the others
 
-      Every binary wheel links these libraries statically into its extension modules (see the finding); none bundles a shared library:
+      Every binary wheel links libraries statically into its extension modules (see the finding). No wheel bundles a shared library. Bundled
+      libraries and their licenses:
 
-      * libxml2 (`LicenseRef-MIT-hyphenated`)
-      * libxslt (`LicenseRef-X11-hyphenated-Veillard`)
-      * libexslt (`LicenseRef-X11-hyphenated-authors`)
-      * zlib (`Zlib`)
+      * libxml2: `LicenseRef-MIT-hyphenated`
+      * libxslt: `LicenseRef-X11-hyphenated-Veillard`
+      * libexslt: `LicenseRef-X11-hyphenated-authors`
+      * zlib: `Zlib`
       * GNU libiconv: 1.18 in the Linux and macOS wheels, 1.17 in the Windows wheels, both `LGPL-2.1-or-later`
 
       The wheels ship libiconv's headers (`lxml/includes/extlibs`).
 
-      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". Of them, the bundled libxml2
-      (Linux and macOS 2.12.10 and 2.13.8, Windows 2.11.9, read from `xmlParserVersion` in `lxml/etree`) compiles `dict.c`, `list.c` and
-      `hash.c`, whose header comments are `LicenseRef-ISC-Veillard-with-author` (the one of `hash.c` up to libxml2 2.11; from 2.12, `hash.c`
-      is under the `MIT` of `Copyright`). The trio files aren't built (`WITH_TRIO` is off).
+      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". On Linux and macOS, the
+      bundled libxml2 is 2.12.10 and 2.13.8. On Windows, it is 2.11.9. The versions are read from `xmlParserVersion` in `lxml/etree`. Of the
+      excepted files, libxml2 compiles `dict.c`, `list.c` and `hash.c`. Their header comments are `LicenseRef-ISC-Veillard-with-author`. For
+      `hash.c`, this holds up to libxml2 2.11. From 2.12, `hash.c` is under the `MIT` of `Copyright`. The trio files are not built
+      (`WITH_TRIO` is off).
 
-      The `LicenseRef-` identifiers stand for texts no SPDX template matches, each named after the closest SPDX license and how its text
-      deviates from it. The libraries' texts are upstream's `Copyright` files, the same terms from libxml2 2.9.5 to 2.14.6 and libxslt
-      1.1.30 to 1.1.45 (the versions of the oldest and newest wheels):
+      The `LicenseRef-` identifiers stand for texts that no SPDX template matches. Each is named after the closest SPDX license and how its
+      text deviates from it. The libraries' texts are upstream's `Copyright` files, with the same terms from libxml2 2.9.5 to 2.14.6 and
+      libxslt 1.1.30 to 1.1.45. These `LicenseRef-` identifiers are defined as:
 
       * `LicenseRef-MIT-hyphenated`: libxml2's text, the `MIT` text with words hyphenated across lines ("fur-nished", "FIT-NESS")
       * `LicenseRef-X11-hyphenated-Veillard`: libxslt's text, the `X11` text with the same hyphenation, naming Daniel Veillard instead of
         the X Consortium
-      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same, naming "the authors"
+      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same as libxslt's, but naming "the authors"
       * `LicenseRef-ISC-Veillard-with-author`: the header comments of those libxml2 files, the `ISC-Veillard` text between the file's
         description and an `Author:` line
     finding:       |-
-      The libraries are linked statically into the binary wheels only; an sdist build links the system's.
+      The libraries are linked statically into the binary wheels only. An sdist build links the system's libraries.
 
-      Three files in the wheel aren't named: `iso-schematron.rng` carries ISO's own permission notice for the schema of ISO/IEC 19757-3,
-      which SPDX doesn't list, and `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective
-      authors".
+      Three files in the wheel are not named. `iso-schematron.rng` has ISO's own permission notice for the schema of ISO/IEC 19757-3, which
+      SPDX does not list. `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective authors".
 
-      The libiconv version of the Windows wheels is read from the asset name of the libxml2-win-binaries release current when they were
-      uploaded (the build of `lxml` takes the latest); no file in the wheel states it.
+      No file in the Windows wheels states their libiconv version. It is read from the asset name of the libxml2-win-binaries release that
+      was current when they were uploaded. The build of `lxml` takes the latest release.
   "lxml >=6.0.0, <=6.1.3":
     license:       >-
       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND PSF-2.0 AND LicenseRef-ISC-Veillard-with-author AND
       LicenseRef-MIT-hyphenated AND LicenseRef-X11-hyphenated-Veillard AND LicenseRef-X11-hyphenated-authors
     justification: |-
-      The index publishes `license: BSD-3-Clause`, which covers `LICENSE.txt` alone.
+      PyPI publishes `license: BSD-3-Clause`, which covers [`LICENSE.txt`](https://GitHub.com/lxml/lxml/blob/lxml-6.1.3/LICENSE.txt) alone.
 
-      `LICENSES.txt` names the exceptions shipped in the wheel:
+      `LICENSES.txt` names the exceptions that the wheel ships. Embedded code and its licenses:
 
-      * code derived from ElementTree (`_elementpath`, `doc/licenses/elementtree.txt`: `MIT-CMU`)
-      * the ISO Schematron XSLT files (`iso-schematron-xslt1`: `iso_abstract_expand.xsl` under `MIT`, the others under the zlib license)
+      * code derived from ElementTree: `MIT-CMU` (`_elementpath`, `doc/licenses/elementtree.txt`)
+      * the ISO Schematron XSLT files in `iso-schematron-xslt1`: `MIT` for `iso_abstract_expand.xsl`, the zlib license for the others
 
       6.0.0 adds `lxml/html/_difflib`, "Copied from CPython 3.14b2+" (`PSF-2.0`).
 
-      Every binary wheel links these libraries statically into its extension modules (see the finding); none bundles a shared library:
+      Every binary wheel links libraries statically into its extension modules (see the finding). No wheel bundles a shared library. Bundled
+      libraries and their licenses:
 
-      * libxml2 (`LicenseRef-MIT-hyphenated`)
-      * libxslt (`LicenseRef-X11-hyphenated-Veillard`)
-      * libexslt (`LicenseRef-X11-hyphenated-authors`)
-      * zlib (`Zlib`)
+      * libxml2: `LicenseRef-MIT-hyphenated`
+      * libxslt: `LicenseRef-X11-hyphenated-Veillard`
+      * libexslt: `LicenseRef-X11-hyphenated-authors`
+      * zlib: `Zlib`
       * GNU libiconv: 1.18 in the Linux and macOS wheels, 1.17 in the Windows wheels, both `LGPL-2.1-or-later`
 
-      The wheels ship libiconv's headers (`lxml/includes/extlibs`). `LICENSE.txt` gained the title "BSD 3-Clause License" in 6.0.0.
+      The wheels ship libiconv's headers (`lxml/includes/extlibs`). 6.0.0 adds the title "BSD 3-Clause License" to `LICENSE.txt`.
 
-      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". Of them, the bundled libxml2
-      (Linux and macOS 2.14.4 to 2.14.6, Windows 2.11.9, read from `xmlParserVersion` in `lxml/etree`) compiles `dict.c`, `list.c` and
-      `hash.c`, whose header comments are `LicenseRef-ISC-Veillard-with-author` (the one of `hash.c` up to libxml2 2.11; from 2.12, `hash.c`
-      is under the `MIT` of `Copyright`). The trio files aren't built (`WITH_TRIO` is off).
+      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". On Linux and macOS, the
+      bundled libxml2 is 2.14.4 to 2.14.6. On Windows, it is 2.11.9. The versions are read from `xmlParserVersion` in `lxml/etree`. Of the
+      excepted files, libxml2 compiles `dict.c`, `list.c` and `hash.c`. Their header comments are `LicenseRef-ISC-Veillard-with-author`. For
+      `hash.c`, this holds up to libxml2 2.11. From 2.12, `hash.c` is under the `MIT` of `Copyright`. The trio files are not built
+      (`WITH_TRIO` is off).
 
-      The `LicenseRef-` identifiers stand for texts no SPDX template matches, each named after the closest SPDX license and how its text
-      deviates from it. The libraries' texts are upstream's `Copyright` files, the same terms from libxml2 2.9.5 to 2.14.6 and libxslt
-      1.1.30 to 1.1.45 (the versions of the oldest and newest wheels):
+      The `LicenseRef-` identifiers stand for texts that no SPDX template matches. Each is named after the closest SPDX license and how its
+      text deviates from it. The libraries' texts are upstream's `Copyright` files, with the same terms from libxml2 2.9.5 to 2.14.6 and
+      libxslt 1.1.30 to 1.1.45. These `LicenseRef-` identifiers are defined as:
 
       * `LicenseRef-MIT-hyphenated`: libxml2's text, the `MIT` text with words hyphenated across lines ("fur-nished", "FIT-NESS")
       * `LicenseRef-X11-hyphenated-Veillard`: libxslt's text, the `X11` text with the same hyphenation, naming Daniel Veillard instead of
         the X Consortium
-      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same, naming "the authors"
+      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same as libxslt's, but naming "the authors"
       * `LicenseRef-ISC-Veillard-with-author`: the header comments of those libxml2 files, the `ISC-Veillard` text between the file's
         description and an `Author:` line
     finding:       |-
-      The libraries are linked statically into the binary wheels only; an sdist build links the system's.
+      The libraries are linked statically into the binary wheels only. An sdist build links the system's libraries.
 
-      Three files in the wheel aren't named: `iso-schematron.rng` carries ISO's own permission notice for the schema of ISO/IEC 19757-3,
-      which SPDX doesn't list, and `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective
-      authors".
+      Three files in the wheel are not named. `iso-schematron.rng` has ISO's own permission notice for the schema of ISO/IEC 19757-3, which
+      SPDX does not list. `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective authors".
 
-      The libiconv version of the Windows wheels is read from the asset name of the libxml2-win-binaries release current when they were
-      uploaded (the build of `lxml` takes the latest); no file in the wheel states it.
+      No file in the Windows wheels states their libiconv version. It is read from the asset name of the libxml2-win-binaries release that
+      was current when they were uploaded. The build of `lxml` takes the latest release.
   "lxml >=6.2.0, <=6.2.1":
     license:       >-
       BSD-3-Clause AND MIT-CMU AND MIT AND Zlib AND LGPL-2.1-or-later AND PSF-2.0 AND LicenseRef-ISC-Veillard-with-author AND
       LicenseRef-MIT-hyphenated AND LicenseRef-X11-hyphenated-Veillard AND LicenseRef-X11-hyphenated-authors
     justification: |-
-      The index publishes `license: BSD-3-Clause`, which covers `LICENSE.txt` alone.
+      PyPI publishes `license: BSD-3-Clause`, which covers [`LICENSE.txt`](https://GitHub.com/lxml/lxml/blob/master/LICENSE.txt) alone.
 
-      `LICENSES.txt` names the exceptions shipped in the wheel:
+      `LICENSES.txt` names the exceptions that the wheel ships. Embedded code and its licenses:
 
-      * code derived from ElementTree (`_elementpath`, `doc/licenses/elementtree.txt`: `MIT-CMU`)
-      * code of CPython's `xml.etree` and `difflib` (`lxml/html/_difflib`, `PSF-2.0`)
-      * the ISO Schematron XSLT files (`iso-schematron-xslt1`: `iso_abstract_expand.xsl` under `MIT`, the others under the zlib license)
+      * code derived from ElementTree: `MIT-CMU` (`_elementpath`, `doc/licenses/elementtree.txt`)
+      * code of CPython's `xml.etree` and `difflib`: `PSF-2.0` (`lxml/html/_difflib`)
+      * the ISO Schematron XSLT files in `iso-schematron-xslt1`: `MIT` for `iso_abstract_expand.xsl`, the zlib license for the others
 
-      From 6.2.0, it also names the libraries the binary wheels link statically: zlib (`Zlib`), iconv ("LGPL 2.1"), libxml2, libxslt and
-      libexslt ("MIT", followed by their texts: `LicenseRef-MIT-hyphenated`, `LicenseRef-X11-hyphenated-Veillard`,
-      `LicenseRef-X11-hyphenated-authors`). The Linux and macOS wheels link GNU libiconv 1.18, the Windows wheels 1.19, both
-      `LGPL-2.1-or-later`; none bundles a shared library.
+      From 6.2.0, `LICENSES.txt` also names the libraries that the binary wheels link statically. No wheel bundles a shared library. Bundled
+      libraries and their licenses, as `LICENSES.txt` names them:
 
-      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". Of them, the bundled libxml2
-      (Linux and macOS 2.14.6, Windows 2.11.9, read from `xmlParserVersion` in `lxml/etree`) compiles `dict.c`, `list.c` and `hash.c`, whose
-      header comments are `LicenseRef-ISC-Veillard-with-author` (the one of `hash.c` up to libxml2 2.11; from 2.12, `hash.c` is under the
-      `MIT` of `Copyright`). The trio files aren't built (`WITH_TRIO` is off).
+      * zlib: `Zlib`
+      * iconv: "LGPL 2.1". The Linux and macOS wheels link GNU libiconv 1.18, the Windows wheels 1.19, both `LGPL-2.1-or-later`.
+      * libxml2, libxslt and libexslt: "MIT", followed by their texts (`LicenseRef-MIT-hyphenated`, `LicenseRef-X11-hyphenated-Veillard`,
+        `LicenseRef-X11-hyphenated-authors`)
 
-      The `LicenseRef-` identifiers stand for texts no SPDX template matches, each named after the closest SPDX license and how its text
-      deviates from it. The libraries' texts are upstream's `Copyright` files, the same terms from libxml2 2.9.5 to 2.14.6 and libxslt
-      1.1.30 to 1.1.45 (the versions of the oldest and newest wheels):
+      libxml2's `Copyright` excepts files "covered by a similar licence but with different Copyright notices". On Linux and macOS, the
+      bundled libxml2 is 2.14.6. On Windows, it is 2.11.9. The versions are read from `xmlParserVersion` in `lxml/etree`. Of the excepted
+      files, libxml2 compiles `dict.c`, `list.c` and `hash.c`. Their header comments are `LicenseRef-ISC-Veillard-with-author`. For
+      `hash.c`, this holds up to libxml2 2.11. From 2.12, `hash.c` is under the `MIT` of `Copyright`. The trio files are not built
+      (`WITH_TRIO` is off).
+
+      The `LicenseRef-` identifiers stand for texts that no SPDX template matches. Each is named after the closest SPDX license and how its
+      text deviates from it. The libraries' texts are upstream's `Copyright` files, with the same terms from libxml2 2.9.5 to 2.14.6 and
+      libxslt 1.1.30 to 1.1.45. These `LicenseRef-` identifiers are defined as:
 
       * `LicenseRef-MIT-hyphenated`: libxml2's text, the `MIT` text with words hyphenated across lines ("fur-nished", "FIT-NESS")
       * `LicenseRef-X11-hyphenated-Veillard`: libxslt's text, the `X11` text with the same hyphenation, naming Daniel Veillard instead of
         the X Consortium
-      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same, naming "the authors"
+      * `LicenseRef-X11-hyphenated-authors`: libexslt's text, the same as libxslt's, but naming "the authors"
       * `LicenseRef-ISC-Veillard-with-author`: the header comments of those libxml2 files, the `ISC-Veillard` text between the file's
         description and an `Author:` line
     finding:       |-
-      The libraries are linked statically into the binary wheels only; an sdist build links the system's.
+      The libraries are linked statically into the binary wheels only. An sdist build links the system's libraries.
 
-      Three files in the wheel aren't named: `iso-schematron.rng` carries ISO's own permission notice for the schema of ISO/IEC 19757-3,
-      which SPDX doesn't list, and `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective
-      authors".
+      Three files in the wheel are not named. `iso-schematron.rng` has ISO's own permission notice for the schema of ISO/IEC 19757-3, which
+      SPDX does not list. `LICENSES.txt` calls `RNG2Schtrn.xsl` and `XSD2Schtrn.xsl` "unlicensed and copyright the respective authors".
 
-      The libiconv version of the Windows wheels is read from the asset name of the libxml2-win-binaries release current when they were
-      uploaded (the build of `lxml` takes the latest); no file in the wheel states it.
+      No file in the Windows wheels states their libiconv version. It is read from the asset name of the libxml2-win-binaries release that
+      was current when they were uploaded. The build of `lxml` takes the latest release.
   lxml:
     licenseURL: https://GitHub.com/lxml/lxml/blob/master/LICENSE.txt
 
@@ -2046,111 +2050,111 @@ packages:
   "pyinstaller >=4.7, <=4.10":
     license:       GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND MIT-0 AND Zlib AND LicenseRef-MSVC-Runtime
     justification: |-
-      The index resolves `GPL-2.0-only`, from the classifier `GNU General Public License v2 (GPLv2)`. `license` is a sentence
-      ("GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs"), not an
-      identifier.
+      PyPI publishes the classifier `GNU General Public License v2 (GPLv2)`, which resolves to `GPL-2.0-only`. The `license` field holds a
+      sentence, not an identifier: "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free
+      programs".
 
-      `COPYING.txt` licenses:
+      Parts of PyInstaller and their licenses, according to
+      [`COPYING.txt`](https://GitHub.com/pyinstaller/pyinstaller/blob/v4.10/COPYING.txt):
 
-      * PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception" (SPDX's
-        `Bootloader-exception`, whose reference text it is)
-      * the run-time hooks (`PyInstaller/hooks/rthooks`) under the Apache License 2.0
+      * PyInstaller: the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception". This is
+        SPDX's `Bootloader-exception`, whose reference text it is.
+      * the run-time hooks in `PyInstaller/hooks/rthooks`: the Apache License 2.0
 
-      It reproduces both licenses. The source files declare the same
-      (`SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)`, `Apache-2.0`).
+      `COPYING.txt` reproduces both licenses. The source files declare the same:
+      `SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)` and `Apache-2.0`.
 
-      Every wheel ships `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE` is
-      the MIT No Attribution text (`MIT-0`), though `modulegraph` publishes `MIT`.
+      Every wheel embeds `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE`
+      is the MIT No Attribution text (`MIT-0`), although `modulegraph` publishes `MIT`.
 
       The bootloaders of the Windows wheels (`PyInstaller/bootloader/Windows-*/run*.exe`) compile in the bundled zlib 1.2.11 (`Zlib`, the
-      notice of `zlib.h`) and link Microsoft's C runtime statically: they import only system DLLs (`LicenseRef-MSVC-Runtime`, Microsoft's
-      terms for redistributing the Visual C++ runtime, as stated for `pillow`). The Linux and macOS bootloaders link the system's zlib
-      dynamically.
-
-      5.0 corrects "these file" in `COPYING.txt`.
+      notice of `zlib.h`). They link Microsoft's C runtime statically and import only system DLLs. The C runtime is stated as
+      `LicenseRef-MSVC-Runtime`, Microsoft's terms for redistributing the Visual C++ runtime, as for `pillow`. The Linux and macOS
+      bootloaders link the system's zlib dynamically.
   "pyinstaller >=5.0, <=5.7.0":
     license:       GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND MIT-0 AND Zlib AND LicenseRef-MSVC-Runtime
     justification: |-
-      The index resolves `GPL-2.0-only`, from the classifier `GNU General Public License v2 (GPLv2)`. `license` is a sentence
-      ("GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs"), not an
-      identifier.
+      PyPI publishes the classifier `GNU General Public License v2 (GPLv2)`, which resolves to `GPL-2.0-only`. The `license` field holds a
+      sentence, not an identifier: "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free
+      programs".
 
-      `COPYING.txt` licenses:
+      Parts of PyInstaller and their licenses, according to
+      [`COPYING.txt`](https://GitHub.com/pyinstaller/pyinstaller/blob/v5.7.0/COPYING.txt):
 
-      * PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception" (SPDX's
-        `Bootloader-exception`, whose reference text it is)
-      * the run-time hooks (`PyInstaller/hooks/rthooks`) under the Apache License 2.0
+      * PyInstaller: the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception". This is
+        SPDX's `Bootloader-exception`, whose reference text it is.
+      * the run-time hooks in `PyInstaller/hooks/rthooks`: the Apache License 2.0
 
-      It reproduces both licenses. The source files declare the same
-      (`SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)`, `Apache-2.0`).
+      `COPYING.txt` reproduces both licenses. The source files declare the same:
+      `SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)` and `Apache-2.0`.
 
-      Every wheel ships `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE` is
-      the MIT No Attribution text (`MIT-0`), though `modulegraph` publishes `MIT`.
+      5.0 corrects "these file" in `COPYING.txt`.
+
+      Every wheel embeds `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE`
+      is the MIT No Attribution text (`MIT-0`), although `modulegraph` publishes `MIT`.
 
       The bootloaders of the Windows wheels (`PyInstaller/bootloader/Windows-*/run*.exe`, from 5.7.0 also ARM64) compile in the bundled zlib
-      (1.2.11, from 5.1 1.2.12, from 5.6 1.2.13; `Zlib`, the notice of `zlib.h`) and link Microsoft's C runtime statically: they import only
-      system DLLs (`LicenseRef-MSVC-Runtime`, Microsoft's terms for redistributing the Visual C++ runtime, as stated for `pillow`). The
-      Linux and macOS bootloaders link the system's zlib dynamically.
-
-      5.8.0 adds the MIT License as an alternative for `PyInstaller/isolated` to `COPYING.txt`.
+      (`Zlib`, the notice of `zlib.h`). Its version is 1.2.11, from 5.1 1.2.12, from 5.6 1.2.13. They link Microsoft's C runtime statically
+      and import only system DLLs. The C runtime is stated as `LicenseRef-MSVC-Runtime`, Microsoft's terms for redistributing the Visual C++
+      runtime, as for `pillow`. The Linux and macOS bootloaders link the system's zlib dynamically.
   "pyinstaller >=5.8.0, <=6.22.2":
     license:       >-
       GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND (GPL-2.0-or-later WITH Bootloader-exception OR MIT) AND MIT-0 AND
       Zlib AND LicenseRef-MSVC-Runtime
     justification: |-
-      The index resolves `GPL-2.0-only`, from the classifier `GNU General Public License v2 (GPLv2)`. `license` is a sentence
-      ("GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs"), not an
-      identifier.
+      PyPI publishes the classifier `GNU General Public License v2 (GPLv2)`, which resolves to `GPL-2.0-only`. The `license` field holds a
+      sentence, not an identifier: "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free
+      programs".
 
-      `COPYING.txt` licenses:
+      Parts of PyInstaller and their licenses, according to
+      [`COPYING.txt`](https://GitHub.com/pyinstaller/pyinstaller/blob/v6.22.2/COPYING.txt):
 
-      * PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception" (SPDX's
-        `Bootloader-exception`, whose reference text it is)
-      * the run-time hooks (`PyInstaller/hooks/rthooks`, from 6.0.0 also the run-time modules in `PyInstaller/fake-modules`) under the
-        Apache License 2.0
-      * `PyInstaller/isolated` "additionally" under the MIT License, "GPL 2.0 or MIT terms" at the recipient's choice
+      * PyInstaller: the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception". This is
+        SPDX's `Bootloader-exception`, whose reference text it is.
+      * the run-time hooks in `PyInstaller/hooks/rthooks`, from 6.0.0 also the run-time modules in `PyInstaller/fake-modules`: the Apache
+        License 2.0
+      * `PyInstaller/isolated`: "additionally" the MIT License, "GPL 2.0 or MIT terms" at the recipient's choice
 
-      It reproduces all three licenses. The source files declare the same
-      (`SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)`, `Apache-2.0`,
-      `(GPL-2.0-or-later WITH Bootloader-exception OR MIT)`).
+      `COPYING.txt` reproduces all three licenses. The source files declare the same:
+      `SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)`, `Apache-2.0` and
+      `(GPL-2.0-or-later WITH Bootloader-exception OR MIT)`.
 
-      Every wheel ships `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE` is
-      the MIT No Attribution text (`MIT-0`), though `modulegraph` publishes `MIT`.
+      Every wheel embeds `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE`
+      is the MIT No Attribution text (`MIT-0`), although `modulegraph` publishes `MIT`.
 
-      The bootloaders of the Windows wheels (`PyInstaller/bootloader/Windows-*/run*.exe`) compile in the bundled zlib (1.2.13, from 6.4.0
-      1.3.1, from 6.20.0 1.3.2; `Zlib`, the notice of `zlib.h`) and link Microsoft's C runtime statically: they import only system DLLs
-      (`LicenseRef-MSVC-Runtime`, Microsoft's terms for redistributing the Visual C++ runtime, as stated for `pillow`). The Linux and macOS
-      bootloaders link the system's zlib dynamically.
-
-      6.22.3 adds a paragraph on `PyInstaller/fake-modules` to `COPYING.txt`.
+      The bootloaders of the Windows wheels (`PyInstaller/bootloader/Windows-*/run*.exe`) compile in the bundled zlib (`Zlib`, the notice of
+      `zlib.h`). Its version is 1.2.13, from 6.4.0 1.3.1, from 6.20.0 1.3.2. They link Microsoft's C runtime statically and import only
+      system DLLs. The C runtime is stated as `LicenseRef-MSVC-Runtime`, Microsoft's terms for redistributing the Visual C++ runtime, as for
+      `pillow`. The Linux and macOS bootloaders link the system's zlib dynamically.
   "pyinstaller >=6.22.3, <=6.22.3":
     license:       >-
       GPL-2.0-or-later WITH Bootloader-exception AND Apache-2.0 AND (GPL-2.0-or-later WITH Bootloader-exception OR MIT) AND MIT-0 AND
       Zlib AND LicenseRef-MSVC-Runtime
     justification: |-
-      The index resolves `GPL-2.0-only`, from the classifier `GNU General Public License v2 (GPLv2)`. `license` is a sentence
-      ("GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs"), not an
-      identifier.
+      PyPI publishes the classifier `GNU General Public License v2 (GPLv2)`, which resolves to `GPL-2.0-only`. The `license` field holds a
+      sentence, not an identifier: "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free
+      programs".
 
-      `COPYING.txt` licenses:
+      Parts of PyInstaller and their licenses, according to
+      [`COPYING.txt`](https://GitHub.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt):
 
-      * PyInstaller under the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception" (SPDX's
-        `Bootloader-exception`, whose reference text it is)
-      * the run-time hooks (`PyInstaller/hooks/rthooks`) and, from this release named there too, the run-time modules in
-        `PyInstaller/fake-modules` under the Apache License 2.0
-      * `PyInstaller/isolated` "additionally" under the MIT License, "GPL 2.0 or MIT terms" at the recipient's choice
+      * PyInstaller: the GPL "version 2 of the License, or (at your option) any later version" with its "Bootloader Exception". This is
+        SPDX's `Bootloader-exception`, whose reference text it is.
+      * the run-time hooks in `PyInstaller/hooks/rthooks` and the run-time modules in `PyInstaller/fake-modules`: the Apache License 2.0.
+        From this release, `COPYING.txt` names `PyInstaller/fake-modules` too.
+      * `PyInstaller/isolated`: "additionally" the MIT License, "GPL 2.0 or MIT terms" at the recipient's choice
 
-      It reproduces all three licenses. The source files declare the same
-      (`SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)`, `Apache-2.0`,
-      `(GPL-2.0-or-later WITH Bootloader-exception OR MIT)`).
+      `COPYING.txt` reproduces all three licenses. The source files declare the same:
+      `SPDX-License-Identifier: (GPL-2.0-or-later WITH Bootloader-exception)`, `Apache-2.0` and
+      `(GPL-2.0-or-later WITH Bootloader-exception OR MIT)`.
 
-      Every wheel ships `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE` is
-      the MIT No Attribution text (`MIT-0`), though `modulegraph` publishes `MIT`.
+      Every wheel embeds `PyInstaller/lib/modulegraph`, a modified copy of `modulegraph` 0.17 without a license file. Upstream's `LICENSE`
+      is the MIT No Attribution text (`MIT-0`), although `modulegraph` publishes `MIT`.
 
       The bootloaders of the Windows wheels (`PyInstaller/bootloader/Windows-*/run*.exe`) compile in the bundled zlib 1.3.2 (`Zlib`, the
-      notice of `zlib.h`) and link Microsoft's C runtime statically: they import only system DLLs (`LicenseRef-MSVC-Runtime`, Microsoft's
-      terms for redistributing the Visual C++ runtime, as stated for `pillow`). The Linux and macOS bootloaders link the system's zlib
-      dynamically.
+      notice of `zlib.h`). They link Microsoft's C runtime statically and import only system DLLs. The C runtime is stated as
+      `LicenseRef-MSVC-Runtime`, Microsoft's terms for redistributing the Visual C++ runtime, as for `pillow`. The Linux and macOS
+      bootloaders link the system's zlib dynamically.
   pyinstaller:
     licenseURL: https://GitHub.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt
 

@@ -57,9 +57,9 @@ a vendored license file no template identifies, a component in a wheel's vendor 
 without a license file of its own, and a LICENSE file not matching the template of the single license the index
 resolves are reported as warnings, for a human to read.
 
-Texts: every ``justification`` and ``finding`` is Markdown restricted to a subset - paragraphs, unordered lists, inline
-code, italic, bold and links. Any other construct, like a heading, an ordered list or raw HTML, fails; the entry's key
-and the construct are reported. ``--offline`` checks only the texts and that pyTooling parses every statement, without
+Texts: every ``justification`` and ``finding`` is Markdown restricted to a subset - paragraphs, unordered and ordered
+lists, block quotes, inline code, italic, bold, links and hard line breaks. Any other construct, like a heading, a code
+block or raw HTML, fails; the entry's key and the construct are reported. ``--offline`` checks only the texts and that pyTooling parses every statement, without
 reading PyPI.
 
 Exit code 0: every statement is verified, every vendored license named, every text in the subset. Exit code 1:
@@ -167,25 +167,26 @@ Tables and strikethrough aren't CommonMark: enabled to be reported. Escapes and 
 """
 
 MARKDOWN_SUBSET = frozenset((
-	"paragraph_open", "paragraph_close", "bullet_list_open", "bullet_list_close", "list_item_open", "list_item_close",
-	"inline", "text", "softbreak", "code_inline", "em_open", "em_close", "strong_open", "strong_close", "link_open",
+	"paragraph_open", "paragraph_close", "bullet_list_open", "bullet_list_close", "ordered_list_open",
+	"ordered_list_close", "list_item_open", "list_item_close", "blockquote_open", "blockquote_close", "inline", "text",
+	"softbreak", "hardbreak", "code_inline", "em_open", "em_close", "strong_open", "strong_close", "link_open",
 	"link_close"
 ))
-"""Tokens a text may consist of: paragraphs, unordered lists, inline code, italic, bold and links."""
+"""
+Tokens a text may consist of: paragraphs, unordered and ordered lists, block quotes, inline code, italic, bold, links
+and hard line breaks.
+"""
 
 MARKDOWN_CONSTRUCTS = {
-	"heading":      "a heading",
-	"ordered_list": "an ordered list",
-	"code_block":   "an indented code block",
-	"fence":        "a fenced code block",
-	"blockquote":   "a block quote",
-	"hr":           "a thematic break",
-	"html_block":   "raw HTML",
-	"html_inline":  "raw HTML",
-	"image":        "an image",
-	"table":        "a table",
-	"s":            "strikethrough",
-	"hardbreak":    "a hard line break",
+	"heading":     "a heading",
+	"code_block":  "an indented code block",
+	"fence":       "a fenced code block",
+	"hr":          "a thematic break",
+	"html_block":  "raw HTML",
+	"html_inline": "raw HTML",
+	"image":       "an image",
+	"table":       "a table",
+	"s":           "strikethrough",
 }
 """Name of a construct outside the subset, per token type without ``_open``; others are named by their token type."""
 

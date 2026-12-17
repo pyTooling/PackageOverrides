@@ -64,15 +64,19 @@ it: nothing is stated for a release nobody checked.
 `justification` and `finding` are written in Markdown, restricted to a subset:
 
 * paragraphs - a blank line starts a paragraph, a single line break is a space,
+* hard line breaks - a backslash `\` at the end of the line (Markdown's two trailing spaces are removed by editors, see
+  `.editorconfig`),
 * unordered lists, where a text enumerates several items, like vendored components with their licenses,
+* ordered lists, where the order matters, like the clauses of a license,
+* block quotes, for license text cited from a file,
 * inline code, italic, bold and links.
 
-Headings, ordered lists, code blocks, block quotes, tables, raw HTML, images, escapes and hard line breaks aren't part
-of it: [`tools/VerifyPackageOverrides.py`](tools/VerifyPackageOverrides.py) reports each with the entry's key.
+Headings, code blocks, tables, raw HTML, images, escapes and thematic breaks aren't part of it:
+[`tools/VerifyPackageOverrides.py`](tools/VerifyPackageOverrides.py) reports each with the entry's key.
 
 Inline code marks identifiers: SPDX identifiers and expressions (`BSD-3-Clause`), classifier values (`BSD License`),
 metadata fields and their values (`license: BSD`), file names and paths (`LICENSE.txt`, `mypyc/lib-rt/getargs.c`) and
-package names (`colorama`). License wording quoted from a file stays in quotation marks. A text is written in full
+package names (`colorama`). License wording quoted from a file stays in quotation marks inside a sentence; a longer citation is a block quote. A text is written in full
 sentences, a paragraph per topic.
 
 Each text is a YAML literal block scalar `|-`, wrapped at 140 columns:

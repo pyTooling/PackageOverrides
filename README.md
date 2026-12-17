@@ -59,6 +59,39 @@ splits the range into two keys. A newer release isn't covered until the file is 
 it: nothing is stated for a release nobody checked.
 
 
+## Text format
+
+`justification` and `finding` are written in Markdown, restricted to a subset:
+
+* paragraphs - a blank line starts a paragraph, a single line break is a space,
+* hard line breaks - a backslash `\` at the end of the line (Markdown's two trailing spaces are removed by editors, see
+  `.editorconfig`),
+* unordered lists, where a text enumerates several items, like vendored components with their licenses,
+* ordered lists, where the order matters, like the clauses of a license,
+* block quotes, for license text cited from a file,
+* inline code, italic, bold and links.
+
+Headings, code blocks, tables, raw HTML, images, escapes and thematic breaks aren't part of it:
+[`tools/VerifyPackageOverrides.py`](tools/VerifyPackageOverrides.py) reports each with the entry's key.
+
+Inline code marks identifiers: SPDX identifiers and expressions (`BSD-3-Clause`), classifier values (`BSD License`),
+metadata fields and their values (`license: BSD`), file names and paths (`LICENSE.txt`, `mypyc/lib-rt/getargs.c`) and
+package names (`colorama`). License wording quoted from a file stays in quotation marks inside a sentence; a longer citation is a block quote. A text is written in full
+sentences, a paragraph per topic.
+
+Each text is a YAML literal block scalar `|-`, wrapped at 140 columns:
+
+```yaml
+  "colorama >=0.4.4, <=0.4.6":
+    license:       BSD-3-Clause
+    justification: |-
+      Package `colorama` specifies only the classifier `BSD License`, which names `BSD-2-Clause`, `BSD-3-Clause` and
+      `BSD-4-Clause` at once.
+
+      0.4.4 and 0.4.5 add a free-text `license: BSD`, which is no less ambiguous.
+```
+
+
 ## Releases
 
 The statements are released as a collection, named by the release date as a calendar version `YYYY.MM.DD` -
@@ -76,6 +109,7 @@ The statements are released as a collection, named by the release date as a cale
 ```bash
 python -m pip install -r requirements.txt
 python tools/VerifyPackageOverrides.py PackageOverrides.yaml
+python tools/VerifyPackageOverrides.py --offline PackageOverrides.yaml   # texts and statement syntax only, no PyPI
 ```
 
 Besides the statements, the tool checks the **coverage** of every package the file names, release by release over the

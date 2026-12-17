@@ -2,3 +2,4 @@
 #             against. Replace by 'pyTooling[dependencies] ~= 10.4' once released.
 pyTooling[dependencies] @ git+https://github.com/pyTooling/pyTooling.git@dev
 jsonschema ~= 4.26
+markdown-it-py ~= 4.0

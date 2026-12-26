@@ -540,7 +540,7 @@ packages:
   setuptools:
     licenseURL: https://GitHub.com/pypa/setuptools/blob/main/LICENSE
 
-  "docutils >=0.22, <=0.23.1":
+  "docutils >=0.22, <=0.23.2":
     license:       0BSD AND BSD-2-Clause AND BSD-3-Clause
     justification: |-
       For `docutils`, PyPI publishes three License classifiers at once (BSD, GPL, Public Domain) and no `license` field.
